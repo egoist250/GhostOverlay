@@ -12,6 +12,11 @@ public partial class App : System.Windows.Application
     private bool _ownsMutex;
     private AppLogger? _logger;
     private OverlayController? _controller;
+    private UserSettings? _standaloneSettings;
+    private DateTime _uiErrorWindowStartedAt = DateTime.MinValue;
+    private DateTime _lastUiErrorPromptAt = DateTime.MinValue;
+    private int _uiErrorCountInWindow;
+    private string? _lastUiErrorPromptKey;
 
     protected override void OnStartup(System.Windows.StartupEventArgs e)
     {
@@ -103,6 +108,7 @@ public partial class App : System.Windows.Application
     private void StartStandaloneGhostQuery(GameDataRepository repository, string baseDirectory)
     {
         UserSettings settings = PortableSettingsStore.LoadOrDefault(baseDirectory, _logger);
+        _standaloneSettings = settings;
         var state = new GhostQueryState();
         PanelDock.Box workArea = CaptureStartupSelectedWorkArea();
         GhostQueryWindow? queryWindow = null;
@@ -112,7 +118,7 @@ public partial class App : System.Windows.Application
             state,
             onEndSurvey: null,
             onRequestClose: null,
-            onRequestSettings: () => OpenStandaloneSettings(queryWindow!, settings, baseDirectory, workArea),
+            onRequestSettings: () => OpenStandaloneSettings(queryWindow!, baseDirectory, workArea),
             standaloneMode: true);
         queryWindow.ShowInTaskbar = true;
         queryWindow.ApplyUiMetrics(settings.EffectiveGhostScalePercent);
@@ -134,8 +140,9 @@ public partial class App : System.Windows.Application
         return new PanelDock.Box(area.X, area.Y, area.Width, area.Height);
     }
 
-    private void OpenStandaloneSettings(GhostQueryWindow queryWindow, UserSettings settings, string baseDirectory, PanelDock.Box workArea)
+    private void OpenStandaloneSettings(GhostQueryWindow queryWindow, string baseDirectory, PanelDock.Box workArea)
     {
+        UserSettings settings = _standaloneSettings ?? PortableSettingsStore.LoadOrDefault(baseDirectory, _logger);
         var dialog = new SettingsWindow(
             settings,
             preview => queryWindow.ApplyUiMetrics(preview.EffectiveGhostScalePercent));
@@ -143,6 +150,7 @@ public partial class App : System.Windows.Application
         if (accepted == true && dialog.ResultSettings != null)
         {
             settings = dialog.ResultSettings.Clone();
+            _standaloneSettings = settings;
             queryWindow.ApplyUiMetrics(settings.EffectiveGhostScalePercent);
             PortableSettingsStore.ApplyPersistence(settings, baseDirectory, _logger);
         }
@@ -171,6 +179,7 @@ public partial class App : System.Windows.Application
         }
 
         _controller = null;
+        _standaloneSettings = null;
 
         if (_instanceMutex != null)
         {
@@ -196,6 +205,60 @@ public partial class App : System.Windows.Application
     {
         _logger?.Error("UI 线程未处理异常", e.Exception);
         e.Handled = true;
+
+        // 界面异常不能静默吞掉：记录完整堆栈（纯内存，--diagnostics 可查看），
+        // 以限频提示告知用户；短时间连续大量异常时有序退出，避免半失效状态无限循环。
+        DateTime now = DateTime.UtcNow;
+        if (_uiErrorWindowStartedAt == DateTime.MinValue ||
+            (now - _uiErrorWindowStartedAt).TotalSeconds > 60)
+        {
+            _uiErrorWindowStartedAt = now;
+            _uiErrorCountInWindow = 0;
+        }
+
+        _uiErrorCountInWindow++;
+        if (_uiErrorCountInWindow >= 10)
+        {
+            _logger?.Error($"界面在 60 秒内连续发生 {_uiErrorCountInWindow} 次未处理异常，程序将退出。", e.Exception);
+            try
+            {
+                System.Windows.MessageBox.Show(
+                    "GhostOverlay 界面连续发生未处理异常，程序将退出。\n" +
+                    "请重新启动；如仍复现，请运行 GhostOverlay.exe --diagnostics 查看最近日志。",
+                    "GhostOverlay 运行异常",
+                    System.Windows.MessageBoxButton.OK,
+                    System.Windows.MessageBoxImage.Error);
+            }
+            catch
+            {
+                // 弹窗失败不阻止退出。
+            }
+
+            Shutdown(1);
+            return;
+        }
+
+        string promptKey = $"{e.Exception.GetType().FullName}:{e.Exception.Message}";
+        if (_lastUiErrorPromptKey == promptKey && (now - _lastUiErrorPromptAt).TotalSeconds < 30)
+        {
+            return;
+        }
+
+        _lastUiErrorPromptKey = promptKey;
+        _lastUiErrorPromptAt = now;
+        try
+        {
+            System.Windows.MessageBox.Show(
+                $"GhostOverlay 遇到未处理的界面异常，已记录到内存日志。\n\n{e.Exception.GetType().Name}: {e.Exception.Message}\n\n" +
+                "如问题持续，请重启程序；运行 GhostOverlay.exe --diagnostics 可查看最近日志。",
+                "GhostOverlay 运行异常",
+                System.Windows.MessageBoxButton.OK,
+                System.Windows.MessageBoxImage.Warning);
+        }
+        catch
+        {
+            // 异常提示本身失败时不再向外抛出，完整异常已写入日志。
+        }
     }
 
     private void OnDomainUnhandledException(object sender, UnhandledExceptionEventArgs e)

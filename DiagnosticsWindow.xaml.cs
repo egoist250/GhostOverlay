@@ -114,7 +114,7 @@ public partial class DiagnosticsWindow : Window
         builder.AppendLine("  地图查询：F6 打开/关闭左侧地图窗口（未选图时先弹出中文地图选择），F10 进入/退出面板内选图与拖动状态。");
         builder.AppendLine("  地图面板：纸面调查手册外观；地图标题下拉选图、入口方案与楼层分开选择、底图等比完整显示；地图内可独立滚轮/按钮缩放、左键拖动与复位；编号图例点击联动高亮并显示房间/说明。");
         builder.AppendLine("  褐石高中受限版：先选择“正门开放 / 左侧楼梯 / 右侧楼梯”，未选前不绘点；选定后只汇总当前方案 7 件。");
-        builder.AppendLine("  鬼魂查询：F7 打开/关闭右侧窗口；七项证据三态（未处理/确认/排除）、候选计数、五列日志顺序未命中置灰、仅看候选；同窗中文速查短卡，整行“详情”可展开/收起完整资料。");
+        builder.AppendLine("  鬼魂查询：F7 打开/关闭右侧窗口；七项证据三态（未处理/确认/排除）、候选计数、三列日志顺序未命中置灰、仅看候选；同窗中文速查短卡，整行“详情”可展开/收起完整资料。");
         builder.AppendLine("  F8 当前方案内切层；F9 暂停/恢复并保留状态；F6/F7 可并存；切到其他软件暂时隐藏，切回仅恢复先前可见面板。");
         builder.AppendLine("  窗口复用：F6/F7 普通关闭改为隐藏复用同一窗口实例，仅在退出/结束调查/游戏失效时销毁释放。");
         builder.AppendLine("  状态保存：窗口关闭/隐藏/失焦/暂停/缩放/切换地图均不清空证据、排除、候选、搜索与已选鬼魂；仅重置筛选、结束调查或退出清空。");
@@ -130,6 +130,18 @@ public partial class DiagnosticsWindow : Window
             {
                 builder.AppendLine("    - " + issue);
             }
+        }
+
+        builder.AppendLine();
+        builder.AppendLine("【最近日志】（纯内存，最近 20 条，进程退出即丢弃）");
+        string recentLogs = _logger.FormatRecent(20);
+        if (string.IsNullOrWhiteSpace(recentLogs))
+        {
+            builder.AppendLine("  （暂无日志）");
+        }
+        else
+        {
+            builder.AppendLine(recentLogs);
         }
 
         return builder.ToString();

@@ -49,6 +49,7 @@ internal static partial class Program
 
     private static int _passed;
     private static int _failed;
+    private static int _skipped;
     private static string _projectRoot = string.Empty;
     private static string _previewDir = string.Empty;
     private static readonly List<string> RenderedPreviews = new();
@@ -58,7 +59,10 @@ internal static partial class Program
     {
         Console.OutputEncoding = Encoding.UTF8;
         _projectRoot = Fixtures.FindProjectRoot();
-        _previewDir = Path.Combine(_projectRoot, "samples", "previews-20261218");
+        string? previewOverride = Environment.GetEnvironmentVariable("GHOSTOVERLAY_PREVIEW_DIR");
+        _previewDir = string.IsNullOrWhiteSpace(previewOverride)
+            ? Path.Combine(_projectRoot, "samples", "previews-20261218")
+            : Path.GetFullPath(previewOverride);
         Console.WriteLine("GhostOverlay V1.2.3 手动查询内部冒烟/验收测试（不访问游戏、不截图、不联网）");
         Console.WriteLine("============================================================");
 
@@ -82,9 +86,17 @@ internal static partial class Program
         Run("V2.2 交互压力：交替 100 次、F10/F7 交替、Alt+Tab 反复、拖动后关闭另一侧、最小化恢复、游戏退出重启", TestInteractionStressV22);
         Run("V2 交互回归：F6/F7 各 20 次、F7 每次前台、F6 穿透、F10 选图、焦点不抢回、Anchor 重排", TestInteractionAndLayoutV2);
         Run("V2 截图与合成验收图输出", TestPreviewsV2);
+        Run("审计回归：安全与 Atlas 健壮性（SEC-01/02/03/04/07）", TestAuditSecurityRegressions);
+        Run("审计回归：核心交互（F-01/F-02/F-03/F-04）", TestAuditCorrectnessRegressions);
+        Run("审计回归：数据来源/旧称/拟魂提示", TestAuditDataRegressions);
 
         Console.WriteLine("============================================================");
-        Console.WriteLine($"通过 {_passed} 项，失败 {_failed} 项。");
+        Console.WriteLine($"通过 {_passed} 项，失败 {_failed} 项，跳过 {_skipped} 项。");
+        string? only = Environment.GetEnvironmentVariable("GHOSTOVERLAY_ONLY");
+        if (!string.IsNullOrEmpty(only))
+        {
+            Console.WriteLine($"过滤模式（GHOSTOVERLAY_ONLY={only}），非全量结果；跳过 {_skipped} 项。");
+        }
         if (RenderedPreviews.Count > 0)
         {
             Console.WriteLine($"预览图 {RenderedPreviews.Count} 张：{_previewDir}");
@@ -98,6 +110,8 @@ internal static partial class Program
         if (Environment.GetEnvironmentVariable("GHOSTOVERLAY_ONLY") is string only &&
             only.Length > 0 && !name.Contains(only, StringComparison.OrdinalIgnoreCase))
         {
+            _skipped++;
+            Console.WriteLine($"[跳过] {name}（GHOSTOVERLAY_ONLY={only}）");
             return;
         }
 
@@ -313,7 +327,7 @@ internal static partial class Program
 
         Check.True(repo.Checks.All(c => c.Passed), "校验清单应全部通过：" + string.Join("；", repo.Checks.Where(c => !c.Passed).Select(c => c.Name + ":" + c.Detail)));
         Check.Equal("1.1.0", repo.VersionInfo?.DatabaseVersion, "数据库版本应为 1.1.0");
-        Check.Equal(122, repo.Sources.Count, "来源记录应为 122 条（含新增中文百科地图来源）");
+        Check.Equal(151, repo.Sources.Count, "来源记录应为 151 条（含新增中文百科地图来源与 29 条被引用来源）");
         Check.True(repo.Sources.Any(s => s.Id == "kgznmsl_maps_zh" && s.Url.Contains("kgznmsl.icu/maps.html", StringComparison.Ordinal)), "应保留 kgznmsl 地图来源");
 
         MapDefinition road42 = repo.FindMap("42_edgefield_road")!;

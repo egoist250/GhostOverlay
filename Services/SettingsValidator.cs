@@ -24,8 +24,12 @@ internal static class SettingsValidator
             return new SettingsValidationResult(false, null, new[] { "设置对象为空。" });
         }
 
+        if (candidate.Shortcuts == null)
+        {
+            return new SettingsValidationResult(false, null, new[] { "快捷键设置为空。" });
+        }
+
         UserSettings normalized = candidate.Clone();
-        normalized.Shortcuts ??= new ShortcutSettings();
 
         var parsed = new List<(string Label, HotkeyGesture Gesture)>();
         HotkeyGesture? mapPanel = ValidateShortcut("打开/关闭地图快捷键", normalized.Shortcuts.MapPanel, errors, parsed);

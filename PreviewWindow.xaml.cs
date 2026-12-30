@@ -153,7 +153,7 @@ public partial class PreviewWindow : Window
         if (!string.IsNullOrWhiteSpace(ghost.SimilarGhostEn))
         {
             GhostEntry? similar = _repository.Ghosts.FirstOrDefault(g => string.Equals(g.NameEn, ghost.SimilarGhostEn, StringComparison.OrdinalIgnoreCase));
-            similarZh = similar != null ? $"{similar.NameZh}（{ghost.SimilarGhostEn}）" : ghost.SimilarGhostEn;
+            similarZh = similar != null ? $"{similar.DisplayNameZh}（{ghost.SimilarGhostEn}）" : ghost.SimilarGhostEn;
         }
         AddKv(GhostDetailPanel, "相似鬼魂（新资料）", string.IsNullOrWhiteSpace(similarZh) ? "无" : similarZh);
         AddKv(GhostDetailPanel, "容易混淆的鬼魂（原有）", ghost.ConfusableGhosts.Count > 0 ? string.Join("、", ghost.ConfusableGhosts) : "资料未注明");

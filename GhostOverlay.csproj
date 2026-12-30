@@ -31,6 +31,9 @@
     <PublishTrimmed>false</PublishTrimmed>
     <DebugType>embedded</DebugType>
     <Deterministic>true</Deterministic>
+    <!-- 构建门禁：警告即错误；固定源码路径映射，避免产物哈希随构建目录漂移并去除本机绝对路径。 -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <PathMap>$(MSBuildProjectDirectory)=/_/</PathMap>
 
     <!--
         WFO0003 建议 WinForms 项目不要在 app.manifest 中声明 DPI 感知。
@@ -39,8 +42,8 @@
     -->
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
 
-    <!-- 内部冒烟测试工程、原始截图样本与数据库备份不参与主程序编译与发布。 -->
-    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;samples\**;Backups\**</DefaultItemExcludes>
+    <!-- 内部测试、原始样本、历史归档、审计/发布/工具产物不参与主程序编译与发布（防止 archive 旧源码污染编译）。 -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;samples\**;Backups\**;archive\**;audit\**;release\**;tools\**;scripts\**;.github\**;docs\**</DefaultItemExcludes>
   </PropertyGroup>
 
   <ItemGroup>

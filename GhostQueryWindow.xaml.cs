@@ -296,7 +296,13 @@ public partial class GhostQueryWindow : Window
 
         ExcludeSelectedButton.Opacity = ExcludeSelectedButton.IsEnabled ? 1.0 : 0.45;
 
-        string hint = EvidenceFilter.BuildMimicHint(_allGhosts, _repository.Evidence, _state.EvidenceMarks, _candidateIds);
+        // 拟魂提示只反映证据标记与手动排除后的证据候选，不受搜索词过滤影响；
+        // 搜索词只决定当前显示的候选列表，不能把“被搜索过滤”误报成“被证据排除”。
+        string hint = EvidenceFilter.BuildMimicHint(
+            _allGhosts,
+            _repository.Evidence,
+            _state.EvidenceMarks,
+            evidenceCandidates.Select(ghost => ghost.Id).ToList());
         MimicHintText.Text = hint;
         MimicHintText.Visibility = hint.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
 

@@ -94,7 +94,7 @@
 
         <Border Grid.Row="2" Background="White" BorderBrush="#D6DEE8" BorderThickness="0,1,0,0" Padding="16,8">
             <TextBlock Foreground="#FF5C7188" FontSize="11.5" TextWrapping="Wrap"
-                       Text="仅预览模式：复用正式数据库加载与校验逻辑，不启动游戏检测/悬浮窗/托盘，不联网、不写盘。正常模式请直接双击 GhostOverlay.exe（严格按进入调查卡车后激活）。" />
+                       Text="仅预览模式：复用正式数据库加载与校验逻辑，不启动游戏检测/悬浮窗/托盘，不联网、不写盘。正常模式默认静默，不自动显示窗口；按 F6 打开地图与诅咒物品、按 F7 打开鬼魂查询，或通过托盘菜单手动打开（热键可在设置中调整）。" />
         </Border>
     </Grid>
 </Window>

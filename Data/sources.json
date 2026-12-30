@@ -1084,6 +1084,245 @@
       "kind": "community",
       "accessedDate": "2026-12-18",
       "usage": "普通地图房间与物品相对位置参考。42号使用重制版攻略，限制区域单独处理。"
+    },
+    {
+      "id": "phasmopedia_map_6_tanglewood_drive",
+      "title": "phasmopedia_map - 6 Tanglewood Drive",
+      "url": "https://phasmopedia.com/en/maps/6-tanglewood-drive/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-31",
+      "usage": "增量合并：坦格伍德街6号 刷新点位置（补登记被引用的 Phasmopedia 地图页）"
+    },
+    {
+      "id": "phasmopedia_map_42_edgefield_road",
+      "title": "phasmopedia_map - 42 Edgefield Road",
+      "url": "https://phasmopedia.com/en/maps/42-edgefield-road/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-31",
+      "usage": "增量合并：埃奇菲尔德路42号 刷新点位置（补登记被引用的 Phasmopedia 地图页）"
+    },
+    {
+      "id": "phasmopedia_map_13_willow_street",
+      "title": "phasmopedia_map - 13 Willow Street",
+      "url": "https://phasmopedia.com/en/maps/13-willow-street/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-31",
+      "usage": "增量合并：柳树街13号 刷新点位置（补登记被引用的 Phasmopedia 地图页）"
+    },
+    {
+      "id": "phasmopedia_map_grafton_farmhouse",
+      "title": "phasmopedia_map - Grafton Farmhouse",
+      "url": "https://phasmopedia.com/en/maps/grafton-farmhouse/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-31",
+      "usage": "增量合并：格拉夫顿农舍 刷新点位置（补登记被引用的 Phasmopedia 地图页）"
+    },
+    {
+      "id": "phasmopedia_map_bleasdale_farmhouse",
+      "title": "phasmopedia_map - Bleasdale Farmhouse",
+      "url": "https://phasmopedia.com/en/maps/bleasdale-farmhouse/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-31",
+      "usage": "增量合并：布莱斯代尔农舍 刷新点位置（补登记被引用的 Phasmopedia 地图页）"
+    },
+    {
+      "id": "kgznmsl_img_newtanglewumap",
+      "title": "恐鬼症中文百科 · 地图图片 - 坦格伍德街6号（newtanglewumap.webp）",
+      "url": "https://kgznmsl.icu/img/newtanglewumap.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：坦格伍德街6号（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_10hao",
+      "title": "恐鬼症中文百科 · 地图图片 - 里奇维尤阁10号（10hao.webp）",
+      "url": "https://kgznmsl.icu/img/10hao.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：里奇维尤阁10号（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_rooms_willow",
+      "title": "恐鬼症中文百科 · 地图图片 - 柳树街13号（Rooms_Willow.webp）",
+      "url": "https://kgznmsl.icu/img/Rooms_Willow.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：柳树街13号（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_rooms_nells_diner",
+      "title": "恐鬼症中文百科 · 地图图片 - 内尔餐厅（Rooms_Nells_Diner.webp）",
+      "url": "https://kgznmsl.icu/img/Rooms_Nells_Diner.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：内尔餐厅（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_xiaoyingdi",
+      "title": "恐鬼症中文百科 · 地图图片 - 木风营地（xiaoyingdi.webp）",
+      "url": "https://kgznmsl.icu/img/xiaoyingdi.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：木风营地（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_dayingdi",
+      "title": "恐鬼症中文百科 · 地图图片 - 枫林营地（dayingdi.webp）",
+      "url": "https://kgznmsl.icu/img/dayingdi.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：枫林营地（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_rooms_grafton",
+      "title": "恐鬼症中文百科 · 地图图片 - 格拉夫顿农舍（Rooms_Grafton.webp）",
+      "url": "https://kgznmsl.icu/img/Rooms_Grafton.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：格拉夫顿农舍（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_3ceng",
+      "title": "恐鬼症中文百科 · 地图图片 - 布莱斯代尔农舍（3ceng.png）",
+      "url": "https://kgznmsl.icu/img/3ceng.png",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：布莱斯代尔农舍（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_hope",
+      "title": "恐鬼症中文百科 · 地图图片 - 希望角灯塔（hope.webp）",
+      "url": "https://kgznmsl.icu/img/hope.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：希望角灯塔（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_prison",
+      "title": "恐鬼症中文百科 · 地图图片 - 监狱（prison.webp）",
+      "url": "https://kgznmsl.icu/img/prison.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：监狱（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_high_school",
+      "title": "恐鬼症中文百科 · 地图图片 - 褐石高中（high%20school.webp）",
+      "url": "https://kgznmsl.icu/img/high%20school.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：褐石高中（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "kgznmsl_img_yangguang22",
+      "title": "恐鬼症中文百科 · 地图图片 - 阳光牧场精神病院（yangguang22.webp）",
+      "url": "https://kgznmsl.icu/img/yangguang22.webp",
+      "kind": "community",
+      "accessedDate": "2026-12-31",
+      "usage": "普通地图房间与物品相对位置参考：阳光牧场精神病院（仅登记被引用的中文百科地图图片 URL，未复制图片素材）"
+    },
+    {
+      "id": "wattle_key",
+      "title": "Phasmophobia Wiki - Key",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Key",
+      "kind": "wiki",
+      "license": "CC BY-SA 3.0 (Wattle Wiki)",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注来源：车钥匙与钥匙类点位通用说明（四张普通地图的车钥匙笔记）"
+    },
+    {
+      "id": "wattle_car",
+      "title": "Phasmophobia Wiki - Car",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Car",
+      "kind": "wiki",
+      "license": "CC BY-SA 3.0 (Wattle Wiki)",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注来源：车钥匙所在车辆与入户搜索区说明（四张普通地图的车钥匙笔记）"
+    },
+    {
+      "id": "destructoid_42_edgefield_basement_door",
+      "title": "How to unlock the basement door at 42 Edgefield Road in Phasmophobia",
+      "url": "https://www.destructoid.com/how-to-unlock-the-basement-door-at-42-edgefield-road-in-phasmophobia/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注来源：42 Edgefield Road 二楼地下室钥匙与地下室锁门（待验证点位）"
+    },
+    {
+      "id": "youtube_42_edgefield_basement_door",
+      "title": "YouTube 视频 - 42 Edgefield Road 地下室钥匙（aS-PHOv8lzs）",
+      "url": "https://www.youtube.com/watch?v=aS-PHOv8lzs&t=41s",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注来源：42 Edgefield Road 二楼地下室钥匙位置（视频攻略，待验证点位）"
+    },
+    {
+      "id": "dotesports_maple_lodge_campsite_key",
+      "title": "How to find the Maple Lodge Campsite key in Phasmophobia",
+      "url": "https://dotesports.com/general/news/how-to-find-the-maple-lodge-campsite-key-in-phasmophobia",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注来源：Maple Lodge Campsite 木屋钥匙（屋外门垫，待验证点位）"
+    },
+    {
+      "id": "dotesports_point_hope_key",
+      "title": "How to get the Phasmophobia Point Hope key",
+      "url": "https://dotesports.com/phasmophobia/guides/how-to-get-the-phasmophobia-point-hope-key",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注来源：Point Hope 四楼灯室柜钥匙与进球解谜（待验证点位）"
+    },
+    {
+      "id": "douyin_7712710943264289714",
+      "title": "抖音视频 7712710943264289714 - Grafton Farmhouse 待验证点位",
+      "url": "https://www.douyin.com/video/7712710943264289714",
+      "kind": "community-ref",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注待验证来源：Grafton Farmhouse 客厅钢琴区、工作间·裁缝区"
+    },
+    {
+      "id": "douyin_7713006814971790950",
+      "title": "抖音视频 7713006814971790950 - 13 Willow Street 客厅猫箱",
+      "url": "https://www.douyin.com/video/7713006814971790950",
+      "kind": "community-ref",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注待验证来源：13 Willow Street 客厅猫箱"
+    },
+    {
+      "id": "douyin_7713485612507355273",
+      "title": "抖音视频 7713485612507355273 - Camp Woodwind 白帐篷点位",
+      "url": "https://www.douyin.com/video/7713485612507355273",
+      "kind": "community-ref",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注待验证来源：Camp Woodwind 白帐篷内、白帐篷外、帐篷门帘"
+    },
+    {
+      "id": "douyin_7714692232863482586",
+      "title": "抖音视频 7714692232863482586 - Prison 待验证点位",
+      "url": "https://www.douyin.com/video/7714692232863482586",
+      "kind": "community-ref",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注待验证来源：Prison 二楼医务室、甲监区牢房、乙监区牢房"
+    },
+    {
+      "id": "douyin_7716172274726060106",
+      "title": "抖音视频 7716172274726060106 - Brownstone High School 右侧区域待验证点位",
+      "url": "https://www.douyin.com/video/7716172274726060106",
+      "kind": "community-ref",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注待验证来源：Brownstone High School 右侧食堂、右后门旁教室、右侧两间厕所"
+    },
+    {
+      "id": "douyin_7723085044399488626",
+      "title": "抖音视频 7723085044399488626 - Bleasdale Farmhouse 待验证点位",
+      "url": "https://www.douyin.com/video/7723085044399488626",
+      "kind": "community-ref",
+      "accessedDate": "2026-12-31",
+      "usage": "地图附注待验证来源：Bleasdale Farmhouse 客厅钢琴、庭院后门"
     }
   ]
 }

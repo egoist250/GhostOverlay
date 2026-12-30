@@ -1,0 +1,159 @@
+label	repro-rc3-path
+path	C:\Users\Egoist\AppData\Local\Temp\go-verify-20261231\repro-publish\GhostOverlay.dll
+size	3801088
+sha256	1712F3996E4D6B6685D53A6C4930FD79166F4D1B21A6AD5409E74E32D203063F
+machine	Amd64
+magic	PE32Plus
+timestamp	0xDC52AE4A
+linker	48.0
+image_version	0.0
+subsystem_version	4.0
+os_version	4.0
+characteristics	ExecutableImage, LargeAddressAware
+dll_characteristics	HighEntropyVirtualAddressSpace, DynamicBase, NxCompatible, NoSeh, TerminalServerAware
+corflags	ILOnly
+metadata_version	v4.0.30319
+mvid	f7ea6b6c-2700-485a-91b0-84a3d419ec2e
+module_name	GhostOverlay.dll
+entrypoint_rva	0x0600000A
+assembly	GhostOverlay 1.2.3.0 culture=
+type_defs	147
+method_defs	1817
+field_defs	1063
+member_refs	969
+assembly_refs	21
+manifest_resources	2
+custom_attributes	2462
+--- assembly/module custom attributes ---
+attr	ModuleDefinition	System.Runtime.CompilerServices.RefSafetyRulesAttribute	blob=01000B0000000000	ascii=........
+attr	AssemblyDefinition	System.Runtime.CompilerServices.CompilationRelaxationsAttribute	blob=0100080000000000	ascii=........
+attr	AssemblyDefinition	System.Runtime.CompilerServices.RuntimeCompatibilityAttribute	blob=01000100540216577261704E6F6E457863657074696F6E5468726F777301	ascii=....T..WrapNonExceptionThrows.
+attr	AssemblyDefinition	System.Diagnostics.DebuggableAttribute	blob=0100020000000000	ascii=........
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100176173736574732F61746C61732F61746C61732E6A736F6E0000	ascii=...assets/atlas/atlas.json..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002B6173736574732F61746C61732F626173652F31305F7269646765766965775F636F7572742F62312E706E670000	ascii=..+assets/atlas/base/10_ridgeview_court/b1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002B6173736574732F61746C61732F626173652F31305F7269646765766965775F636F7572742F66312E706E670000	ascii=..+assets/atlas/base/10_ridgeview_court/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002B6173736574732F61746C61732F626173652F31305F7269646765766965775F636F7572742F66322E706E670000	ascii=..+assets/atlas/base/10_ridgeview_court/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100296173736574732F61746C61732F626173652F31335F77696C6C6F775F7374726565742F62312E706E670000	ascii=..)assets/atlas/base/13_willow_street/b1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100296173736574732F61746C61732F626173652F31335F77696C6C6F775F7374726565742F66312E706E670000	ascii=..)assets/atlas/base/13_willow_street/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002A6173736574732F61746C61732F626173652F34325F656467656669656C645F726F61642F62312E706E670000	ascii=..*assets/atlas/base/42_edgefield_road/b1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002A6173736574732F61746C61732F626173652F34325F656467656669656C645F726F61642F66312E706E670000	ascii=..*assets/atlas/base/42_edgefield_road/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002A6173736574732F61746C61732F626173652F34325F656467656669656C645F726F61642F66322E706E670000	ascii=..*assets/atlas/base/42_edgefield_road/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002B6173736574732F61746C61732F626173652F365F74616E676C65776F6F645F64726976652F62312E706E670000	ascii=..+assets/atlas/base/6_tanglewood_drive/b1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002B6173736574732F61746C61732F626173652F365F74616E676C65776F6F645F64726976652F66312E706E670000	ascii=..+assets/atlas/base/6_tanglewood_drive/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002B6173736574732F61746C61732F626173652F626C65617364616C655F6661726D686F7573652F612E706E670000	ascii=..+assets/atlas/base/bleasdale_farmhouse/a.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002C6173736574732F61746C61732F626173652F626C65617364616C655F6661726D686F7573652F66312E706E670000	ascii=..,assets/atlas/base/bleasdale_farmhouse/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002C6173736574732F61746C61732F626173652F626C65617364616C655F6661726D686F7573652F66322E706E670000	ascii=..,assets/atlas/base/bleasdale_farmhouse/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002F6173736574732F61746C61732F626173652F62726F776E73746F6E655F686967685F7363686F6F6C2F66312E706E670000	ascii=../assets/atlas/base/brownstone_high_school/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002F6173736574732F61746C61732F626173652F62726F776E73746F6E655F686967685F7363686F6F6C2F66322E706E670000	ascii=../assets/atlas/base/brownstone_high_school/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002F6173736574732F61746C61732F626173652F62726F776E73746F6E655F686967685F7363686F6F6C2F6C312E706E670000	ascii=../assets/atlas/base/brownstone_high_school/l1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01003A6173736574732F61746C61732F626173652F62726F776E73746F6E655F686967685F7363686F6F6C5F726573747269637465642F66312E706E670000	ascii=..:assets/atlas/base/brownstone_high_school_restricted/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100256173736574732F61746C61732F626173652F63616D705F776F6F6477696E642F672E706E670000	ascii=..%assets/atlas/base/camp_woodwind/g.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100296173736574732F61746C61732F626173652F67726166746F6E5F6661726D686F7573652F612E706E670000	ascii=..)assets/atlas/base/grafton_farmhouse/a.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002A6173736574732F61746C61732F626173652F67726166746F6E5F6661726D686F7573652F66312E706E670000	ascii=..*assets/atlas/base/grafton_farmhouse/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002A6173736574732F61746C61732F626173652F67726166746F6E5F6661726D686F7573652F66322E706E670000	ascii=..*assets/atlas/base/grafton_farmhouse/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002D6173736574732F61746C61732F626173652F6D61706C655F6C6F6467655F63616D70736974652F66322E706E670000	ascii=..-assets/atlas/base/maple_lodge_campsite/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002C6173736574732F61746C61732F626173652F6D61706C655F6C6F6467655F63616D70736974652F672E706E670000	ascii=..,assets/atlas/base/maple_lodge_campsite/g.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100246173736574732F61746C61732F626173652F6E656C6C735F64696E65722F66312E706E670000	ascii=..$assets/atlas/base/nells_diner/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66312E706E670000	ascii=..#assets/atlas/base/point_hope/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100246173736574732F61746C61732F626173652F706F696E745F686F70652F6631302E706E670000	ascii=..$assets/atlas/base/point_hope/f10.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66322E706E670000	ascii=..#assets/atlas/base/point_hope/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66332E706E670000	ascii=..#assets/atlas/base/point_hope/f3.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66342E706E670000	ascii=..#assets/atlas/base/point_hope/f4.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66352E706E670000	ascii=..#assets/atlas/base/point_hope/f5.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66362E706E670000	ascii=..#assets/atlas/base/point_hope/f6.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66372E706E670000	ascii=..#assets/atlas/base/point_hope/f7.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66382E706E670000	ascii=..#assets/atlas/base/point_hope/f8.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100236173736574732F61746C61732F626173652F706F696E745F686F70652F66392E706E670000	ascii=..#assets/atlas/base/point_hope/f9.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002E6173736574732F61746C61732F626173652F706F696E745F686F70655F726573747269637465642F66312E706E670000	ascii=...assets/atlas/base/point_hope_restricted/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002E6173736574732F61746C61732F626173652F706F696E745F686F70655F726573747269637465642F66322E706E670000	ascii=...assets/atlas/base/point_hope_restricted/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002E6173736574732F61746C61732F626173652F706F696E745F686F70655F726573747269637465642F66332E706E670000	ascii=...assets/atlas/base/point_hope_restricted/f3.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01001F6173736574732F61746C61732F626173652F707269736F6E2F66312E706E670000	ascii=...assets/atlas/base/prison/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01001F6173736574732F61746C61732F626173652F707269736F6E2F66322E706E670000	ascii=...assets/atlas/base/prison/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01001F6173736574732F61746C61732F626173652F707269736F6E2F6C312E706E670000	ascii=...assets/atlas/base/prison/l1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=01002A6173736574732F61746C61732F626173652F707269736F6E5F726573747269637465642F66312E706E670000	ascii=..*assets/atlas/base/prison_restricted/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100226173736574732F61746C61732F626173652F7363686F6F6C5F32312F66312E706E670000	ascii=.."assets/atlas/base/school_21/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100226173736574732F61746C61732F626173652F7363686F6F6C5F32312F66322E706E670000	ascii=.."assets/atlas/base/school_21/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100226173736574732F61746C61732F626173652F7363686F6F6C5F32342F66312E706E670000	ascii=.."assets/atlas/base/school_24/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100226173736574732F61746C61732F626173652F7363686F6F6C5F32342F66322E706E670000	ascii=.."assets/atlas/base/school_24/f2.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100396173736574732F61746C61732F626173652F73756E6E795F6D6561646F77735F6D656E74616C5F696E737469747574696F6E2F62312E706E670000	ascii=..9assets/atlas/base/sunny_meadows_mental_institution/b1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100396173736574732F61746C61732F626173652F73756E6E795F6D6561646F77735F6D656E74616C5F696E737469747574696F6E2F66312E706E670000	ascii=..9assets/atlas/base/sunny_meadows_mental_institution/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100396173736574732F61746C61732F626173652F73756E6E795F6D6561646F77735F6D656E74616C5F696E737469747574696F6E2F6C312E706E670000	ascii=..9assets/atlas/base/sunny_meadows_mental_institution/l1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100446173736574732F61746C61732F626173652F73756E6E795F6D6561646F77735F6D656E74616C5F696E737469747574696F6E5F726573747269637465642F66312E706E670000	ascii=..Dassets/atlas/base/sunny_meadows_mental_institution_restricted/f1.png..
+attr	AssemblyDefinition	System.Windows.Resources.AssemblyAssociatedContentFileAttribute	blob=0100446173736574732F61746C61732F626173652F73756E6E795F6D6561646F77735F6D656E74616C5F696E737469747574696F6E5F726573747269637465642F6C312E706E670000	ascii=..Dassets/atlas/base/sunny_meadows_mental_institution_restricted/l1.png..
+attr	AssemblyDefinition	System.Runtime.Versioning.TargetFrameworkAttribute	blob=0100192E4E4554436F72654170702C56657273696F6E3D7631302E300100540E144672616D65776F726B446973706C61794E616D65092E4E45542031302E30	ascii=....NETCoreApp,Version=v10.0..T..FrameworkDisplayName..NET 10.0
+attr	AssemblyDefinition	System.Reflection.AssemblyCompanyAttribute	blob=01000C47686F73744F7665726C61790000	ascii=...GhostOverlay..
+attr	AssemblyDefinition	System.Reflection.AssemblyConfigurationAttribute	blob=01000752656C656173650000	ascii=...Release..
+attr	AssemblyDefinition	System.Reflection.AssemblyDescriptionAttribute	blob=010031506861736D6F70686F62696120E7A6BBE7BABFE6B8B8E6888FE8B584E69699E69FA5E8AFA2E8BE85E58AA9E5B7A5E585B70000	ascii=..1Phasmophobia ......................................
+attr	AssemblyDefinition	System.Reflection.AssemblyFileVersionAttribute	blob=010007312E322E332E300000	ascii=...1.2.3.0..
+attr	AssemblyDefinition	System.Reflection.AssemblyInformationalVersionAttribute	blob=010005312E322E330000	ascii=...1.2.3..
+attr	AssemblyDefinition	System.Reflection.AssemblyProductAttribute	blob=01000C47686F73744F7665726C61790000	ascii=...GhostOverlay..
+attr	AssemblyDefinition	System.Reflection.AssemblyTitleAttribute	blob=01000C47686F73744F7665726C61790000	ascii=...GhostOverlay..
+attr	AssemblyDefinition	System.Runtime.CompilerServices.InternalsVisibleToAttribute	blob=01001747686F73744F7665726C61792E536D6F6B6554657374730000	ascii=...GhostOverlay.SmokeTests..
+attr	AssemblyDefinition	System.Runtime.Versioning.TargetPlatformAttribute	blob=01000A57696E646F7773372E300000	ascii=...Windows7.0..
+attr	AssemblyDefinition	System.Runtime.Versioning.SupportedOSPlatformAttribute	blob=01000A57696E646F7773372E300000	ascii=...Windows7.0..
+--- assembly references ---
+asmref	System.Runtime 10.0.0.0 token=0x0000277C
+asmref	PresentationCore 10.0.0.0 token=0x00002785
+asmref	PresentationFramework 10.0.0.0 token=0x00002785
+asmref	System.Threading 10.0.0.0 token=0x0000277C
+asmref	System.Drawing.Primitives 10.0.0.0 token=0x0000277C
+asmref	WindowsBase 10.0.0.0 token=0x00002785
+asmref	System.Xaml 10.0.0.0 token=0x0000278E
+asmref	System.Runtime.InteropServices 10.0.0.0 token=0x0000277C
+asmref	System.Collections 10.0.0.0 token=0x0000277C
+asmref	System.Text.RegularExpressions 10.0.0.0 token=0x0000277C
+asmref	System.Text.Json 10.0.0.0 token=0x00002797
+asmref	System.Linq 10.0.0.0 token=0x0000277C
+asmref	System.Diagnostics.Process 10.0.0.0 token=0x0000277C
+asmref	System.Windows.Forms 10.0.0.0 token=0x0000278E
+asmref	System.Drawing.Common 10.0.0.0 token=0x00002797
+asmref	System.Security.Cryptography 10.0.0.0 token=0x0000277C
+asmref	Microsoft.Win32.Primitives 10.0.0.0 token=0x0000277C
+asmref	System.ComponentModel.Primitives 10.0.0.0 token=0x0000277C
+asmref	System.Memory 10.0.0.0 token=0x00002797
+asmref	System.Text.Encoding.Extensions 10.0.0.0 token=0x0000277C
+asmref	System.Text.Encodings.Web 10.0.0.0 token=0x00002797
+--- manifest resources ---
+resource	GhostOverlay.g.resources	attrs=Public	offset=0
+resource	GhostOverlay.FieldNotes.json	attrs=Public	offset=3036016
+--- debug directory ---
+debugdir	CodeView	major=256	minor=20557	stamp=0x9CA82D85	size=41	rva=0x00337838	offset=0x00335A38	isPortableCodeView=True
+  codeview	guid=af4a402e-f1f0-44f8-a524-fe98e812d251	age=1	path=GhostOverlay.pdb
+  codeview_path_ascii	GhostOverlay.pdb
+debugdir	PdbChecksum	major=1	minor=0	stamp=0x00000000	size=39	rva=0x00337861	offset=0x00335A61	isPortableCodeView=False
+  pdbchecksum	blob=534841323536002E404AAFF0F1F8142524FE98E812D251852DA89C6AF36A0F887829A0CD7BA8BB
+debugdir	Reproducible	major=0	minor=0	stamp=0x00000000	size=0	rva=0x00000000	offset=0x00000000	isPortableCodeView=False
+  reproducible	len=0	sha256_of_blob=E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	blob=
+debugdir	EmbeddedPortablePdb	major=256	minor=256	stamp=0x00000000	size=51111	rva=0x00337888	offset=0x00335A88	isPortableCodeView=False
+--- embedded portable PDB ---
+  pdb_id	2E404AAFF0F1F844A524FE98E812D251852DA89C
+  pdb_id_guid	af4a402e-f1f0-44f8-a524-fe98e812d251
+  pdb_id_stamp	0x9CA82D85
+  pdb_documents	60
+  pdb_method_debug_info	1817
+  pdb_custom_debug_info	23
+  pdb_docs_algorithms	8829d00f-11b8-4213-878b-770e8597ac16,ff1816ec-aa5e-4d10-87f7-6f4963833460
+--- pdb custom debug info kinds ---
+  cdi	ModuleDefinition	b5feec05-8cd0-4a83-96da-466284bb4bd8	C72C9CBD4CCF1F975EA06282775BEE8DB7BCF203DE4E9756BA46F9CC19709004	version.2.compiler-version.5.9.0-1.26570.119+13555f31c663b9fca05fc48a172e8be68c334d5c.language.C#.source-file-count.51.output-kind.WindowsApplication.optimization.release.platform.X64.runtime-version.
+  cdi	ModuleDefinition	7e4d4708-096e-4c5c-aeda-cb10ba6a740d	BF2108F4051EECFA21414545933420AFCDA57FE17B18F20A5D5F4513989F39BA	Accessibility.dll......j....;......G....}d./Microsoft.CSharp.dll.....o.....s.R....G..7ZZU.zMicrosoft.VisualBasic.Core.dll...`xi.. ....o....A...F}l..Microsoft.VisualBasic.dll....?........T...oC.1|].4.|
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	265FDA17A34611B1533D8A281FF680DC5791B0CE0A11C25B35E11C8E75685509	'
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	32EBB1ABCC1C601CEB9C4E3C4FABA0CAA5B85BB98C4F1E6612C40FAA528A91C9	(
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	BA5EC51D07A4AC0E951608704431D59A02B21A4E951ACC10505A8DC407C501EE	)
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	684888C0EBB17F374298B65EE2807526C066094C701BCC7EBBE1C1095F494FC1	*
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	A318C24216DEFE206FEEB73EF5BE00033FA9C4A74D0B967F6532A26CA5906D3B	+
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	D03502C43D74A30B936740A9517DC4EA2B2AD7168CAA0A774CEFE793CE0B33E7	,
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	3973E022E93220F9212C18D0D0C543AE7C309E46640DA93A4A0314DE999F5112	-
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	CDB4EE2AEA69CC6A83331BBE96DC2CAA9A299D21329EFB0336FC02A82E1839A8	.
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	452BA1DDEF80246C48BE7690193C76C1D61185906BE9401014FE14F1BE64B74F	.
+  cdi	LocalVariable	ed9fdf71-8879-4747-8ed3-fe5ede3ce710	5F2819D8752E1F34A10E5C2B9714BABCE75897EF71D3468BEFF81752878E27A1	Button.Text.
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	9D1E0E2D9459D06523AD13E28A4093C2316BAAFE7AEC5B25F30EBA2E113599C4	.
+  cdi	TypeDefinition	932e74bc-dba9-4478-8d46-0f32a7bab3d3	4D7B3EF7300ACF70C892D8327DB8272F54434ADBC61A4E130A563CB59A0D0F47	.
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	
+  cdi	LocalVariable	ed9fdf71-8879-4747-8ed3-fe5ede3ce710	3891AB48A5F8C6C47FE63BF630B4C1B320BCC3B7086227C6AF6F6223B182852D	VirtualKey.Display.
+  cdi	LocalVariable	ed9fdf71-8879-4747-8ed3-fe5ede3ce710	7F42785FFEEA5A5A1BA4F70C0761B94E2B235814B6392ED9B071ED5981D56B53	Label.Gesture.
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	
+  cdi	MethodDefinition	9d40ace1-c703-4d0e-bf41-7243060a8fb5	E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855	

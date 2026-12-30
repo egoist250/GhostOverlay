@@ -35,6 +35,7 @@ internal sealed class OverlayController : IDisposable
     private TrayIconService? _tray;
     private MapQueryWindow? _mapWindow;
     private GhostQueryWindow? _ghostWindow;
+    private Window? _activeDialog;
 
     private bool _disposed;
     private bool _dialogOpen;
@@ -96,6 +97,9 @@ internal sealed class OverlayController : IDisposable
 
     /// <summary>测试用：覆盖实时前台窗口查询，避免离线测试受桌面上其他真实应用前台状态干扰。</summary>
     internal Func<IntPtr>? ForegroundWindowProviderForTest { get; set; }
+
+    /// <summary>测试用：覆盖主循环的游戏窗口发现结果，便于离线确定性验证 Tick（不影响生产路径）。</summary>
+    internal Func<bool, GameWindowSnapshot?>? TrackerPollOverrideForTest { get; set; }
 
     /// <summary>测试用：覆盖“归还游戏焦点”调用，用于在无真实前台控制权的离线环境验证焦点决策。</summary>
     internal Func<IntPtr, bool>? ReturnFocusToGameOverrideForTest { get; set; }
@@ -179,6 +183,13 @@ internal sealed class OverlayController : IDisposable
             {
                 _lastTickError = ex.Message;
                 _logger.Error("主循环轮询异常", ex);
+                try
+                {
+                    _tray?.ShowWarning("GhostOverlay 运行异常", "界面刷新异常，已记录到内存日志；可运行 --diagnostics 查看。");
+                }
+                catch
+                {
+                }
             }
 
             try
@@ -201,7 +212,9 @@ internal sealed class OverlayController : IDisposable
             _nextRediscoveryAt = now + (_latestSnapshot.HasValue ? GameRediscoverMs : NoGameRediscoverMs);
         }
 
-        GameWindowSnapshot? snapshot = _tracker.Poll(rediscover);
+        GameWindowSnapshot? snapshot = TrackerPollOverrideForTest != null
+            ? TrackerPollOverrideForTest(rediscover)
+            : _tracker.Poll(rediscover);
         _latestSnapshot = snapshot;
         bool gamePresent = snapshot.HasValue;
         IntPtr currentHandle = snapshot?.Handle ?? IntPtr.Zero;
@@ -238,6 +251,23 @@ internal sealed class OverlayController : IDisposable
                 HideGhostWindow();
             }
 
+            if (_dialogOpen)
+            {
+                // 游戏不在时也可从托盘打开设置/选图：同样按实时前台决定对话框是否置顶；切到其他程序时收起鬼魂面板但保留状态。
+                bool dialogOwnForeground = IsOwnWindowForeground(GetForegroundWindow());
+                ApplyDialogForegroundState(dialogOwnForeground);
+                if (!dialogOwnForeground && _session.GhostPanelOpen)
+                {
+                    HideGhostWindow();
+                }
+                else if (dialogOwnForeground && !_session.IsPaused && _session.GhostPanelOpen && _ghostWindow is { IsVisible: false } &&
+                         GetNoGameWorkAreaBox() is PanelDock.Box available)
+                {
+                    ShowGhostWindow(available, activateForInteraction: false);
+                    ApplyPanelInteraction();
+                }
+            }
+
             UpdateTray(null);
             SetTimerInterval(NoGameTickMs);
             return;
@@ -247,9 +277,42 @@ internal sealed class OverlayController : IDisposable
         PanelDock.Box? clientBox = GameClientArea.TryGetBox(current.Handle);
         if (clientBox is not PanelDock.Box currentClient)
         {
-            // 游戏最小化或客户区无效：先隐藏，不重排、不写回异常尺寸/位置，保持状态待恢复。
+            // 游戏最小化或客户区无效：先按实时前台归属判断。
+            // 若本应用交互窗口（地图/鬼魂/对话框）仍在前台（例如独占全屏失焦导致游戏被最小化），
+            // 保留面板可见与状态，跳过重排、不写回异常尺寸/位置；其他程序前台时才隐藏。
+            UpdateForegroundTracking(current.Handle);
+            bool allowed = ComputeAllowedForeground(current, out bool ownInForeground, out _);
+            _wasAllowedForeground = false;
+            _inputNeedsSync = true;
+            if (_dialogOpen)
+            {
+                ApplyDialogForegroundState(ownInForeground);
+            }
+
+            if (ownInForeground)
+            {
+                // 保留最近一次有效客户区仅用于最小化期间恢复此前已隐藏的已有面板；不重排异常尺寸、不写 Anchor，
+                // _layoutDirty 保证客户区恢复有效后重新正常布局。
+                _layoutDirty = true;
+                if (!_session.IsPaused)
+                {
+                    if (_dialogOpen)
+                    {
+                        RestorePanelsForDialogWithoutClientArea();
+                    }
+                    else
+                    {
+                        SyncWindowVisibility(allowed, preserveOwnForegroundWithoutClientArea: true);
+                    }
+                }
+
+                UpdateTray(current);
+                SetTimerInterval(UnfocusedTickMs);
+                return;
+            }
+
+            // 本应用不在前台（其他软件前台或游戏已最小化且用户离开）：仅隐藏，不关闭，保留全部状态。
             HidePanels();
-            _lastClientBox = null;
             _layoutDirty = true;
             _focusBorrowedFromGame = false;
             UpdateTray(current);
@@ -267,13 +330,13 @@ internal sealed class OverlayController : IDisposable
 
         if (_dialogOpen)
         {
-            // 设置/选图对话框打开期间保持面板可见以支持界面大小实时预览；不处理快捷键。
+            // 设置/选图对话框打开期间按实时前台许可处理：游戏或本应用（对话框/面板）前台时保持可见并实时预览；
+            // 其他程序前台时隐藏面板并暂停对话框置顶（保留 _dialogOpen/对话框实例与全部状态），回到本应用/游戏后恢复。
             _inputNeedsSync = true;
-            ApplyPanelInteraction();
-            if (_layoutDirty)
-            {
-                ArrangeVisiblePanels(currentClient);
-            }
+            _wasAllowedForeground = false;
+            bool dialogAllowed = ComputeAllowedForeground(current, out _, out _);
+            ApplyDialogForegroundState(dialogAllowed);
+            SyncWindowVisibility(dialogAllowed);
 
             UpdateTray(current);
             SetTimerInterval(UnfocusedTickMs);
@@ -375,20 +438,23 @@ internal sealed class OverlayController : IDisposable
         IntPtr gameHwnd = current.Handle;
         IntPtr mapHwnd = GetWindowHandle(_mapWindow);
         IntPtr ghostHwnd = GetWindowHandle(_ghostWindow);
+        IntPtr dialogHwnd = GetWindowHandle(_activeDialog);
         gameForeground = gameHwnd != IntPtr.Zero &&
                          foreground == gameHwnd &&
                          !current.IsMinimized &&
                          current.HasClientArea;
         ownForeground = foreground != IntPtr.Zero &&
                         ((mapHwnd != IntPtr.Zero && foreground == mapHwnd) ||
-                         (ghostHwnd != IntPtr.Zero && foreground == ghostHwnd));
+                         (ghostHwnd != IntPtr.Zero && foreground == ghostHwnd) ||
+                         (dialogHwnd != IntPtr.Zero && foreground == dialogHwnd));
         return IsForegroundAllowed(
             foreground,
             mapHwnd,
             ghostHwnd,
             gameForeground,
             current.IsMinimized,
-            current.HasClientArea);
+            current.HasClientArea,
+            dialogHwnd);
     }
 
     /// <summary>
@@ -401,11 +467,13 @@ internal sealed class OverlayController : IDisposable
         IntPtr ghostWindowHandle,
         bool gameForeground,
         bool gameMinimized,
-        bool gameHasClientArea)
+        bool gameHasClientArea,
+        IntPtr dialogWindowHandle = default)
     {
         bool ownForeground = foregroundWindow != IntPtr.Zero &&
                              ((mapWindowHandle != IntPtr.Zero && foregroundWindow == mapWindowHandle) ||
-                              (ghostWindowHandle != IntPtr.Zero && foregroundWindow == ghostWindowHandle));
+                              (ghostWindowHandle != IntPtr.Zero && foregroundWindow == ghostWindowHandle) ||
+                              (dialogWindowHandle != IntPtr.Zero && foregroundWindow == dialogWindowHandle));
         // 本应用交互窗口在前台时始终允许交互：独占全屏游戏失焦时可能被系统最小化，
         // 不能因此把刚取得焦点的 F7 面板立刻隐藏。
         if (ownForeground)
@@ -430,8 +498,111 @@ internal sealed class OverlayController : IDisposable
 
         IntPtr mapHwnd = GetWindowHandle(_mapWindow);
         IntPtr ghostHwnd = GetWindowHandle(_ghostWindow);
+        IntPtr dialogHwnd = GetWindowHandle(_activeDialog);
         return (mapHwnd != IntPtr.Zero && foreground == mapHwnd) ||
-               (ghostHwnd != IntPtr.Zero && foreground == ghostHwnd);
+               (ghostHwnd != IntPtr.Zero && foreground == ghostHwnd) ||
+               (dialogHwnd != IntPtr.Zero && foreground == dialogHwnd);
+    }
+
+    /// <summary>
+    /// 设置/选图模态对话框的置顶与前台策略：游戏/本应用在前台时保持 Topmost；
+    /// 切到其他程序时取消置顶、临时恢复任务栏入口并置于当前前台应用之后，
+    /// 避免 Topmost 模态对话框压住其他软件，同时仍可从任务栏/Alt+Tab 切回；不隐藏/不关闭对话框、不改变焦点。
+    /// </summary>
+    private void ApplyDialogForegroundState(bool ownOrGameForeground)
+    {
+        Window? dialog = _activeDialog;
+        if (dialog == null)
+        {
+            return;
+        }
+
+        try
+        {
+            if (ownOrGameForeground)
+            {
+                if (dialog.ShowInTaskbar)
+                {
+                    dialog.ShowInTaskbar = false;
+                }
+
+                if (!dialog.Topmost)
+                {
+                    dialog.Topmost = true;
+                }
+            }
+            else
+            {
+                if (dialog.Topmost)
+                {
+                    dialog.Topmost = false;
+                }
+
+                if (!dialog.ShowInTaskbar)
+                {
+                    dialog.ShowInTaskbar = true;
+                }
+
+                // WPF 取消 Topmost 会把窗口放到普通窗口带顶部，可能仍盖住当前前台的其他应用；
+                // 这里主动插到实时前台窗口之后，不激活、不移动、不改变尺寸。
+                IntPtr dialogHwnd = GetWindowHandle(dialog);
+                IntPtr foreground = GetForegroundWindow();
+                if (dialogHwnd != IntPtr.Zero && foreground != IntPtr.Zero && foreground != dialogHwnd)
+                {
+                    NativeMethods.SetWindowPos(
+                        dialogHwnd,
+                        foreground,
+                        0,
+                        0,
+                        0,
+                        0,
+                        0x0001 | 0x0002 | 0x0010);
+                }
+            }
+        }
+        catch
+        {
+            // 对话框可能正在关闭；置顶/任务栏切换失败不得影响模态循环返回与焦点。
+        }
+    }
+
+    private static PanelDock.Box? GetNoGameWorkAreaBox() =>
+        MonitorLayout.TryGetWorkArea(IntPtr.Zero, out PixelRect workArea, out _)
+            ? PanelWindowPlacement.ToDockBox(workArea)
+            : null;
+
+    /// <summary>
+    /// 游戏最小化/无客户区但对话框仍在前台：按最近有效客户区恢复此前因切到其他程序而隐藏的已有面板；
+    /// 不新建窗口、不重排异常尺寸、不写 Anchor、不抢焦点，待客户区恢复后由正常布局接管。
+    /// </summary>
+    private void RestorePanelsForDialogWithoutClientArea()
+    {
+        if (_lastClientBox is not PanelDock.Box lastClient)
+        {
+            ApplyPanelInteraction();
+            return;
+        }
+
+        bool mapWanted = _session.IsMapWindowRequested(_settings.MapPanelMode) || _session.MapPickerOpen;
+        if (mapWanted && _mapWindow is { IsVisible: false })
+        {
+            ShowMapWindow(lastClient);
+        }
+        else if (!mapWanted && _mapWindow is { IsVisible: true })
+        {
+            HideMapWindow();
+        }
+
+        if (_session.IsGhostWindowRequested && _ghostWindow is { IsVisible: false })
+        {
+            ShowGhostWindow(lastClient, activateForInteraction: false);
+        }
+        else if (!_session.IsGhostWindowRequested && _ghostWindow is { IsVisible: true })
+        {
+            HideGhostWindow();
+        }
+
+        ApplyPanelInteraction();
     }
 
     private static IntPtr GetWindowHandle(Window? window)
@@ -647,7 +818,7 @@ internal sealed class OverlayController : IDisposable
         return (map.Floors, string.IsNullOrWhiteSpace(map.LayoutLabel) ? "默认方案" : map.LayoutLabel);
     }
 
-    private void SyncWindowVisibility(bool allowedForeground)
+    private void SyncWindowVisibility(bool allowedForeground, bool preserveOwnForegroundWithoutClientArea = false)
     {
         if (_disposed)
         {
@@ -657,14 +828,22 @@ internal sealed class OverlayController : IDisposable
         PanelDock.Box? clientBox = _latestSnapshot is GameWindowSnapshot snapshot
             ? GameClientArea.TryGetBox(snapshot.Handle)
             : null;
-        bool visible = allowedForeground && !_session.IsPaused && !_dialogOpen && clientBox != null;
+        bool visible = allowedForeground && !_session.IsPaused &&
+                       (clientBox != null || (preserveOwnForegroundWithoutClientArea && allowedForeground));
         if (!visible)
         {
             HidePanels();
             return;
         }
 
-        PanelDock.Box client = clientBox!.Value;
+        if (clientBox is not PanelDock.Box client)
+        {
+            // 游戏最小化/无客户区但本应用交互窗口在前台：保留现有面板可见，不重排、不写回异常尺寸/位置；
+            // 客户区恢复有效后再走正常布局。
+            ApplyPanelInteraction();
+            return;
+        }
+
         if (_lastClientBox is not PanelDock.Box last || last != client)
         {
             _lastClientBox = client;
@@ -1490,10 +1669,20 @@ internal sealed class OverlayController : IDisposable
         else
         {
             _logger.Info($"辅助显示已恢复（{source}）：恢复暂停前可见面板与全部查询状态。");
-            if (_latestSnapshot is GameWindowSnapshot snapshot && !_dialogOpen)
+            if (!_dialogOpen)
             {
-                bool allowed = ComputeAllowedForeground(snapshot, out _, out _);
-                SyncWindowVisibility(allowed);
+                if (_latestSnapshot is GameWindowSnapshot snapshot)
+                {
+                    bool allowed = ComputeAllowedForeground(snapshot, out _, out _);
+                    SyncWindowVisibility(allowed);
+                }
+                else if (_session.GhostPanelOpen && _ghostWindow is { IsVisible: false } &&
+                         GetNoGameWorkAreaBox() is PanelDock.Box available)
+                {
+                    // 无游戏时经托盘打开的鬼魂窗被暂停隐藏后，恢复时按工作区回退复用已有实例重新显示，不抢焦点、不新建窗口。
+                    ShowGhostWindow(available, activateForInteraction: false);
+                    ApplyPanelInteraction();
+                }
             }
         }
 
@@ -1530,6 +1719,7 @@ internal sealed class OverlayController : IDisposable
                 _repository.Maps,
                 _session.MapId,
                 canEndSurvey: _session.IsSurveyActive);
+            _activeDialog = dialog;
             bool? accepted = dialog.ShowDialog();
             if (accepted == true)
             {
@@ -1552,6 +1742,7 @@ internal sealed class OverlayController : IDisposable
         }
         finally
         {
+            _activeDialog = null;
             _dialogOpen = false;
             _inputNeedsSync = true;
             _wasAllowedForeground = false;
@@ -1576,22 +1767,29 @@ internal sealed class OverlayController : IDisposable
 
         _session.SetGhostPanelOpen(true);
         PanelDock.Box? client = GetCurrentGameClientBox();
-        if (client == null && MonitorLayout.TryGetWorkArea(IntPtr.Zero, out PixelRect workArea, out _))
+        if (_latestSnapshot == null)
         {
             // 游戏未运行时从托盘显式打开：使用默认显示器工作区作为可用范围，仍不写任何位置记录。
-            client = PanelWindowPlacement.ToDockBox(workArea);
+            client ??= GetNoGameWorkAreaBox();
         }
 
-        if (client is PanelDock.Box available)
+        if (_latestSnapshot == null)
         {
-            // 托盘是显式用户操作：每次打开都重新激活窗口进入鼠标交互状态。
+            if (client is PanelDock.Box available)
+            {
+                // 托盘是显式用户操作：每次打开都重新激活窗口进入鼠标交互状态。
+                ShowGhostWindow(available, activateForInteraction: true);
+                ApplyPanelInteraction();
+            }
+        }
+        else if (client is PanelDock.Box available)
+        {
+            // 游戏存在且客户区有效：托盘显式操作，显示并激活窗口进入鼠标交互状态。
             ShowGhostWindow(available, activateForInteraction: true);
             ApplyPanelInteraction();
         }
-        else if (_latestSnapshot is GameWindowSnapshot snapshot)
-        {
-            SyncWindowVisibility(ComputeAllowedForeground(snapshot, out _, out _));
-        }
+        // 游戏存在但最小化/无客户区：只保留 GhostPanelOpen 意图与托盘状态，不显示、不激活、不抢焦点；
+        // 待游戏恢复有效客户区且前台许可时由 SyncWindowVisibility 显示。
 
         UpdateTray(_latestSnapshot);
     }
@@ -1616,6 +1814,7 @@ internal sealed class OverlayController : IDisposable
                 _settings,
                 ApplyPreviewSettings,
                 onResetPanelPositions: ResetAllPanelPositions);
+            _activeDialog = dialog;
             bool? accepted = dialog.ShowDialog();
             if (accepted == true && dialog.ResultSettings != null)
             {
@@ -1653,6 +1852,7 @@ internal sealed class OverlayController : IDisposable
         }
         finally
         {
+            _activeDialog = null;
             _dialogOpen = false;
             _inputNeedsSync = true;
             _wasAllowedForeground = false;
@@ -1696,7 +1896,11 @@ internal sealed class OverlayController : IDisposable
 
             if (previousForeground == gameHwnd)
             {
-                ReturnFocusToGame(gameHwnd);
+                if (IsFocusHandoffSafe(GetForegroundWindow()))
+                {
+                    ReturnFocusToGame(gameHwnd);
+                }
+
                 return;
             }
         }

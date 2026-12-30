@@ -71,6 +71,12 @@ internal static class AtlasOverlayLoader
         ref int referenceErrors,
         ref int coordinateErrors)
     {
+        if (atlas == null)
+        {
+            issues.Add($"{atlasRelativePath} 为 null，已跳过 Atlas 合并。");
+            return new AtlasApplyResult { Loaded = false };
+        }
+
         var result = new AtlasApplyResult { Loaded = true };
         int initialReferenceErrors = referenceErrors;
         int initialCoordinateErrors = coordinateErrors;
@@ -86,9 +92,16 @@ internal static class AtlasOverlayLoader
         }
 
         // ---- legend -> items（Atlas 颜色/编号为准） ----
-        bool legendOk = atlas.Legend.Count == 7;
+        List<AtlasLegendItem> legendEntries = atlas.Legend ?? new List<AtlasLegendItem>();
+        if (atlas.Legend == null)
+        {
+            issues.Add($"{atlasRelativePath} 的 legend 为 null，已按空图例处理。");
+            referenceErrors++;
+        }
+
+        bool legendOk = legendEntries.Count == 7;
         var legendPins = new HashSet<int>();
-        foreach (AtlasLegendItem? legend in atlas.Legend)
+        foreach (AtlasLegendItem? legend in legendEntries)
         {
             if (legend == null || legend.Pin < 1 || legend.Pin > 7 || !legendPins.Add(legend.Pin) ||
                 string.IsNullOrWhiteSpace(legend.ItemKey) || !itemsById.TryGetValue(legend.ItemKey, out CursedItemDefinition? item))
@@ -127,9 +140,23 @@ internal static class AtlasOverlayLoader
         }
 
         // ---- map matching（按受限标志 + key/英文名/别名；禁止普通/受限混配） ----
-        var atlasByExistingMap = new Dictionary<MapDefinition, AtlasMap>();
-        foreach (AtlasMap atlasMap in atlas.Maps)
+        List<AtlasMap> atlasMaps = atlas.Maps ?? new List<AtlasMap>();
+        if (atlas.Maps == null)
         {
+            issues.Add($"{atlasRelativePath} 的 maps 为 null，已按空地图列表处理。");
+            referenceErrors++;
+        }
+
+        var atlasByExistingMap = new Dictionary<MapDefinition, AtlasMap>();
+        foreach (AtlasMap? atlasMap in atlasMaps)
+        {
+            if (atlasMap == null)
+            {
+                issues.Add($"{atlasRelativePath} 存在空的 Atlas 地图条目，已跳过。");
+                referenceErrors++;
+                continue;
+            }
+
             if (string.IsNullOrWhiteSpace(atlasMap.Key) || !atlasMapsSeen.Add(atlasMap.Key))
             {
                 issues.Add($"{atlasRelativePath} 存在空 key 或重复 Atlas 地图 key：{atlasMap.Key}");
@@ -160,9 +187,9 @@ internal static class AtlasOverlayLoader
             atlasMapByExistingId[existing.Id] = atlasMap;
         }
 
-        if (atlas.Maps.Count != 17 || atlasByExistingMap.Count != 17 || maps.Count != 17)
+        if (atlasMaps.Count != 17 || atlasByExistingMap.Count != 17 || maps.Count != 17)
         {
-            issues.Add($"{atlasRelativePath} 地图数量异常：Atlas={atlas.Maps.Count}，成功匹配={atlasByExistingMap.Count}，现有地图={maps.Count}（应为 17）。");
+            issues.Add($"{atlasRelativePath} 地图数量异常：Atlas={atlasMaps.Count}，成功匹配={atlasByExistingMap.Count}，现有地图={maps.Count}（应为 17）。");
             referenceErrors++;
         }
 
@@ -294,12 +321,19 @@ internal static class AtlasOverlayLoader
         AtlasApplyResult result)
     {
         // 保留现有主键/中文名/元数据；补充 Atlas 别名与来源
-        foreach (string alias in atlasMap.Aliases)
+        map.Aliases ??= new List<string>();
+        map.Sources ??= new List<string>();
+        if (atlasMap.Aliases == null)
+        {
+            warnings.Add($"{atlasRelativePath} 地图 {map.Id} 的 aliases 为 null，已按空列表处理。");
+        }
+
+        foreach (string? alias in atlasMap.Aliases ?? new List<string>())
         {
             if (!string.IsNullOrWhiteSpace(alias) && alias != map.NameZh && alias != atlasMap.NameZh &&
-                !map.Aliases.Contains(alias, StringComparer.Ordinal))
+                !map.Aliases.Contains(alias!, StringComparer.Ordinal))
             {
-                map.Aliases.Add(alias.Trim());
+                map.Aliases.Add(alias!.Trim());
             }
         }
 
@@ -309,11 +343,16 @@ internal static class AtlasOverlayLoader
             map.Aliases.Add(atlasMap.NameZh.Trim());
         }
 
-        foreach (string source in atlasMap.Sources)
+        if (atlasMap.Sources == null)
         {
-            if (!string.IsNullOrWhiteSpace(source) && !map.Sources.Contains(source, StringComparer.Ordinal))
+            warnings.Add($"{atlasRelativePath} 地图 {map.Id} 的 sources 为 null，已按空列表处理。");
+        }
+
+        foreach (string? source in atlasMap.Sources ?? new List<string>())
+        {
+            if (!string.IsNullOrWhiteSpace(source) && !map.Sources.Contains(source!, StringComparer.Ordinal))
             {
-                map.Sources.Add(source.Trim());
+                map.Sources.Add(source!.Trim());
             }
         }
 
@@ -339,7 +378,12 @@ internal static class AtlasOverlayLoader
             seenLayoutIds.Add(map.LayoutId);
         }
 
-        foreach (AtlasLayout? atlasLayout in atlasMap.AlternateLayouts)
+        if (atlasMap.AlternateLayouts == null)
+        {
+            warnings.Add($"{atlasRelativePath} 地图 {map.Id} 的 alternateLayouts 为 null，已按空列表处理。");
+        }
+
+        foreach (AtlasLayout? atlasLayout in atlasMap.AlternateLayouts ?? new List<AtlasLayout>())
         {
             if (atlasLayout == null || string.IsNullOrWhiteSpace(atlasLayout.LayoutId) || !seenLayoutIds.Add(atlasLayout.LayoutId))
             {
@@ -560,20 +604,20 @@ internal static class AtlasOverlayLoader
             var sources = new List<string>();
             if (old != null)
             {
-                foreach (string s in old.Sources)
+                foreach (string? s in old.Sources ?? new List<string>())
                 {
-                    if (!string.IsNullOrWhiteSpace(s) && !sources.Contains(s, StringComparer.Ordinal))
+                    if (!string.IsNullOrWhiteSpace(s) && !sources.Contains(s!, StringComparer.Ordinal))
                     {
-                        sources.Add(s.Trim());
+                        sources.Add(s!.Trim());
                     }
                 }
             }
 
-            foreach (string s in map.Sources)
+            foreach (string? s in map.Sources ?? new List<string>())
             {
-                if (!string.IsNullOrWhiteSpace(s) && !sources.Contains(s, StringComparer.Ordinal))
+                if (!string.IsNullOrWhiteSpace(s) && !sources.Contains(s!, StringComparer.Ordinal))
                 {
-                    sources.Add(s.Trim());
+                    sources.Add(s!.Trim());
                 }
             }
 
@@ -685,37 +729,101 @@ internal static class AtlasOverlayLoader
             return false;
         }
 
-        var canonicalMaps = canonical?.Maps?.ToDictionary(m => m.Key, StringComparer.OrdinalIgnoreCase);
+        // 显式循环校验主资源包的地图 key：空 key、空元素或重复 key 均安全返回失败原因，
+        // 不用 ToDictionary 让 ArgumentException/NullReferenceException 穿透到启动路径。
+        var canonicalMaps = new Dictionary<string, AtlasMap>(StringComparer.OrdinalIgnoreCase);
+        if (canonical?.Maps != null)
+        {
+            foreach (AtlasMap? canonicalMap in canonical.Maps)
+            {
+                if (canonicalMap == null)
+                {
+                    reason = "主资源包存在空的 Atlas 地图条目";
+                    return false;
+                }
+
+                if (string.IsNullOrWhiteSpace(canonicalMap.Key))
+                {
+                    reason = "主资源包存在空的地图 key";
+                    return false;
+                }
+
+                if (!canonicalMaps.TryAdd(canonicalMap.Key, canonicalMap))
+                {
+                    reason = $"主资源包地图 key 重复：{canonicalMap.Key}";
+                    return false;
+                }
+            }
+        }
+
         var canonicalFloorIndex = new Dictionary<string, AtlasFloor>(StringComparer.OrdinalIgnoreCase);
-        if (canonicalMaps != null)
+        if (canonical != null)
         {
             foreach (AtlasMap cm in canonicalMaps.Values)
             {
-                foreach (AtlasFloor cf in cm.Floors ?? new List<AtlasFloor>())
+                foreach (AtlasFloor? cf in cm.Floors ?? new List<AtlasFloor>())
                 {
+                    if (cf == null || string.IsNullOrWhiteSpace(cf.Id))
+                    {
+                        continue;
+                    }
+
                     canonicalFloorIndex[FloorLookupKey(cm.Key, "main", cf.Id)] = cf;
                 }
 
-                foreach (AtlasLayout cl in cm.AlternateLayouts ?? new List<AtlasLayout>())
+                foreach (AtlasLayout? cl in cm.AlternateLayouts ?? new List<AtlasLayout>())
                 {
-                    foreach (AtlasFloor cf in cl.Floors ?? new List<AtlasFloor>())
+                    if (cl == null || string.IsNullOrWhiteSpace(cl.LayoutId))
                     {
+                        continue;
+                    }
+
+                    foreach (AtlasFloor? cf in cl.Floors ?? new List<AtlasFloor>())
+                    {
+                        if (cf == null || string.IsNullOrWhiteSpace(cf.Id))
+                        {
+                            continue;
+                        }
+
                         canonicalFloorIndex[FloorLookupKey(cm.Key, cl.LayoutId, cf.Id)] = cf;
                     }
                 }
             }
 
-            var adjustedKeys = adjusted.Maps.Select(m => m.Key).ToHashSet(StringComparer.OrdinalIgnoreCase);
+            var adjustedKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            foreach (AtlasMap? adjustedMap in adjusted.Maps)
+            {
+                if (adjustedMap == null || string.IsNullOrWhiteSpace(adjustedMap.Key))
+                {
+                    reason = "修订包存在空地图条目或空地图 key";
+                    return false;
+                }
+
+                if (!adjustedKeys.Add(adjustedMap.Key))
+                {
+                    reason = $"修订包地图 key 重复：{adjustedMap.Key}";
+                    return false;
+                }
+            }
+
             if (!adjustedKeys.SetEquals(canonicalMaps.Keys))
             {
                 reason = "地图 key 集合与主资源包不一致";
                 return false;
             }
 
-            string adjustedLegend = string.Join("|", (adjusted.Legend ?? new List<AtlasLegendItem>())
-                .OrderBy(l => l.Pin).Select(l => $"{l.Pin}:{l.ItemKey}:{NormalizeColor(l.Color)}"));
-            string canonicalLegend = string.Join("|", (canonical!.Legend ?? new List<AtlasLegendItem>())
-                .OrderBy(l => l.Pin).Select(l => $"{l.Pin}:{l.ItemKey}:{NormalizeColor(l.Color)}"));
+            if (!TryBuildLegendSignature(adjusted.Legend, out string adjustedLegend, out string adjustedLegendError))
+            {
+                reason = $"修订包图例无效：{adjustedLegendError}";
+                return false;
+            }
+
+            if (!TryBuildLegendSignature(canonical.Legend, out string canonicalLegend, out string canonicalLegendError))
+            {
+                reason = $"主资源包图例无效：{canonicalLegendError}";
+                return false;
+            }
+
             if (!string.Equals(adjustedLegend, canonicalLegend, StringComparison.OrdinalIgnoreCase))
             {
                 reason = "图例/物品编号与主资源包不一致";
@@ -726,8 +834,14 @@ internal static class AtlasOverlayLoader
         int floorTotal = 0;
         var hashCache = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         var seenKeys = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (AtlasMap map in adjusted.Maps)
+        foreach (AtlasMap? map in adjusted.Maps)
         {
+            if (map == null)
+            {
+                reason = "修订包存在空的 Atlas 地图条目";
+                return false;
+            }
+
             if (string.IsNullOrWhiteSpace(map.Key) || !seenKeys.Add(map.Key))
             {
                 reason = $"地图 key 为空或重复：{map.Key}";
@@ -741,7 +855,7 @@ internal static class AtlasOverlayLoader
             }
 
             var layoutIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            foreach (AtlasLayout layout in map.AlternateLayouts ?? new List<AtlasLayout>())
+            foreach (AtlasLayout? layout in map.AlternateLayouts ?? new List<AtlasLayout>())
             {
                 if (layout == null || string.IsNullOrWhiteSpace(layout.LayoutId) || !layoutIds.Add(layout.LayoutId))
                 {
@@ -783,7 +897,7 @@ internal static class AtlasOverlayLoader
             return false;
         }
 
-        foreach (AtlasFloor floor in floors)
+        foreach (AtlasFloor? floor in floors)
         {
             if (floor == null || string.IsNullOrWhiteSpace(floor.Id) || string.IsNullOrWhiteSpace(floor.Image))
             {
@@ -801,7 +915,16 @@ internal static class AtlasOverlayLoader
 
             if (!hashCache.TryGetValue(fullPath, out string? actualHash))
             {
-                actualHash = ComputeSha256(fullPath);
+                try
+                {
+                    actualHash = ComputeSha256(fullPath);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+                {
+                    reason = $"地图 {map.Key} 图层 {floor.Id} 底图无法读取（{rel}）：{ex.Message}";
+                    return false;
+                }
+
                 hashCache[fullPath] = actualHash;
             }
 
@@ -818,6 +941,12 @@ internal static class AtlasOverlayLoader
                 if (!canonicalFloors.TryGetValue(lookup, out AtlasFloor? canonicalFloor))
                 {
                     reason = $"地图 {map.Key} 图层 {floor.Id} 在修订包中存在，但主资源包没有对应图层";
+                    return false;
+                }
+
+                if (canonicalFloor == null)
+                {
+                    reason = $"地图 {map.Key} 图层 {floor.Id} 在修订包中存在，但主资源包条目为空";
                     return false;
                 }
 
@@ -842,16 +971,89 @@ internal static class AtlasOverlayLoader
             return false;
         }
 
-        foreach (AtlasSpawn spawn in (map.Spawns ?? new List<AtlasSpawn>()).Concat(
-                     (map.AlternateLayouts ?? new List<AtlasLayout>()).SelectMany(l => l.Spawns ?? new List<AtlasSpawn>())))
+        foreach (AtlasLegendItem? legendItem in legend)
         {
-            if (legend.All(l => !string.Equals(l.ItemKey, spawn.ItemKey, StringComparison.OrdinalIgnoreCase) || l.Pin != spawn.Pin))
+            if (legendItem == null)
             {
-                reason = $"地图 {map.Key} 物品 {spawn.ItemKey} 的图钉编号与图例不一致";
+                reason = "图例包含空条目";
                 return false;
             }
         }
 
+        foreach (AtlasSpawn? spawn in map.Spawns ?? new List<AtlasSpawn>())
+        {
+            if (!ValidateSpawnLegend(legend, map, spawn, out reason))
+            {
+                return false;
+            }
+        }
+
+        foreach (AtlasLayout? layout in map.AlternateLayouts ?? new List<AtlasLayout>())
+        {
+            if (layout == null)
+            {
+                reason = $"地图 {map.Key} 备用方案为空或重复";
+                return false;
+            }
+
+            foreach (AtlasSpawn? spawn in layout.Spawns ?? new List<AtlasSpawn>())
+            {
+                if (!ValidateSpawnLegend(legend, map, spawn, out reason))
+                {
+                    return false;
+                }
+            }
+        }
+
+        return true;
+    }
+
+    private static bool ValidateSpawnLegend(List<AtlasLegendItem> legend, AtlasMap map, AtlasSpawn? spawn, out string reason)
+    {
+        reason = string.Empty;
+        if (spawn == null)
+        {
+            reason = $"地图 {map.Key} 存在空的点位条目";
+            return false;
+        }
+
+        foreach (AtlasLegendItem? legendItem in legend)
+        {
+            if (legendItem != null &&
+                string.Equals(legendItem.ItemKey, spawn.ItemKey, StringComparison.OrdinalIgnoreCase) &&
+                legendItem.Pin == spawn.Pin)
+            {
+                return true;
+            }
+        }
+
+        reason = $"地图 {map.Key} 物品 {spawn.ItemKey} 的图钉编号与图例不一致";
+        return false;
+    }
+
+    private static bool TryBuildLegendSignature(List<AtlasLegendItem>? legend, out string signature, out string error)
+    {
+        signature = string.Empty;
+        error = string.Empty;
+        if (legend == null)
+        {
+            error = "图例为 null";
+            return false;
+        }
+
+        var items = new List<AtlasLegendItem>(legend.Count);
+        foreach (AtlasLegendItem? item in legend)
+        {
+            if (item == null)
+            {
+                error = "图例包含空条目";
+                return false;
+            }
+
+            items.Add(item);
+        }
+
+        signature = string.Join("|", items.OrderBy(l => l.Pin).Select(l => $"{l.Pin}:{l.ItemKey}:{NormalizeColor(l.Color)}"));
         return true;
     }
 

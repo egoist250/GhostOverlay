@@ -242,7 +242,19 @@ internal sealed class GameDataRepository
             if (TryReadJson<AtlasCatalog>(root, AtlasAdjustedRelativePath, out AtlasCatalog? adjustedCatalog, out string? adjustedError) &&
                 adjustedCatalog != null)
             {
-                if (AtlasOverlayLoader.ValidateAdjustedCompatibility(root, adjustedCatalog, canonicalAtlas, out string adjustedReason))
+                bool adjustedCompatible;
+                string adjustedReason;
+                try
+                {
+                    adjustedCompatible = AtlasOverlayLoader.ValidateAdjustedCompatibility(root, adjustedCatalog, canonicalAtlas, out adjustedReason);
+                }
+                catch (Exception ex)
+                {
+                    adjustedCompatible = false;
+                    adjustedReason = $"核对过程发生异常（{ex.GetType().Name}: {ex.Message}）";
+                }
+
+                if (adjustedCompatible)
                 {
                     chosenAtlas = adjustedCatalog;
                     chosenAtlasRelative = AtlasAdjustedRelativePath;
@@ -267,13 +279,54 @@ internal sealed class GameDataRepository
 
         if (chosenAtlas != null)
         {
-            atlasResult = AtlasOverlayLoader.Apply(
+            List<MapDefinition> mapsBeforeAtlas = CloneForFallback(maps);
+            List<CursedItemDefinition> itemsBeforeAtlas = CloneForFallback(items);
+            bool applySucceeded = TryApplyAtlas(
                 root, chosenAtlas, chosenAtlasRelative, maps, items, oldLocationsByKey,
-                issues, warnings, ref duplicateIds, ref referenceErrors, ref coordinateErrors);
-            atlasLoaded = atlasResult.Loaded;
-            if (atlasLoaded)
+                issues, warnings, ref duplicateIds, ref referenceErrors, ref coordinateErrors,
+                out AtlasApplyResult? appliedResult, out string? applyError);
+            if (applySucceeded)
             {
-                missingImages = atlasResult.MissingImages;
+                atlasResult = appliedResult;
+                atlasLoaded = atlasResult?.Loaded ?? false;
+                if (atlasLoaded && atlasResult != null)
+                {
+                    missingImages = atlasResult.MissingImages;
+                }
+            }
+            else
+            {
+                issues.Add($"载入 Atlas 资源包 {chosenAtlasRelative} 时发生异常（{applyError}），已隔离。");
+                parseErrors++;
+                RestoreList(maps, mapsBeforeAtlas);
+                RestoreList(items, itemsBeforeAtlas);
+
+                if (!string.Equals(chosenAtlasRelative, AtlasRelativePath, StringComparison.OrdinalIgnoreCase) && canonicalAtlas != null)
+                {
+                    warnings.Add($"已回退尝试主 Atlas 资源包 {AtlasRelativePath}。");
+                    bool fallbackSucceeded = TryApplyAtlas(
+                        root, canonicalAtlas, AtlasRelativePath, maps, items, oldLocationsByKey,
+                        issues, warnings, ref duplicateIds, ref referenceErrors, ref coordinateErrors,
+                        out AtlasApplyResult? fallbackResult, out string? fallbackError);
+                    if (fallbackSucceeded)
+                    {
+                        atlasResult = fallbackResult;
+                        atlasLoaded = atlasResult?.Loaded ?? false;
+                        if (atlasLoaded && atlasResult != null)
+                        {
+                            missingImages = atlasResult.MissingImages;
+                        }
+                    }
+                    else
+                    {
+                        issues.Add($"回退载入主 Atlas 资源包 {AtlasRelativePath} 时发生异常（{fallbackError}），已使用 Data 基础数据。");
+                        parseErrors++;
+                        RestoreList(maps, mapsBeforeAtlas);
+                        RestoreList(items, itemsBeforeAtlas);
+                        atlasResult = null;
+                        atlasLoaded = false;
+                    }
+                }
             }
         }
         else if (!adjustedExists)
@@ -336,10 +389,10 @@ internal sealed class GameDataRepository
             ? (atlasLoaded ? $"Atlas 图层 {floorCount - missingImages}/{floorCount} 存在且 SHA-256 校验通过" : "全部楼层底图存在")
             : $"{missingImages} 个楼层底图缺失"));
         checks.Add(new DatabaseCheck("Atlas 资源包完整性", atlasCountsOk, true, atlasLoaded && atlasResult != null
-            ? $"Atlas 17 图：主点位 {atlasResult.MainSpawnCount}/119，备用点位 {atlasResult.AlternateSpawnCount}/14，图层 {atlasResult.LayerCount}/50（主 {atlasResult.MainFloorLayers} + 备 {atlasResult.AlternateFloorLayers}），唯一底图 {atlasResult.UniqueImageCount}/50，缺失 {atlasResult.MissingImages}，SHA 错误 {atlasResult.HashErrors}，旧点位未匹配 {atlasResult.UnmatchedOldLocations}"
+            ? $"Atlas 17 图：主点位 {atlasResult.MainSpawnCount}/119，备用点位 {atlasResult.AlternateSpawnCount}/14，图层 {atlasResult.LayerCount}/50（主 {atlasResult.MainFloorLayers} + 备 {atlasResult.AlternateFloorLayers}），底图路径 {atlasResult.UniqueImageCount}/50（按路径统计；内容哈希可复用），缺失 {atlasResult.MissingImages}，SHA 错误 {atlasResult.HashErrors}，旧点位未匹配 {atlasResult.UnmatchedOldLocations}"
             : $"未找到/未载入 {AtlasRelativePath}（使用回退数据）"));
         checks.Add(new DatabaseCheck("受限版与位置方案", atlasSchemeOk, true, atlasSchemeOk
-            ? "褐石高中受限版 lobby/left/right 三套方案各 7 件；14 条备用记录不并入主列表；4 张受限版与普通版独立"
+            ? "褐石高中受限版 lobby/left/right 三套方案各 7 件；14 条备用记录不并入主列表；50 个图层路径对应 45 个唯一内容哈希（5 对受限/普通复用）"
             : "受限版三套位置方案未通过 Atlas 校验"));
         checks.Add(new DatabaseCheck("资料核实状态", unverified.Count == 0, true, unverified.Count == 0 ? $"无未核实条目；部分核实 {partial.Count} 项；地图坐标精度 schematic" : $"存在 {unverified.Count} 项未核实：{string.Join("、", unverified.Take(10))}"));
         checks.Add(new DatabaseCheck("数据库版本计数一致", versionInfo != null && !countMismatch && missingOptionalFiles == 0, true, versionInfo == null ? "缺少 database-version.json" : countMismatch ? "版本计数与实际不一致" : "database-version.json 与 Atlas/来源计数一致"));
@@ -365,6 +418,56 @@ internal sealed class GameDataRepository
 
     public bool TryResolveAssetPath(string? relativePath, out string fullPath) =>
         PathSafety.TryResolveUnderRoot(RootDirectory, relativePath, out fullPath);
+
+    private static bool TryApplyAtlas(
+        string root,
+        AtlasCatalog atlas,
+        string atlasRelativePath,
+        List<MapDefinition> maps,
+        List<CursedItemDefinition> items,
+        IReadOnlyDictionary<string, SpawnPointDefinition> oldLocations,
+        List<string> issues,
+        List<string> warnings,
+        ref int duplicateIds,
+        ref int referenceErrors,
+        ref int coordinateErrors,
+        out AtlasApplyResult? result,
+        out string? error)
+    {
+        try
+        {
+            result = AtlasOverlayLoader.Apply(
+                root, atlas, atlasRelativePath, maps, items, oldLocations,
+                issues, warnings, ref duplicateIds, ref referenceErrors, ref coordinateErrors);
+            error = null;
+            return true;
+        }
+        catch (Exception ex)
+        {
+            result = null;
+            error = $"{ex.GetType().Name}: {ex.Message}";
+            return false;
+        }
+    }
+
+    private static List<T> CloneForFallback<T>(List<T> source)
+    {
+        try
+        {
+            string json = JsonSerializer.Serialize(source, JsonOptions);
+            return JsonSerializer.Deserialize<List<T>>(json, JsonOptions) ?? new List<T>(source);
+        }
+        catch (Exception ex) when (ex is JsonException or NotSupportedException)
+        {
+            return new List<T>(source);
+        }
+    }
+
+    private static void RestoreList<T>(List<T> target, List<T> snapshot)
+    {
+        target.Clear();
+        target.AddRange(snapshot);
+    }
 
     private static T? ReadDataFile<T>(
         string root,

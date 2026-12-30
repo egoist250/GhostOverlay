@@ -1,0 +1,1713 @@
+{
+    "version":  "1.2.3",
+    "commit":  "e1b4b649228d9794fca2b6d421e33ecb3aebeec0",
+    "sdkVersion":  "10.0.405",
+    "builtAtUtc":  "2026-12-30T20:07:27Z",
+    "configuration":  "Release",
+    "runtime":  "win-x64",
+    "selfContained":  true,
+    "zipFile":  "GhostOverlay-v1.2.3-win-x64.zip",
+    "zipSize":  75942227,
+    "zipSha256":  "2D21FA99C2F48C6AE31E7E68B98495C2F123B8EE88F6306545B039769F5939BD",
+    "fileCount":  327,
+    "files":  [
+                  {
+                      "path":  "GhostOverlay/Accessibility.dll",
+                      "size":  20776,
+                      "sha256":  "A2FD8347753854810DC386194BD6703C5A3C7A59D954D96CEF945C539F523878"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/atlas.json",
+                      "size":  200952,
+                      "sha256":  "0A48ECF4A96F9A9EABC1F33ECCFE54BA28AAEF53C4C70E2610F01F5FB4104C0A"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/10_ridgeview_court/B1.png",
+                      "size":  27184,
+                      "sha256":  "0429F7F2713102492C75F5E6D9F41F88349DF133FF270F6397291FE2BE784C83"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/10_ridgeview_court/F1.png",
+                      "size":  84266,
+                      "sha256":  "8DA8861E9B5F771DE6555F6BA869337B8B97292B2965EA9C5397DFDA76A1006D"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/10_ridgeview_court/F2.png",
+                      "size":  85425,
+                      "sha256":  "ECA8347FFB1EC395C730194F76F08D88C58D8792438F5128F947B83FF34DF29E"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/13_willow_street/B1.png",
+                      "size":  43404,
+                      "sha256":  "0C7A808FE6DFB98ED93614971B90603942BCD30E6544F3FF3F2B221F096F3410"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/13_willow_street/F1.png",
+                      "size":  60747,
+                      "sha256":  "3C91898AE3B8808777148939F0635D7DC670E49B58F3125F3F32DF859D30C47C"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/42_edgefield_road/B1.png",
+                      "size":  52749,
+                      "sha256":  "0F2F384F6FA11034180CF6C4BF2D8CA58ED1D7555BC10803A70205D92C0DC435"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/42_edgefield_road/F1.png",
+                      "size":  98165,
+                      "sha256":  "E4EAC230A19848B454D54CD8E766D272AF0879436D6EFCED0737F1A1565A4F2B"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/42_edgefield_road/F2.png",
+                      "size":  124777,
+                      "sha256":  "01A2E642B7E3001B2F39D2123C548E8776A266723CC1054F6C47D8BCEE5434AD"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/6_tanglewood_drive/B1.png",
+                      "size":  31156,
+                      "sha256":  "85440975E99395B29D49C6DC23A9BD3538BEF2A898D6DF501B17F211270AD53A"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/6_tanglewood_drive/F1.png",
+                      "size":  124550,
+                      "sha256":  "1F9AB344E3FDAFB2A9209711324E1953B587B6EA23D801B08C0DA1CFE1F45BFD"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/bleasdale_farmhouse/A.png",
+                      "size":  38331,
+                      "sha256":  "8D054756FE84860F24F3C158D0D8C48EF1406F948CD2914EA11DED79E5A6A32C"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/bleasdale_farmhouse/F1.png",
+                      "size":  108968,
+                      "sha256":  "221C679A5CD943F3A6FEE5783E51322E8A8D176ECB15DEF4DBA95ADD13915E63"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/bleasdale_farmhouse/F2.png",
+                      "size":  102052,
+                      "sha256":  "AFF23C32F3A4264769FA5B149153977910F67E2C061E1F573571091C2E4A23DE"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/brownstone_high_school/F1.png",
+                      "size":  66971,
+                      "sha256":  "B95F35CBB6C38A1B141D9654400C12839B5A3DCF1F712BD3D5445FFEEA2F209D"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/brownstone_high_school/F2.png",
+                      "size":  134555,
+                      "sha256":  "FF2DF4C7D5367A44EDA99139C14B1A8C211465BB64506BC532C2E9497DF343E2"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/brownstone_high_school/L1.png",
+                      "size":  170728,
+                      "sha256":  "59AFEC2A635B846DE8E0AB297B5FFDA4A7B8596A21009B4C5538143E4DC1F3EA"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/brownstone_high_school_restricted/F1.png",
+                      "size":  66971,
+                      "sha256":  "B95F35CBB6C38A1B141D9654400C12839B5A3DCF1F712BD3D5445FFEEA2F209D"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/camp_woodwind/G.png",
+                      "size":  240218,
+                      "sha256":  "61E130918D448B08278713C5EB50658EB8E213DA87AA82DADF0B04354251B157"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/grafton_farmhouse/A.png",
+                      "size":  69638,
+                      "sha256":  "DDE9223C23F54B48DAC8F09DC62E6E78BCA1934C91A3678FCF72D7034D12CBC9"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/grafton_farmhouse/F1.png",
+                      "size":  91637,
+                      "sha256":  "B00B1C46F90305571A27094B42E1E51BD993A3951D17794373E298F4F84C2E06"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/grafton_farmhouse/F2.png",
+                      "size":  79058,
+                      "sha256":  "F86DD09F59A40EEE1A088CE6017908A00DA65A008D095F14C656F8D7E4B63AAD"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/maple_lodge_campsite/F2.png",
+                      "size":  83760,
+                      "sha256":  "A3772EC4F1988D13716DCE7A4B6A4F972244835E5117FB8F1D44129C031FED9A"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/maple_lodge_campsite/G.png",
+                      "size":  236368,
+                      "sha256":  "694CC80745AE9EAD13A566EA908527AF8A672082E092847411FA9156925F95EC"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/nells_diner/F1.png",
+                      "size":  151323,
+                      "sha256":  "CE338C556CD0D41B41F44E4BC189082575FB58B6630F230ABE542F791EBE32BE"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F1.png",
+                      "size":  97261,
+                      "sha256":  "EC7C3385FF25FD1D8DDFE4FA0D8BBB50357A27265D974D94E71831768EAF7542"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F10.png",
+                      "size":  188017,
+                      "sha256":  "244DBA83F2361E94BD01B4A8C8B04AAD57B5751DE38C2B5B71B69A5C00331389"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F2.png",
+                      "size":  113725,
+                      "sha256":  "7B63B6A07A4F50911F10625DDD1340D05BF0B20443C317EF6DF0C3925D84E2BD"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F3.png",
+                      "size":  137217,
+                      "sha256":  "7F3ECA5FBE71AFDC158031DAE6C450945DCDE742CDCD57D384F40C74313283EE"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F4.png",
+                      "size":  107037,
+                      "sha256":  "929F6F3B39283018FC0E94DFEA55E314796BD8E33ACF557CB12FB5C489BC6F34"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F5.png",
+                      "size":  155395,
+                      "sha256":  "5C951888720788A2C3A69E1123C554A931719C807D830A0900C61330A107AD61"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F6.png",
+                      "size":  119588,
+                      "sha256":  "9832C701EF98BC46D76A70E8A72F77F0C14CEF2ECFC0D275EE7401EE2E75B338"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F7.png",
+                      "size":  118537,
+                      "sha256":  "61BDCAC5FF6A2DF6466DB54FBF439C7A54323752855E9D7CBA1E543D85E38F0E"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F8.png",
+                      "size":  115449,
+                      "sha256":  "9F2627F5CC201038AF69D25D2B4CA60385F71B8DD113EE9990C3A6D5D7F2CAF4"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope/F9.png",
+                      "size":  111523,
+                      "sha256":  "817F0D707244133F8C699D0846597011BF30FC2C29BEDA7AA94EA5AE7FAF1DC2"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope_restricted/F1.png",
+                      "size":  97931,
+                      "sha256":  "1D29F0DB849332844314CB788F9EB6063EAB6C1B9F233492223AE0B3A1678753"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope_restricted/F2.png",
+                      "size":  113725,
+                      "sha256":  "7B63B6A07A4F50911F10625DDD1340D05BF0B20443C317EF6DF0C3925D84E2BD"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/point_hope_restricted/F3.png",
+                      "size":  137217,
+                      "sha256":  "7F3ECA5FBE71AFDC158031DAE6C450945DCDE742CDCD57D384F40C74313283EE"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/prison/F1.png",
+                      "size":  136907,
+                      "sha256":  "C1B5163E69D240F038F810E12729E68046D9E86E67CAB8E7F837FF4C67D71505"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/prison/F2.png",
+                      "size":  139830,
+                      "sha256":  "A64F935E13EC47D691C92B8CAF94C4D60CAF25F197ED061B9A7F1755AD68D57D"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/prison/L1.png",
+                      "size":  180239,
+                      "sha256":  "FF1B03B3D7F8CDA3A62758D36425CD15A3A39524E3763C11AEA6565954FFB271"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/prison_restricted/F1.png",
+                      "size":  136907,
+                      "sha256":  "C1B5163E69D240F038F810E12729E68046D9E86E67CAB8E7F837FF4C67D71505"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/school_21/F1.png",
+                      "size":  114408,
+                      "sha256":  "AFD74B6D83BA056AB67313CE07A1FC8249FE60EB9BCBE77000A2473029C9A6B6"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/school_21/F2.png",
+                      "size":  109467,
+                      "sha256":  "43EFAD8EAD383F2FDBED1A69DF6FF7874BC7DB447AAE08F9D148AE26DF53311A"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/school_24/F1.png",
+                      "size":  89248,
+                      "sha256":  "68071679D4EBDCB0FECAD20A9126C9FB30E44F23E57049E73AEC4530FE137FEE"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/school_24/F2.png",
+                      "size":  114650,
+                      "sha256":  "2330B3EF7D7FBE277739A081CFCE5AAE0ED951CC2031D3683FF8F3EB3B298A57"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/sunny_meadows_mental_institution/B1.png",
+                      "size":  31111,
+                      "sha256":  "AEBA89264266732041E493F8BC750B46F27839CDEF1BEA952030CF576B6D8CE4"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/sunny_meadows_mental_institution/F1.png",
+                      "size":  38655,
+                      "sha256":  "9C1753325EA506CA5A4B30117C235C4B39C4EE7465E8091D84409A8DE9D8F871"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/sunny_meadows_mental_institution/L1.png",
+                      "size":  52141,
+                      "sha256":  "89CE9D322C02C07E8F51A6BC72BFC6169E91B99940424B1C5B93E476003E0E1B"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/sunny_meadows_mental_institution_restricted/F1.png",
+                      "size":  38655,
+                      "sha256":  "9C1753325EA506CA5A4B30117C235C4B39C4EE7465E8091D84409A8DE9D8F871"
+                  },
+                  {
+                      "path":  "GhostOverlay/Assets/Atlas/base/sunny_meadows_mental_institution_restricted/L1.png",
+                      "size":  132326,
+                      "sha256":  "441115418FF386E35CBECCA40BDD9CDA3E8232CB8771244593470AEBB625B599"
+                  },
+                  {
+                      "path":  "GhostOverlay/clretwrc.dll",
+                      "size":  317736,
+                      "sha256":  "D55E23D2FB938A6884BB35FDAB1BAC08D1022C152B8FD6CC6B3221F746188386"
+                  },
+                  {
+                      "path":  "GhostOverlay/clrgc.dll",
+                      "size":  674600,
+                      "sha256":  "0BCFA6346379D470738BD8BBE84BE02C65D39B2513238BF26CBF16B3F0FE6174"
+                  },
+                  {
+                      "path":  "GhostOverlay/clrgcexp.dll",
+                      "size":  712488,
+                      "sha256":  "48486F2D657DADCE32D85B7C00646848B9A0E4F492F44F3AF752F9FD0F7FFC53"
+                  },
+                  {
+                      "path":  "GhostOverlay/clrjit.dll",
+                      "size":  2096424,
+                      "sha256":  "6CF6BAA059419173A82F5B22B683251779E4547EC27BC22F145373F3346255A4"
+                  },
+                  {
+                      "path":  "GhostOverlay/coreclr.dll",
+                      "size":  4614440,
+                      "sha256":  "14E0754BF3A6AC6643D16B1813AC716EB20193EC741E2614C73F1B6E3B4495B2"
+                  },
+                  {
+                      "path":  "GhostOverlay/createdump.exe",
+                      "size":  71552,
+                      "sha256":  "0E953B660D7785B61BB344F45FF9A43A52D795C90295CB04A4FAE6F7C13FF2AA"
+                  },
+                  {
+                      "path":  "GhostOverlay/D3DCompiler_47_cor3.dll",
+                      "size":  4741488,
+                      "sha256":  "A05F99734F7C4822FEFC12B367AF21FD0976ED6608752FB1E1E80B6ECE7ECBBB"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/cursed_items.json",
+                      "size":  1382,
+                      "sha256":  "FE34FDB271BC8EA21622E41843919C2FFD9B6778B7416C38A28479D3C13F704B"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/cursed-possessions.json",
+                      "size":  159996,
+                      "sha256":  "667EF8CB2468A2A56284C4F75F48208BE3E58526992DA09DF2910EB3371C660C"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/database-version.json",
+                      "size":  2096,
+                      "sha256":  "BD706A8F839CE759C657B8D371ABE895B9D7C6374A1D6C4F5CD3E2289902647C"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/evidence.json",
+                      "size":  2576,
+                      "sha256":  "6339D2E15FB5BF1F31977D4F43476B14AD6B51D1DE8C8C249734572572FC443D"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/ghosts.json",
+                      "size":  160311,
+                      "sha256":  "58C0C88370B25A81A8A4006542168C526E6F6F4C5EFB2B236679E2591F1EF17C"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/maps.json",
+                      "size":  153420,
+                      "sha256":  "4221D9621C58099E97415BA4AAA5FA4F08B177B0C35985AEF05C614BCF3BEA1E"
+                  },
+                  {
+                      "path":  "GhostOverlay/Data/sources.json",
+                      "size":  57137,
+                      "sha256":  "9DB7BEFFDDB79C60F5FBB24B19FB0A1AFD48FB384CA944F33A61970CDAA9DDB6"
+                  },
+                  {
+                      "path":  "GhostOverlay/DirectWriteForwarder.dll",
+                      "size":  509736,
+                      "sha256":  "0512FDC6FCEE2DEAE9FFA1B808FD7E045B7FE7B2A0EC5C5805AB59E24CCEFD16"
+                  },
+                  {
+                      "path":  "GhostOverlay/GhostOverlay.deps.json",
+                      "size":  37281,
+                      "sha256":  "F212EF9AEF2983B39F13320534ED2A6EF208ECB23C3A4116CD4FAE2063BB907C"
+                  },
+                  {
+                      "path":  "GhostOverlay/GhostOverlay.dll",
+                      "size":  3854336,
+                      "sha256":  "5CC703B01468912D2BB0B198B03C7351B3D70C6658C91090A4B60CBF53F17B23"
+                  },
+                  {
+                      "path":  "GhostOverlay/GhostOverlay.exe",
+                      "size":  544768,
+                      "sha256":  "E101608ABD207FF76D4E40683756801E946B4971653B7C9CD3EE87548CA1B9E2"
+                  },
+                  {
+                      "path":  "GhostOverlay/GhostOverlay.runtimeconfig.json",
+                      "size":  529,
+                      "sha256":  "60DA3DD0EBEA57047D455BBE4D65027AA811BD4998D47EA9CD0E6111FED89815"
+                  },
+                  {
+                      "path":  "GhostOverlay/hostfxr.dll",
+                      "size":  379688,
+                      "sha256":  "A9079F418D751CEB5242DA26C18EEBC902CF7D6A5F736CCCAAD0DA050FD9AB12"
+                  },
+                  {
+                      "path":  "GhostOverlay/hostpolicy.dll",
+                      "size":  378704,
+                      "sha256":  "B73A6A481080D43C40AA2DCB23FA77AF724C1061C8174FED8AB84F87519DA703"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.CSharp.dll",
+                      "size":  980816,
+                      "sha256":  "E209BAEB95A055D6CB63348E1B27C86B7A7DD8FB064BC81CEC25AFF477B1D5C6"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.DiaSymReader.Native.amd64.dll",
+                      "size":  2387256,
+                      "sha256":  "AD3E85687B8D2D2EB09D1F097FDF7095372DBB044DB5B64179F2D4B8024FED2B"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.VisualBasic.Core.dll",
+                      "size":  1193808,
+                      "sha256":  "F7421442E4F1A8278D85840A8DD52BFE4E731496AB08CFF6122A784CDBDB4430"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.VisualBasic.dll",
+                      "size":  18728,
+                      "sha256":  "2952925B70BC0EC9D3B4D75908B316B2A384185ED01A3219D3901FCD7563DAB3"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.VisualBasic.Forms.dll",
+                      "size":  247592,
+                      "sha256":  "C1DA2AF859B62416B5CD5697B5E30CF0BD6912BEA1E502699B1B0B1B05F36094"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.Win32.Primitives.dll",
+                      "size":  15696,
+                      "sha256":  "83CC64C6DFCC07BF7E4CE36B7DA361CCD8DFE9829F7A880A63681DCFADD3BA19"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.Win32.Registry.AccessControl.dll",
+                      "size":  34600,
+                      "sha256":  "17BEF9D6BABEFBC42DF6A77482A8593A3B6884A45E4223495633668D910B1E4B"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.Win32.Registry.dll",
+                      "size":  116520,
+                      "sha256":  "8CE4AC292DD21402D7C1E577DBB74CCECF8F3354A72D14DF20BE57F80CEE37CF"
+                  },
+                  {
+                      "path":  "GhostOverlay/Microsoft.Win32.SystemEvents.dll",
+                      "size":  116520,
+                      "sha256":  "6827400F84FC1119EB43A53478F13074E74FF6F1B5EB4930EB8469F2FC6C1500"
+                  },
+                  {
+                      "path":  "GhostOverlay/mscordaccore.dll",
+                      "size":  1356120,
+                      "sha256":  "2148BCF82EE5CB627084CEFCF6D5A7545DDCFADE2DA273D8344CC1D5237EF398"
+                  },
+                  {
+                      "path":  "GhostOverlay/mscordaccore_amd64_amd64_10.0.1626.57010.dll",
+                      "size":  1356120,
+                      "sha256":  "2148BCF82EE5CB627084CEFCF6D5A7545DDCFADE2DA273D8344CC1D5237EF398"
+                  },
+                  {
+                      "path":  "GhostOverlay/mscordbi.dll",
+                      "size":  1237336,
+                      "sha256":  "276484373714CEA887E57BD314811858D93DEFDA68AA9A1CA8321894B331142E"
+                  },
+                  {
+                      "path":  "GhostOverlay/mscorlib.dll",
+                      "size":  59728,
+                      "sha256":  "9EC7E7E093BE24E33A61D9C2632200C6CB8790C5401E357C7D090BFFE83223E4"
+                  },
+                  {
+                      "path":  "GhostOverlay/mscorrc.dll",
+                      "size":  133968,
+                      "sha256":  "F2A55CF25144049CDF78D55E02803FFC2D4FC6071B3CC316DABB27DCBD10422B"
+                  },
+                  {
+                      "path":  "GhostOverlay/msquic.dll",
+                      "size":  540456,
+                      "sha256":  "5048AFE18F0269735B89913785EEE8BC4B33F43DC6341E5A639F30FDAE18FCEE"
+                  },
+                  {
+                      "path":  "GhostOverlay/netstandard.dll",
+                      "size":  100648,
+                      "sha256":  "8CA03B8BB720759BF85C4FF454409B5D78677DBDFFF54B21896C0B12F074EE01"
+                  },
+                  {
+                      "path":  "GhostOverlay/PenImc_cor3.dll",
+                      "size":  157992,
+                      "sha256":  "9C04983E0A31CCFFB3A331E21B99B02067C88AE0E7ADEE8D814D48804E1059C7"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationCore.dll",
+                      "size":  8324944,
+                      "sha256":  "37E3397E3E1AD97DB6BD89B47B28E9CFF97A4B2315667814CAA0F484F8653EEF"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.Aero.dll",
+                      "size":  440104,
+                      "sha256":  "1324D52C1D7C7C6F8A5578EA4A0E0480CE94E19BBBCBDEEABE4266AA8C0DD33A"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.Aero2.dll",
+                      "size":  444240,
+                      "sha256":  "9738CEE1F6E7AA3EACDE55698962D74D6EC51D6ADAA909878C8677CF5A5971D7"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.AeroLite.dll",
+                      "size":  239400,
+                      "sha256":  "4E7478AD0A1F2C92F7A4F6E3297416FD0B32DBB446F7C9F01300067B95488BD3"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.Classic.dll",
+                      "size":  272208,
+                      "sha256":  "32ECBD9B1613CE9F1CEB1631334FDB963F29E7F35F26CF446B5E3C11791DBF34"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.dll",
+                      "size":  15824680,
+                      "sha256":  "F7DDD324246ED6340C54956AA70992DE9C9F0845A208EC3974F75BAC80D28532"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.Fluent.dll",
+                      "size":  980776,
+                      "sha256":  "E849721AEA5C700C40512B94010A48DA519D72E09563277A44A15B7EACAE2145"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.Luna.dll",
+                      "size":  669480,
+                      "sha256":  "041A1F2808E7211742ECE0639968193E9A6DC8772E730C21398F88BC32D8105D"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework.Royale.dll",
+                      "size":  333608,
+                      "sha256":  "CA86A25F6D0C01CA001C5CD8E1A80CF2721F2F23260154001B2493B0E98E70F5"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework-SystemCore.dll",
+                      "size":  38736,
+                      "sha256":  "D3C293EEFD2F707D832FE23E3C2329E50E5D37125A513330BEA5D49CD9D5BF10"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework-SystemData.dll",
+                      "size":  34640,
+                      "sha256":  "DCF6BAE6CAC71E00B5514FFF68326FC28F7FB5387E51BB207000E3841F342C57"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework-SystemDrawing.dll",
+                      "size":  34640,
+                      "sha256":  "907E30B2E63D48B03319C9D4FA194FC512ED45A312B14FDBF27903723E8A4378"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework-SystemXml.dll",
+                      "size":  34600,
+                      "sha256":  "85E56D386C9E48A746E9836FFDC50C5EDAE543B29CA351AFBD943325948DD68C"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationFramework-SystemXmlLinq.dll",
+                      "size":  30504,
+                      "sha256":  "40DD1A7565A2DD2CD223F927B3A725A5AC1AC5287A9CF1482746256CE7EC2299"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationNative_cor3.dll",
+                      "size":  1235240,
+                      "sha256":  "0EE58932EFBE967AA303F344295242AC0DF86AC160FF7511E236FF7BCA3AF75A"
+                  },
+                  {
+                      "path":  "GhostOverlay/PresentationUI.dll",
+                      "size":  1259304,
+                      "sha256":  "F1A2929ABBFF9B6EF0118C0D2FD9543D89B3A23D651C5E67597E939C28FFC949"
+                  },
+                  {
+                      "path":  "GhostOverlay/PRIVACY.txt",
+                      "size":  1133,
+                      "sha256":  "9C061271BA5BF7B021B168DFD56BF04E3B8A2B6F5EEDD24572F9D56ACF9CB863"
+                  },
+                  {
+                      "path":  "GhostOverlay/ReachFramework.dll",
+                      "size":  1578792,
+                      "sha256":  "DAB10B72C80E740CF41556ACF04082B959AAAB3B9BADC220047FD52BBF87B954"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.AppContext.dll",
+                      "size":  15184,
+                      "sha256":  "FA23D5BF0D32953E2A2E9A55198B3868FBFA3AA30B459E56705D6E99E511ABED"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Buffers.dll",
+                      "size":  15144,
+                      "sha256":  "1E81A9AE5EBB45FB4E3DF6CD6F519A82340585D5A124B30DF5AEDBC6F4837856"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.CodeDom.dll",
+                      "size":  477008,
+                      "sha256":  "FCDB5E254EF74E7E66ED4C044CDAB4E6CEBD3976D49D9EC0C1412DADB8DDE1DC"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Collections.Concurrent.dll",
+                      "size":  231208,
+                      "sha256":  "5528882DC3090618D071156BEF03439FC44A9C48C2843466295BE5B392D5C6E0"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Collections.dll",
+                      "size":  296744,
+                      "sha256":  "03CA65ABEA677DD8140433D2A442975EA211718CEC4BB55AAF11259866A31F4B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Collections.Immutable.dll",
+                      "size":  976720,
+                      "sha256":  "B31DCBA78BA0237365A41E8177EAA5C8C87F5B6CFE1FA7AFFAFE0FDC64203794"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Collections.NonGeneric.dll",
+                      "size":  104232,
+                      "sha256":  "2CB7F80108E8BBBE44E3C7FD319F6C63735B662D4F2DBE078D115988BF3AB122"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Collections.Specialized.dll",
+                      "size":  104232,
+                      "sha256":  "F96241CF3A366A04ABF89C841770FDC138C19040D6EBAA1365E1D56819A097BF"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ComponentModel.Annotations.dll",
+                      "size":  198480,
+                      "sha256":  "497E259A2CA694F2F53699DABC7239BA4FFB1EAB0F45B8813E398D91BBF321E7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ComponentModel.DataAnnotations.dll",
+                      "size":  16680,
+                      "sha256":  "DD51606572ED81F73FCFFC7534E31C72410E8E4447B10F66151CE456134F4425"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ComponentModel.dll",
+                      "size":  30504,
+                      "sha256":  "F8FF570FCCCC9265E29EDD8037F6D13C3F9C249A3E96E8229FF36AFA8DB83079"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ComponentModel.EventBasedAsync.dll",
+                      "size":  46888,
+                      "sha256":  "130DBC5FEB16B2A0C538CC9EAFEAD9C393E08B7DC708B9D8ECD103944FB9B58B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ComponentModel.Primitives.dll",
+                      "size":  79656,
+                      "sha256":  "EF7025629E6ED49B6C2938F87E518E3088DE6FD9EADB9F3516CE0892A098AD5F"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ComponentModel.TypeConverter.dll",
+                      "size":  767784,
+                      "sha256":  "25D9CC8CBFA61AB89AD3422CD074539CEF2277EE7EF11A69BF2D279436B7AFCA"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Configuration.ConfigurationManager.dll",
+                      "size":  1046352,
+                      "sha256":  "924A15E1E0413A1B55AFD0FC4557E6A239C85AD4BD5D84635F1D9C601C6B4DDC"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Configuration.dll",
+                      "size":  19280,
+                      "sha256":  "44A087E04382959D23D5C899F33B060ABD172EB98AA70821168666AA4E95BA4E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Console.dll",
+                      "size":  169768,
+                      "sha256":  "46531DCEF43C38A8366337624C76850521F24A57284BD55BEA928C92B2F1D172"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Core.dll",
+                      "size":  23376,
+                      "sha256":  "AEEEC25B38CB0197D81008B9B1C4FE7738E364743694AB5D3450F47BE8FBFBC6"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Data.Common.dll",
+                      "size":  2770768,
+                      "sha256":  "D430C1594902C278A1583666B57DA768913CCCBEB3F2F2DB5499AEFB2DF39848"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Data.DataSetExtensions.dll",
+                      "size":  15656,
+                      "sha256":  "2956A83BE929B5FCFE10CF0CDE2F79D09F83A988994D3E1CBBD6EF7BD759F7EA"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Data.dll",
+                      "size":  25384,
+                      "sha256":  "2745D5413BB07A16FC51D2A4442E1D48798592F5373D390D0D2167248767F884"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Design.dll",
+                      "size":  23336,
+                      "sha256":  "1A8A659360484D14C58241E6EC323EC53EACABE1ADB54BD9B74F3454961462DE"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.Contracts.dll",
+                      "size":  16208,
+                      "sha256":  "B0048F39834CA39A1BF75D8A368B97D52A0F0AF51F92EA5077F8BF40A14E39BB"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.Debug.dll",
+                      "size":  15656,
+                      "sha256":  "F265F0031CEB65FF9E536676FEC7FDAB4EF25CCE74AC96736A291E45490186AD"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.DiagnosticSource.dll",
+                      "size":  501584,
+                      "sha256":  "F850AF792EB64E6CA88ECA83D0CABAFBE50D22469E00CF1613A42C5F474E793D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.EventLog.dll",
+                      "size":  366376,
+                      "sha256":  "2CC7DB8FCDB38B3F43FDE8289E408FAB9F8BF21D8997592CD7C5711E9782D7CD"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.EventLog.Messages.dll",
+                      "size":  800552,
+                      "sha256":  "7B07C457393EF085E7E5A8572203527BE133953A681F45E733E2C7480CD38C75"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.FileVersionInfo.dll",
+                      "size":  46888,
+                      "sha256":  "83ECC1FCBD27A97E1CA00368114B3D0704A98DDD3E326390DC36023321D57BAC"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.PerformanceCounter.dll",
+                      "size":  300840,
+                      "sha256":  "FE879948AAE29FECF043171C5CF1D54DA54E542AB489EF029E25AC40B6D59420"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.Process.dll",
+                      "size":  329512,
+                      "sha256":  "E808948FABBB164EE7F0640A42C3C758A4CA9995F4527C68FE6D4BECB34F1D75"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.StackTrace.dll",
+                      "size":  46888,
+                      "sha256":  "4749B8B59FF8A684E2A1844B0489FFC11FCCE8C730F8CA994D0A136AD6A0B138"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.TextWriterTraceListener.dll",
+                      "size":  67368,
+                      "sha256":  "A2DBDB3D7B07EFA08FD2C5BAD0D52C6D60764F996B1609FC89092C92796CEE57"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.Tools.dll",
+                      "size":  15184,
+                      "sha256":  "07447D74E9BB6C659FA8F7C1CB20F2DFFBA518EDFB4317F50CB2AE12A5AB75E9"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.TraceSource.dll",
+                      "size":  141096,
+                      "sha256":  "F58440007686DFDFB7BA0088A827A08D300B90EBB7668DD25522D61729E9880C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Diagnostics.Tracing.dll",
+                      "size":  16208,
+                      "sha256":  "26DD758071C50639DE2872E1EC76ABB09F8DEBA0F5E58A463656E131DBE27FA7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.DirectoryServices.dll",
+                      "size":  1021736,
+                      "sha256":  "017CE424CD53346AF6E624FE205A95D594C4038002428E7D00DA14601D04BAC3"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.dll",
+                      "size":  50472,
+                      "sha256":  "AFB880BB17CFA3D6BBDF0221F1F5DFAFD829F20074BB1D2381297A5DFC688AAA"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Drawing.Common.dll",
+                      "size":  923432,
+                      "sha256":  "DC3AD6E1C37DDD69B3388361295936FFD06FDE8F7891EE31D5547453DA0C5C94"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Drawing.Design.dll",
+                      "size":  15656,
+                      "sha256":  "16E41FAA22C671368DB5B01AF5910F12FE0E7C7C682890099933D51238443487"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Drawing.dll",
+                      "size":  20776,
+                      "sha256":  "88A5A3DE4FA732D5591026ABEAD05FB6290BBEA4BA04C039EDA0EF5F85662048"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Drawing.Primitives.dll",
+                      "size":  132904,
+                      "sha256":  "2A16E96A70C91D82CB83A0C626EB9ADCEF776C3D2F32FDDD0751E4F5AFAAB0B7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Dynamic.Runtime.dll",
+                      "size":  16168,
+                      "sha256":  "D59142EB7874FF61EDBD925CF0B3CB232DB66B9E2EEB440375FE0477219CD3CB"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Formats.Asn1.dll",
+                      "size":  239400,
+                      "sha256":  "75AFB94D53D64ED078AE37ED3DD5EBDBC5AFE8B3A1C9DF42237DBBA7CA8D3A8E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Formats.Nrbf.dll",
+                      "size":  137000,
+                      "sha256":  "F55FFEF7DC20BD42798EED619B52D53CE6A1EAFBD9E8A621121691EAF961CF7B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Formats.Tar.dll",
+                      "size":  288592,
+                      "sha256":  "5D26E8A4E5E3A2845D89E387ED20A0589EFE8DAA9E3485727339522DA2C8442E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Globalization.Calendars.dll",
+                      "size":  15696,
+                      "sha256":  "2EC13077B0D8F12BA62928008F766EE9C6EBA8FD079803A0EC82DF3ADB7715D7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Globalization.dll",
+                      "size":  15696,
+                      "sha256":  "C932079634FA0B639F68A175867340D5E4BFACB4EBC1120D45FE975692A95DDB"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Globalization.Extensions.dll",
+                      "size":  15144,
+                      "sha256":  "FE0D21644443EB4CA3AFA2CD63BFEC2FF52C1C9F7CC320C9D11A54E06FD68FE9"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Compression.Brotli.dll",
+                      "size":  83752,
+                      "sha256":  "1FBC4EC143927A1C1BA6BF3239B6E5BB020A58D5E7F680B2A2EC56FD40E174C5"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Compression.dll",
+                      "size":  419624,
+                      "sha256":  "E13B6BE96376A948A3FD05318353C242169B51763C8CC5069361097A9614C721"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Compression.FileSystem.dll",
+                      "size":  15144,
+                      "sha256":  "EA5F4BD2C8F8D36205FF3F6FDC306D663FF615E9B0C2F5FD522AD444B46BB6ED"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Compression.Native.dll",
+                      "size":  937256,
+                      "sha256":  "3C17F42613BD621EA4B32987154296D86924C275EE2BC2A762C4D465F34AAFA9"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Compression.ZipFile.dll",
+                      "size":  100136,
+                      "sha256":  "7B8AB722F2F680492BEC59A1FBE0F111EB2BF79C0A61B8196714E71F09682F12"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.dll",
+                      "size":  15656,
+                      "sha256":  "13C850A16961CEB9441C44B7737AACC5913C7C3C2B36E634DBAD701455D12E21"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.FileSystem.AccessControl.dll",
+                      "size":  104232,
+                      "sha256":  "1A31770C73108746E92D1C65E714DB52B669C7B3ADDEB1632DF0DEEFA302D7E7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.FileSystem.dll",
+                      "size":  15656,
+                      "sha256":  "D084EAE5B64FF348338380F8FFA5D65A896CC403AD66F77119B6F85C68DB5CD7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.FileSystem.DriveInfo.dll",
+                      "size":  55080,
+                      "sha256":  "DA1A22122A69B46B3CC403934825F438FF2BD2961436E02B16B4F15BE9FD97B3"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.FileSystem.Primitives.dll",
+                      "size":  15144,
+                      "sha256":  "5EBD12617531ACEC382D9380E62CAB5CD2044FEA13BEC0642EF2B87113BAF60E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.FileSystem.Watcher.dll",
+                      "size":  87848,
+                      "sha256":  "0EF594489E78FB209D8369C28D3CE809128B69FCF856EE60F7C465169CB45D9F"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.IsolatedStorage.dll",
+                      "size":  87848,
+                      "sha256":  "D432160E04222E4EEFF15A1C5203FF90C5664F33D3AE9D1D72417AA227829C2A"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.MemoryMappedFiles.dll",
+                      "size":  83752,
+                      "sha256":  "F54442B701582413449AE71EF54352242DF12090260C971B34E847020C0DE493"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Packaging.dll",
+                      "size":  321320,
+                      "sha256":  "65ACA23002F726E7CC86C96187209F1B285C07F9BC0FC9290BD0C78870B541E8"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Pipelines.dll",
+                      "size":  190248,
+                      "sha256":  "A8B24149B2471F235CDBFA6625A5F2DE06A2ABC514201576A72C720A2E93DB70"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Pipes.AccessControl.dll",
+                      "size":  15656,
+                      "sha256":  "A5682151C3A757572FA76D844B8692F88EDE5C41F96342EF845536527C66F40D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.Pipes.dll",
+                      "size":  165672,
+                      "sha256":  "E111E64F951FF9BA2145F881CF8894C9FF818D32E0C7676EED4DE4DC48EF7D3A"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.IO.UnmanagedMemoryStream.dll",
+                      "size":  15656,
+                      "sha256":  "06690654C707A72D49FEC11020F68584DAFE775091880256B52F479D627F275B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Linq.AsyncEnumerable.dll",
+                      "size":  1292072,
+                      "sha256":  "FE30F7B284E4134485345056B49E01844221FDF41B106082BB2F478077EC7058"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Linq.dll",
+                      "size":  698152,
+                      "sha256":  "CA7FB3DBCDE733396AE6883B07BBD832710945E27E04E3F4245152686E5C3266"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Linq.Expressions.dll",
+                      "size":  3639080,
+                      "sha256":  "890DEBE4C48FEDD0BED2D0AAA5B49ABD306A2E66FBABADD0337A0775BB18134E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Linq.Parallel.dll",
+                      "size":  776016,
+                      "sha256":  "B7E370C551E535272C010674AA5778E72C8243F24612407B4C42EC2709A500B1"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Linq.Queryable.dll",
+                      "size":  182056,
+                      "sha256":  "1E860D06CB56F21520E6485443807D89CA13726CE092FECBDE9AC08E5026CCDF"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Memory.dll",
+                      "size":  161576,
+                      "sha256":  "A1B4D2D9F208C01D99C725F6F4B0CE6B81E60824D45915290E80E69BBD57E0C8"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.dll",
+                      "size":  17192,
+                      "sha256":  "B537561599489BC5616DEA5AD35E2F54BE1219A1804BE8893D411C80DC689B2F"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Http.dll",
+                      "size":  1746728,
+                      "sha256":  "4F69C7ADE1F2CB25F4058D303F45113FD43A5C3CCECAE272AC82B7C05B390F6A"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Http.Json.dll",
+                      "size":  128808,
+                      "sha256":  "94D44207D00EA6E867C5AEDCDB599530145A01F09A4A191E2DD5B6698F83CB70"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.HttpListener.dll",
+                      "size":  534312,
+                      "sha256":  "400C2E9E9DE8515BB1AE59E082A24B3DC7B827FAF55D5753D2142C01F857A25C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Mail.dll",
+                      "size":  481104,
+                      "sha256":  "69180F8C7975C12694C87C05E5A568D1F06B14EBE0C4DC0A3A03E6CCFC2C416C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.NameResolution.dll",
+                      "size":  124712,
+                      "sha256":  "D7491F025B30DCDA83B9CA55D0AD602AAD7D9DAF3EB82FEA96373A16A3A10F32"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.NetworkInformation.dll",
+                      "size":  157480,
+                      "sha256":  "5A60E9B537BD80E6B49F236AF30414F39CE4E7D46338EDD7D21CF9BAE9ACF4FC"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Ping.dll",
+                      "size":  91984,
+                      "sha256":  "6787E2BE51DB840A02DEFA646A89AAE45EAFF4C03DAC1EB0909823516016C133"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Primitives.dll",
+                      "size":  210728,
+                      "sha256":  "D3A75FFAD3BB8289710E4C5701430D59FC13C05C98792B8F267FE0A23FEB07A0"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Quic.dll",
+                      "size":  358184,
+                      "sha256":  "AF1318D32B4A3445EAF973F0D02B9B9BFB6BDABDEF57C40A06772B3C8C2166A2"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Requests.dll",
+                      "size":  374568,
+                      "sha256":  "4CA9B2CD6F913AAA8ECDAE51108B33953A66900C4685E067ABB3908826C26302"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Security.dll",
+                      "size":  665384,
+                      "sha256":  "FBB33C7C20432B4403D5A39E47D9D9DC37A6B126F1E4BAAB9D2B4964DF1E91B9"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.ServerSentEvents.dll",
+                      "size":  83752,
+                      "sha256":  "B969A28AD77B0569E2C9C3284A87C598D200564F003CA4C5664DD3D47B10D012"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.ServicePoint.dll",
+                      "size":  15144,
+                      "sha256":  "84776FBD0AB6C7C1C03268CF70DD64698F2B9B8C296A07B5DFB6F166B6303E9E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.Sockets.dll",
+                      "size":  530216,
+                      "sha256":  "CE59743DE55623982980E724937A26A63056ECDE915339C2D0F664CD03F0726F"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.WebClient.dll",
+                      "size":  165672,
+                      "sha256":  "48EB56700D180DCE37E845AB3203194FC85BB7C168166AAF90BC6B790336065B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.WebHeaderCollection.dll",
+                      "size":  63272,
+                      "sha256":  "444D4F3C425CFE25A6BE30DC76A0908547C948036BADD30662B5406916B4A626"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.WebProxy.dll",
+                      "size":  42792,
+                      "sha256":  "0CCF497A165EA1383DF6A9F2694CA89CC93794CD0B58F90A654B4B81758C5568"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.WebSockets.Client.dll",
+                      "size":  104272,
+                      "sha256":  "A80A058A8CEB036AC0E9CA648F111BEAABE0EB486E8ED3FC74FBC2A112884026"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Net.WebSockets.dll",
+                      "size":  243496,
+                      "sha256":  "7ADBC630BCBD6D3407A746FADB6F10C2A785E900CD8D2B00A929ECF94A6A8E2A"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Numerics.dll",
+                      "size":  15144,
+                      "sha256":  "737E6D0A72684CD584547BAA20720C65144754897036DCACCA42218E96CE2259"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Numerics.Vectors.dll",
+                      "size":  15656,
+                      "sha256":  "0FC235B05F37954DDE9BC9E9E402C75E315C53F884E65DFB68DA1F29C51BE255"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ObjectModel.dll",
+                      "size":  79656,
+                      "sha256":  "227E7D57538BDBED8CA4E2371BB3CF784FA46CDD4CC66EEFD567C53E1E42AF51"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Printing.dll",
+                      "size":  968488,
+                      "sha256":  "31F156E74B5618C7D766FE1C42B3AD484D43270D0E5B8B466B9E3E66EAAFC247"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.CoreLib.dll",
+                      "size":  16033616,
+                      "sha256":  "D13612758547CC809930ABB1C3ED60E147576B9D6805D4484C9778952B778A23"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.DataContractSerialization.dll",
+                      "size":  2062120,
+                      "sha256":  "8995B42560D31BFD47EAAEC8339C17A48350333A0CA7D4AB31687725F32D452B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.Uri.dll",
+                      "size":  255784,
+                      "sha256":  "B6056936BD866AD12F654052BFBCE23CDEBA365981DFC3521CD2792EE1A04F07"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.Windows.Core.dll",
+                      "size":  1910608,
+                      "sha256":  "012451B8A521ECC3B4D598264363F19206649A8847176CC0F75F85162BF0ECF3"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.Windows.GdiPlus.dll",
+                      "size":  427816,
+                      "sha256":  "441D2DD9624EB7EEC8488821C5D6E95403EE7125240895D69E320E517388299A"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.Xml.dll",
+                      "size":  7788328,
+                      "sha256":  "45AEA19A4123FAE54BE714592ABE98BF3189B7C0697AE37908CD7AE44E6C3E62"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Private.Xml.Linq.dll",
+                      "size":  390992,
+                      "sha256":  "B130B4A477B018A465E0384D3C2C75BC3B6D17A8B0FD364AABD7719B6A9BC38D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.DispatchProxy.dll",
+                      "size":  75560,
+                      "sha256":  "892BCCA05A870406E3A4F42A979DFFB0A72A53E36DCDB8717266D687DD1A292F"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.dll",
+                      "size":  16168,
+                      "sha256":  "6FD3EC40A7B895F358B188BED4988F54471006BBD7A99BC2B51CA1D1687E27DD"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.Emit.dll",
+                      "size":  309072,
+                      "sha256":  "3BF8BD522EA50B91E299D606917D26B351FB293C417FE8A5328E7449539E3227"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.Emit.ILGeneration.dll",
+                      "size":  15696,
+                      "sha256":  "641FA6C825A620B8C661E95AAB3F75F4BAAAF3D58D1456F5F1579E19DA4E49CB"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.Emit.Lightweight.dll",
+                      "size":  15656,
+                      "sha256":  "C730D78F21F2D2EA97DCC910BF3C4D7AFA6CA1DB99DE90D764CD8B99A5240B3E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.Extensions.dll",
+                      "size":  15144,
+                      "sha256":  "E3F6515EFA85293687F29E6EACF903D777FDA2FA1528E13C8753603A164155D7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.Metadata.dll",
+                      "size":  1156904,
+                      "sha256":  "2400C28CF077BFCC028922CAF26D2B4C2ECF72BBA5A153F39C1CC3FE406C63D2"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.Primitives.dll",
+                      "size":  15656,
+                      "sha256":  "4D5110183F9B41B8C888F12A79176AF444502A93A0C26BA286A9380D7A2A487E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Reflection.TypeExtensions.dll",
+                      "size":  42792,
+                      "sha256":  "87C87A9E9F992CAEF39B6F4D54EF1515191048C8E085D90B5E824EE6146969E2"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Resources.Extensions.dll",
+                      "size":  194384,
+                      "sha256":  "C61F8472092B6944FBB03B609441101F6554A8AB5AE2477B7A0D80E4AA27A79D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Resources.Reader.dll",
+                      "size":  15144,
+                      "sha256":  "61A1299A0AE9C12488B9744A86EBF80B61BEBF132DC5C9693653444203BE60CD"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Resources.ResourceManager.dll",
+                      "size":  15656,
+                      "sha256":  "DEBA2F51A1B457B337456C096D227B2E8C4AB3B212F4D0B7A90750841B6A1E81"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Resources.Writer.dll",
+                      "size":  50984,
+                      "sha256":  "F5ECC3F737F0406D6965D476DE93D1525CAA563B36398B25F0D8DADFC8A3A84E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.CompilerServices.Unsafe.dll",
+                      "size":  15184,
+                      "sha256":  "6DAF01AA1B6F12D382575830E70C87FC8AE6FAEB6953AA9B74AC1ACC2EB9CDE3"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.CompilerServices.VisualC.dll",
+                      "size":  30544,
+                      "sha256":  "BA00704170003AE7525E6F08AEAC2D1E8BA0735E5DC6A82FC537C1F5990821F7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.dll",
+                      "size":  44840,
+                      "sha256":  "6A8EA7E045B0483FA390B62142151B6C7801071DD9C4DFE245C52D648DE48DAE"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Extensions.dll",
+                      "size":  17704,
+                      "sha256":  "65C09F5FDE0C7BD89C4A9FCBB3AD779700739F48F904A291FE1F451DF6980DDC"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Handles.dll",
+                      "size":  15696,
+                      "sha256":  "E8C3B94D55D91F1D8B89EEE46331075649FEFB3AE2A549982808FFB3B914C9B0"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.InteropServices.dll",
+                      "size":  112424,
+                      "sha256":  "11A685279B8F4874D48EC19D343122D68E125A6EEFEC02F15677D3A9D63EA9E6"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.InteropServices.JavaScript.dll",
+                      "size":  51024,
+                      "sha256":  "BE45D4D7DFAEE1CEF31069D7A5873B6F669AD35915C896F5CF0452BB71721BCE"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.InteropServices.RuntimeInformation.dll",
+                      "size":  15656,
+                      "sha256":  "70EEEB3DAA02752D515037540E2C9F88DFDAFCBFF340A97282CC56F77A98E92E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Intrinsics.dll",
+                      "size":  17192,
+                      "sha256":  "3F5567D0CE8FBD0751796C22EE448E6027D2A6BB42E93ACFD17BAB9C5F9EA4ED"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Loader.dll",
+                      "size":  15656,
+                      "sha256":  "12184DE17740FF18087B29610FB85225ED31CAB189E6B7D6222CBC54DC4B9935"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Numerics.dll",
+                      "size":  354088,
+                      "sha256":  "7AAB128409370A428A809695DD52E69B9F4268D1D5F97C489970B9BDAB6DFF10"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Serialization.dll",
+                      "size":  17192,
+                      "sha256":  "2D0A67738D526A979A7343044D93FA3E1AB89261D318E2D9482ACC1E0653F4C6"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Serialization.Formatters.dll",
+                      "size":  124712,
+                      "sha256":  "5077CD73216FF66A4D2E075B181F1E70F7522DCDEFE3F52CD563591D7361F1F2"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Serialization.Json.dll",
+                      "size":  15656,
+                      "sha256":  "2905C4012CD95350E29E483E17DDFF908E76C240830E2536AC43F6DF860FA954"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Serialization.Primitives.dll",
+                      "size":  38696,
+                      "sha256":  "472132B8080CCF8B1A7F64F53013848798A47C9BFA0F484DB94B57A2D884F4F5"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Runtime.Serialization.Xml.dll",
+                      "size":  16680,
+                      "sha256":  "5C74B859EEF71850F12450FCBE88A987BF35EFD14B879CDBE25AD0E5FBEA7F7D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.AccessControl.dll",
+                      "size":  227112,
+                      "sha256":  "DA78692B41395F866319FDACA103CD3420BBA7749DBEB90BA1CA6C32FAEFE296"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Claims.dll",
+                      "size":  100136,
+                      "sha256":  "011C82473141147A3807B17A4CF815A473C3B7E6541E6B7BB226EA280F862DA7"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Algorithms.dll",
+                      "size":  17192,
+                      "sha256":  "07278A68B8ECD55E19DBF8CEB3A78BC1EA09256EF5D4135C227429634D92C727"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Cng.dll",
+                      "size":  16168,
+                      "sha256":  "C5BA0E82FD11C8BCC96257890629F9E2DEEFEFEBE69E4A14DC75B31AF6B84A25"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Csp.dll",
+                      "size":  16168,
+                      "sha256":  "8B66AE9F78ADDF1DEE4FD520B113E2ED510E923D9F4128D4F4DD6B24B0A05F79"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.dll",
+                      "size":  2549544,
+                      "sha256":  "BCDE2EEDDFFB4B7FCCC219C0291BF1D1C24BDE9825BEC2C30D46A2D03A46F6DF"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Encoding.dll",
+                      "size":  15656,
+                      "sha256":  "5788C2D633A07379BCF6E48CCA41AF2B027A98B644CE5FA2587D1F81E4155654"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.OpenSsl.dll",
+                      "size":  15656,
+                      "sha256":  "7E973CFE1B976FECE324D6C6742A1C632444CFEB5D51986A46574CC6C7B4683D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Pkcs.dll",
+                      "size":  767824,
+                      "sha256":  "F98EE09E18F1ECAC891DA26BB82F01C18EBDDF0DC1AB161755181882C59633D5"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Primitives.dll",
+                      "size":  15656,
+                      "sha256":  "32204A28E63B22EA5D914DFB5738E6D06EF223B5AD9B6AEC16D2F15D800B731C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.ProtectedData.dll",
+                      "size":  59216,
+                      "sha256":  "DE8CE91B9A4BC7559E2D631554B167796AC2F47525C2FD39689929712B8D1562"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.X509Certificates.dll",
+                      "size":  16680,
+                      "sha256":  "B5F2227F81681BB106E60E49561A3D0B3E670987264789F82CCBF49B2C9B7725"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Cryptography.Xml.dll",
+                      "size":  472872,
+                      "sha256":  "91642787F76F31D27B666F5C860967F3693A71C5D6D7E62A736CC025FB201ED8"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.dll",
+                      "size":  18216,
+                      "sha256":  "1B7D57ACE9B2B1BAE68AF0C2FE48A754FBD5884E4F2D69181BC8D1B6C8ABA569"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Permissions.dll",
+                      "size":  190248,
+                      "sha256":  "09ACC4FFB41238FE1A3E22EAB57E3FAB458C4B61C5D9E662BEFA9148141F5415"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Principal.dll",
+                      "size":  15144,
+                      "sha256":  "29F971EAF1E220782C26D9462BA04A03610AF162CBBCA909652DD6DF61AAF6EB"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.Principal.Windows.dll",
+                      "size":  178000,
+                      "sha256":  "2302A4A409591CE59A57E33EEABD9F82A0CA7B3887EC11F579C93B6BF5D75224"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Security.SecureString.dll",
+                      "size":  15696,
+                      "sha256":  "DC767626A3AB7387FEB8C9B35CF5C52D45E598AC5ABE446E258F7430CF6F9093"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ServiceModel.Web.dll",
+                      "size":  16680,
+                      "sha256":  "EB9ACAA46F870A7C7583A6DB4AFD7E866FDBC7E996A048198F47923B4B5C8733"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ServiceProcess.dll",
+                      "size":  15656,
+                      "sha256":  "99002C37EDE03FE628A665C5F14E2216FAA98D6639A28BF4390F959D5E341E97"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Text.Encoding.CodePages.dll",
+                      "size":  861992,
+                      "sha256":  "CA2787F6A96FFFF9D343D4414C65884B3DE777C3B0BE8AAAEDE9B7F3906E8EA2"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Text.Encoding.dll",
+                      "size":  15656,
+                      "sha256":  "6E2E78AB945480208AC75EAE3119E39CC287B4E073CE43C95FBDAB02A7E3E13F"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Text.Encoding.Extensions.dll",
+                      "size":  15656,
+                      "sha256":  "D6C96A1205FF82729D99F0239714F5569950BB8E674B8DE447977664F544A483"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Text.Encodings.Web.dll",
+                      "size":  124712,
+                      "sha256":  "8A945CB3779DDAABB06C7DA26C01CA438D6D66D1AC33DC27B73E35B04501CE55"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Text.Json.dll",
+                      "size":  1890088,
+                      "sha256":  "E80AFB8C02BE74BED4BF51616FD1E796E516823D77CC58261F8727C06624D675"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Text.RegularExpressions.dll",
+                      "size":  1034024,
+                      "sha256":  "0F8447948F54DC4CAAC361B0936779B01A73BBE74E91E70F84F416F3954B14C6"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.AccessControl.dll",
+                      "size":  75560,
+                      "sha256":  "4FF7AC4A24CDC27C33D663CA998069F498B4BF36C6753A3D367A3714C503B039"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Channels.dll",
+                      "size":  157480,
+                      "sha256":  "E1C1BC4F6E47CCA2809F9B61F0E7DDCB236F6EDAA139F22ED6651E5CE2A661DF"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.dll",
+                      "size":  83752,
+                      "sha256":  "34E3B89181FCE042B7378381CCFE18F1856033C510E31F919420D5B043F49E65"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Overlapped.dll",
+                      "size":  15656,
+                      "sha256":  "3454482822EF85809B6AC82D893F91C59D00C5F9BAC80B974D48C9557BC710AE"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Tasks.Dataflow.dll",
+                      "size":  472912,
+                      "sha256":  "ED85291E1D9462B92AC78E3BAD7E3862029C5DDF30BAEB2856632171ED93FE10"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Tasks.dll",
+                      "size":  16680,
+                      "sha256":  "2CC8DA80B1317CC395117E757ED96D1EBBE0C1E1A01B983720D857B1BE8C4005"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Tasks.Extensions.dll",
+                      "size":  15656,
+                      "sha256":  "32AA45817DCBDB225877CAA70D8B6DF59C1D5F27E19B789AC70EC18956AF6252"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Tasks.Parallel.dll",
+                      "size":  132904,
+                      "sha256":  "B2D1B8C21D61327BF66C55E8E599EDD94077C5BA555A3AB770CE5B61DFE84C4C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Thread.dll",
+                      "size":  15656,
+                      "sha256":  "2763336D50081C7A93F6C49F32B14EB9E839B7C966FB67988FF0A3D80C60A8F9"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.ThreadPool.dll",
+                      "size":  15656,
+                      "sha256":  "465FACAC74D098C60B4078112F92C2F62248651369DCEB8F779DED2B900CE518"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Threading.Timer.dll",
+                      "size":  15184,
+                      "sha256":  "CA708761D1BE2DCA704B93FE12E8770E3ACC0CA7E12D89D50E2B81D8372F1333"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Transactions.dll",
+                      "size":  16680,
+                      "sha256":  "952FC7710C3B4A372116D847541A4A336090906687589C8B7E26CBDE77F461B9"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Transactions.Local.dll",
+                      "size":  640808,
+                      "sha256":  "ADFF949F6AB278C77BE95D5964FE7C7ED121A0E01346E4066774BD8FB60CFA09"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.ValueTuple.dll",
+                      "size":  15656,
+                      "sha256":  "465B003561E5F59269BDEF84F4B6E928044C3023CA63AEB6107C33F0C4865E44"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Web.dll",
+                      "size":  15144,
+                      "sha256":  "31A309E4CA13D66B78B852FB00787476DE8124957D0A88F2017C84914CBAF460"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Web.HttpUtility.dll",
+                      "size":  63312,
+                      "sha256":  "D9CF20DF717D21B0442F4CAA49FF313E1CCB7B28E89754B5F109DAA7C155E470"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Controls.Ribbon.dll",
+                      "size":  1439528,
+                      "sha256":  "50432E5C5E8B4466BC528B6FA33BBF383A4A1314E5C3FE11152632EACE4DB3B6"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.dll",
+                      "size":  15696,
+                      "sha256":  "F3C95CFDDDEED35FD01DA9978048F2ACF0329BC20CE680A8108196C77D24A6DC"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Extensions.dll",
+                      "size":  120656,
+                      "sha256":  "D01D097D49CB0F1E6F44BCB45D0FF5EB94E1B31A1A36EA0EF5B2D88498685FB0"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Forms.Design.dll",
+                      "size":  6092584,
+                      "sha256":  "DAD8402F7C7CBDA5972126532EFA45DD6A216EEDF95A96D4BFBB5B78609B1A4D"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Forms.Design.Editors.dll",
+                      "size":  16208,
+                      "sha256":  "DDFD6BDC00F2E07E38C7F261D89737A2AB7C0D744513F096EFD55AF615A4C49C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Forms.dll",
+                      "size":  13719336,
+                      "sha256":  "18C01F020B20EA77E438883CA22E1A4A542F12DE2B2A45CA730BC0550CED9997"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Forms.Primitives.dll",
+                      "size":  3622696,
+                      "sha256":  "A976C7B44780D6B3AE49C2493325CA72C8354070A1CE45CCD2B1AC68CD1BC73A"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Input.Manipulations.dll",
+                      "size":  141096,
+                      "sha256":  "7CCCBD3444E96F603EA875E1950A9AC0F5E96A302D1BF99A5383303219DD5384"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Presentation.dll",
+                      "size":  30504,
+                      "sha256":  "50F9EBCA5C1A199DF0E1BFC51B18111C46FE2D0F143837CC0412B36E64D7CA37"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Windows.Primitives.dll",
+                      "size":  386856,
+                      "sha256":  "C3459972428B89B9F167F5F8E9D296ECC4A90AC8CE8CD596C734B819BD1E2094"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xaml.dll",
+                      "size":  1394472,
+                      "sha256":  "FBFA29A9C7F001732BB432C92E3FFE1BB0F80BA6DF3223B8B007A6CCF4146043"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.dll",
+                      "size":  23336,
+                      "sha256":  "DED6DAB801B162B06AF433DC41761DEBEB26946D748440D8A90B1B22E64A5A37"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.Linq.dll",
+                      "size":  15656,
+                      "sha256":  "48CEBA6C761AB5A4684E220FDE6DAD494DD33659B926AE7170175116C6F3819B"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.ReaderWriter.dll",
+                      "size":  21800,
+                      "sha256":  "90DECFA7F4DDE3DD0E2DF3A5392C6AEA2AE2A9D166588191B58864D919513C37"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.Serialization.dll",
+                      "size":  16168,
+                      "sha256":  "0CCD0F424152E315AB80A0D048B5A7191A8193DE82E53EFB30BC493AFC64787E"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.XDocument.dll",
+                      "size":  15696,
+                      "sha256":  "B021EB4B1085C41D144D1B55EB759CDC22E7100E8AAE3E86DBB5726B4757DFB4"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.XmlDocument.dll",
+                      "size":  15696,
+                      "sha256":  "D5B910CDBA6069EDB10F764456840A4BEB4F1440D185675AB684293DA857DF98"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.XmlSerializer.dll",
+                      "size":  17744,
+                      "sha256":  "407BC365CE3C741FD363B8A3B7F4F06FFF8B56D93F92EA4EC0B5310747EA6C07"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.XPath.dll",
+                      "size":  15696,
+                      "sha256":  "C6476845E3BB404C65FC8CD5CEE76F93C9813B7909EC88D19E2740ED70869D5C"
+                  },
+                  {
+                      "path":  "GhostOverlay/System.Xml.XPath.XDocument.dll",
+                      "size":  30544,
+                      "sha256":  "FAB3EB434DB75D166C60E73453D826B8A801D928B2354D212254ADCAD6A90F67"
+                  },
+                  {
+                      "path":  "GhostOverlay/UIAutomationClient.dll",
+                      "size":  407376,
+                      "sha256":  "2642E9E39162204B988BE4FC14D523395C0757D79CEF81AE5C62175A944257D0"
+                  },
+                  {
+                      "path":  "GhostOverlay/UIAutomationClientSideProviders.dll",
+                      "size":  857896,
+                      "sha256":  "7C5237D05B4EEFAC8A806D59982F00AAFD3A5B68F8B30A09DA9DC8BE004D167A"
+                  },
+                  {
+                      "path":  "GhostOverlay/UIAutomationProvider.dll",
+                      "size":  63272,
+                      "sha256":  "1E30C354A2733A9B9140D4AE953E9EF3450F228E486DAA21816DBD31D09490E6"
+                  },
+                  {
+                      "path":  "GhostOverlay/UIAutomationTypes.dll",
+                      "size":  296744,
+                      "sha256":  "64D2AF6C69B4FD787F8599AFB4CE3E3414D4AD69B5A7765C53BF2759DFDF8CFB"
+                  },
+                  {
+                      "path":  "GhostOverlay/vcruntime140_cor3.dll",
+                      "size":  124544,
+                      "sha256":  "D5E4D9A3E835FA679450145D6A7D94E36573A509317111904D9B3712C30D9066"
+                  },
+                  {
+                      "path":  "GhostOverlay/WindowsBase.dll",
+                      "size":  2176848,
+                      "sha256":  "60E816BC4B3A6A5075BF4DE08C931B04644EECF51EA7A9664B2392BD72A1A53E"
+                  },
+                  {
+                      "path":  "GhostOverlay/WindowsFormsIntegration.dll",
+                      "size":  214864,
+                      "sha256":  "4DD47ED97BD84D61BEA42EE0496651867988277DE61A0CC637CDB1970D4C6194"
+                  },
+                  {
+                      "path":  "GhostOverlay/wpfgfx_cor3.dll",
+                      "size":  1956648,
+                      "sha256":  "2DF695DA6DBC67E4C1EDCD61755401289821F8C53814F3C0B9BEB381229AF12C"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/Microsoft.VisualBasic.Forms.resources.dll",
+                      "size":  24872,
+                      "sha256":  "56B6F36CDCA711061439DE1B6A9151620490C3CEB7D447DCD8C565AF70E75E98"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/PresentationCore.resources.dll",
+                      "size":  99112,
+                      "sha256":  "1E06434FF62BAA709890DBE01CA40D6C774ACB8D042EA2EDEB74A6983BA81C64"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/PresentationFramework.resources.dll",
+                      "size":  182568,
+                      "sha256":  "B60A6175BEB54FB85E652E6FA6F13DB23A7368643F1773ECE3DDE379C7BF6ADD"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/PresentationUI.resources.dll",
+                      "size":  42832,
+                      "sha256":  "F8F46E5D1C82887FDEE2E810CF8AAF355FE4BCAD18138D48E98F4CD8DDA4654A"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/ReachFramework.resources.dll",
+                      "size":  36688,
+                      "sha256":  "E7134F61873BE16A8751683CF681E897F9802C72AE393A126A8759C7C9E4C32D"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/System.Windows.Controls.Ribbon.resources.dll",
+                      "size":  18256,
+                      "sha256":  "173186509265B2993DD2AC3C262F7FDF5C08BC8710CFC53BB1FE9465D7A8DA41"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/System.Windows.Forms.Design.resources.dll",
+                      "size":  263976,
+                      "sha256":  "DEB8E32BFCEBAFB0A479BA91D21B239C8C733BFB4C339377CA970083BC4ECCB2"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/System.Windows.Forms.Primitives.resources.dll",
+                      "size":  15656,
+                      "sha256":  "F75D2538121AD6BE9E7C0D51628115B67EBDAFAE1673AF814E20EC269A7BC9DE"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/System.Windows.Forms.resources.dll",
+                      "size":  323368,
+                      "sha256":  "75E8BA1937749EA8B9E41153C9E2B83524A452D3ABC8C2FE6B4845BD9F52A71B"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/System.Windows.Input.Manipulations.resources.dll",
+                      "size":  16168,
+                      "sha256":  "0354B0FEC7AA2BE5D93F584D8F338957A55D47178248731A8A0808C5FB6D12CE"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/System.Xaml.resources.dll",
+                      "size":  60240,
+                      "sha256":  "F1B7A216F23BBCC746FC9859CC8B995F5EA59DA58AA8763CC5E2199DD698CB71"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/UIAutomationClient.resources.dll",
+                      "size":  19240,
+                      "sha256":  "325458D5D8D424D7296327044FF6B7B21B1FE7983A22BFFEEDE53B88B338D17A"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/UIAutomationClientSideProviders.resources.dll",
+                      "size":  20304,
+                      "sha256":  "2EC1CC19E60CE02A59EAB1A62E7D7C76AFCAECB7CC0627D21F19148BB1F284B6"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/UIAutomationProvider.resources.dll",
+                      "size":  15184,
+                      "sha256":  "49A7F0C069DBDBA1F29AE8440323C2A4B2B18A45A7B19A1C1D2647418A385D2C"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/UIAutomationTypes.resources.dll",
+                      "size":  18216,
+                      "sha256":  "2BB859956E7B12EDB268FE5FF5DB52E3F363489AF2D76BEBFEEE5A1EA724E342"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/WindowsBase.resources.dll",
+                      "size":  78160,
+                      "sha256":  "CD3FACA6FA31C58168C17CAC6014954E116EBE35300487344B7B507B21B6CCAE"
+                  },
+                  {
+                      "path":  "GhostOverlay/zh-Hans/WindowsFormsIntegration.resources.dll",
+                      "size":  15656,
+                      "sha256":  "0D9E471AACE1B5ED4EA8905697B1809596F482124C3C02C1AD11AFB8E4944DB6"
+                  }
+              ],
+    "testSummary":  {
+                        "mode":  "full",
+                        "debug":  {
+                                      "passed":  23,
+                                      "failed":  0,
+                                      "skipped":  0
+                                  },
+                        "release":  {
+                                        "passed":  23,
+                                        "failed":  0,
+                                        "skipped":  0
+                                    }
+                    },
+    "sourceStatus":  {
+                         "gitAvailable":  true,
+                         "clean":  false,
+                         "modifiedCount":  24,
+                         "untrackedCount":  15,
+                         "modified":  [
+                                          "M .gitignore",
+                                          "M App.xaml.cs",
+                                          "M CHANGELOG.md",
+                                          "M Data/ghosts.json",
+                                          "M Data/sources.json",
+                                          "M DiagnosticsWindow.xaml.cs",
+                                          "M GhostOverlay.csproj",
+                                          "M GhostQueryWindow.xaml.cs",
+                                          "M OverlayController.cs",
+                                          "M PreviewWindow.xaml",
+                                          "M PreviewWindow.xaml.cs",
+                                          "M README.md",
+                                          "M REQUIREMENTS.md",
+                                          "M Services/AppLogger.cs",
+                                          "M Services/AtlasOverlayLoader.cs",
+                                          "M Services/GameDataRepository.cs",
+                                          "M Services/PathSafety.cs",
+                                          "M Services/PortableSettingsStore.cs",
+                                          "M Services/SettingsValidator.cs",
+                                          "M docs/ATLAS_INTEGRATION.md",
+                                          "M docs/DATA_SCHEMA.md",
+                                          "M docs/DEVELOPMENT.md",
+                                          "M publish.bat",
+                                          "M tests/GhostOverlay.SmokeTests/Program.cs"
+                                      ],
+                         "untracked":  [
+                                           ".github/",
+                                           "Assets/Atlas/README.md",
+                                           "LICENSE.md",
+                                           "PRIVACY.txt",
+                                           "TEST_RESULTS_V1.2.3.md",
+                                           "THIRD_PARTY_NOTICES.md",
+                                           "audit/",
+                                           "docs/changes.diff",
+                                           "docs/先读我.md",
+                                           "docs/地图核对.md",
+                                           "scripts/",
+                                           "tests/GhostOverlay.SmokeTests/AuditCorrectnessTests.cs",
+                                           "tests/GhostOverlay.SmokeTests/AuditDataTests.cs",
+                                           "tests/GhostOverlay.SmokeTests/AuditSecurityTests.cs",
+                                           "tools/"
+                                       ]
+                     },
+    "privacyFile":  "GhostOverlay/PRIVACY.txt"
+}

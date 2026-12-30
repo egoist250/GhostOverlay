@@ -40,6 +40,12 @@ internal static class PortableSettingsStore
 
         try
         {
+            if (IsReparsePoint(path))
+            {
+                logger?.Warn($"便携配置 {FileName} 是符号链接/重解析点，已拒绝读取并使用默认设置。");
+                return UserSettings.CreateDefault();
+            }
+
             string json = File.ReadAllText(path, Encoding.UTF8);
             PersistedSettings? stored = JsonSerializer.Deserialize<PersistedSettings>(json, JsonOptions);
             if (stored == null)
@@ -81,6 +87,13 @@ internal static class PortableSettingsStore
         {
             try
             {
+                if (IsReparsePoint(path))
+                {
+                    string linkWarning = "便携配置路径是符号链接/重解析点，已拒绝删除；本次设置仍仅在内存生效。";
+                    logger?.Warn(linkWarning);
+                    return new PortableSettingsSaveResult(false, linkWarning);
+                }
+
                 if (File.Exists(path))
                 {
                     File.Delete(path);
@@ -104,31 +117,99 @@ internal static class PortableSettingsStore
                 throw new DirectoryNotFoundException("程序所在目录不存在。");
             }
 
+            if (IsReparsePoint(path))
+            {
+                throw new IOException("目标便携配置是符号链接/重解析点，已拒绝覆盖。");
+            }
+
             string json = JsonSerializer.Serialize(PersistedSettings.FromSettings(settings), JsonOptions);
-            string tempPath = path + ".tmp";
-            File.WriteAllText(tempPath, json, new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
-            File.Move(tempPath, path, overwrite: true);
+            // 固定 .tmp 名可能被预置硬链接/符号链接，写入会跟随链接覆盖外部文件。
+            // 使用同目录唯一随机临时文件名 + CreateNew 独占创建，再原子 Move 覆盖目录项。
+            string tempPath = Path.Combine(directory, $"{FileName}.{Environment.ProcessId}.{Guid.NewGuid():N}.tmp");
+            bool tempCreated = false;
+            try
+            {
+                byte[] bytes = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false).GetBytes(json);
+                using (var stream = new FileStream(tempPath, FileMode.CreateNew, FileAccess.Write, FileShare.None, 4096, FileOptions.WriteThrough))
+                {
+                    tempCreated = true;
+                    stream.Write(bytes, 0, bytes.Length);
+                    stream.Flush(flushToDisk: true);
+                }
+
+                // 替换前再次确认目标未被替换为链接；File.Move 覆盖的是目录项而非链接 inode，
+                // 因此已有硬链接目标会被目录项替换，不会写穿到链接指向的外部文件。
+                if (IsReparsePoint(path))
+                {
+                    throw new IOException("目标便携配置是符号链接/重解析点，已拒绝覆盖。");
+                }
+
+                File.Move(tempPath, path, overwrite: true);
+            }
+            finally
+            {
+                if (tempCreated)
+                {
+                    try
+                    {
+                        if (File.Exists(tempPath))
+                        {
+                            File.Delete(tempPath);
+                        }
+                    }
+                    catch
+                    {
+                        // 清理本次创建的临时文件失败不影响主流程或内存回退。
+                    }
+                }
+            }
+
             logger?.Info($"已写入程序旁便携配置 {FileName}（界面大小 {UiScale.Format(settings.UiScalePercent)}）。");
             return new PortableSettingsSaveResult(true, null);
         }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or JsonException)
         {
-            try
-            {
-                string tempPath = path + ".tmp";
-                if (File.Exists(tempPath))
-                {
-                    File.Delete(tempPath);
-                }
-            }
-            catch
-            {
-                // 清理临时文件失败不影响内存回退。
-            }
-
             string warning = $"便携配置写入失败，设置仅在本次运行内存中生效：{ex.Message}";
             logger?.Warn(warning);
             return new PortableSettingsSaveResult(false, warning);
+        }
+    }
+
+    /// <summary>
+    /// 目标已存在且为符号链接/junction/其他重解析点时返回 true；不存在返回 false。
+    /// 无法读取属性时保守按重解析点处理，避免继续写入未知目标。
+    /// </summary>
+    private static bool IsReparsePoint(string path)
+    {
+        FileAttributes attributes;
+        try
+        {
+            attributes = File.GetAttributes(path);
+        }
+        catch (Exception ex) when (ex is FileNotFoundException or DirectoryNotFoundException)
+        {
+            return false;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or System.Security.SecurityException)
+        {
+            return true;
+        }
+
+        if ((attributes & FileAttributes.ReparsePoint) != 0)
+        {
+            return true;
+        }
+
+        try
+        {
+            FileSystemInfo info = (attributes & FileAttributes.Directory) != 0
+                ? new DirectoryInfo(path)
+                : new FileInfo(path);
+            return info.LinkTarget != null || info.ResolveLinkTarget(returnFinalTarget: true) != null;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or NotSupportedException or System.Security.SecurityException)
+        {
+            return true;
         }
     }
 

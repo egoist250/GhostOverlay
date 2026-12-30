@@ -1,0 +1,12 @@
+﻿V-03 reproduction evidence (recheck 2026-12-31)
+HEAD=e1b4b649228d9794fca2b6d421e33ecb3aebeec0
+SDK=10.0.405 runtime=10.0.16
+release zip dll sha256=1712F3996E4D6B6685D53A6C4930FD79166F4D1B21A6AD5409E74E32D203063F
+repro at C:\Users\Egoist\AppData\Local\Temp\opencode\GhostOverlay-1.2.3-RC3-publish\GhostOverlay (fresh git archive HEAD snapshot) sha256=1712F3996E4D6B6685D53A6C4930FD79166F4D1B21A6AD5409E74E32D203063F
+clean publish at %TEMP%\go-verify-20261231\snap sha256=0225BAEFDAD8C4D8DAC32DAA7EC2A17DDC248B140C3657271787434B23B4EDA2
+PathMap publish sha256=0B114B65A44AEECAD2957FB2C0D11CFEBB6A15A64D846D6F6020FDB1F0EF6F52
+release MVID=f7ea6b6c-2700-485a-91b0-84a3d419ec2e repro MVID=f7ea6b6c-2700-485a-91b0-84a3d419ec2e
+IL compare release vs clean: same=1817 diff=0 onlyA=0 onlyB=0
+IL compare release vs repro: same=1817 diff=0 onlyA=0 onlyB=0
+PDB docs release vs clean: 60/60 hash match; release vs repro: identical
+Command repro: git archive --format=zip -o head.zip HEAD; Expand-Archive head.zip into <original RC3 source path>; dotnet publish GhostOverlay.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=false -p:PublishTrimmed=false -p:DebugType=embedded -o <temp out>

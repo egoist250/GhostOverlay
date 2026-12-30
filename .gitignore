@@ -1,8 +1,20 @@
-# 构建与发布产物
-bin/
-obj/
-Release/
-GhostOverlay-v*-win-x64.zip
+# 构建产物（仅仓库根与测试工程，避免误伤 release/）
+/bin/
+/obj/
+/tests/**/bin/
+/tests/**/obj/
+
+# 历史归档、测试预览与旧版根目录发布产物
+/archive/
+/samples/
+/Release-*/
+/GhostOverlay-v*-win-x64.zip
+
+# 发布目录：保留 README/校验和/清单，仅忽略压缩包、解压目录与脚本临时目录
+/release/*.zip
+/release/GhostOverlay/
+/release/.staging-*/
+/release/.backup-*/
 
 # 本地工具与 IDE 文件
 .vs/
