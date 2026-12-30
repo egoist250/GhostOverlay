@@ -1,13 +1,13 @@
 # GhostOverlay V1.2.3 Atlas 2 接入说明
 
 > 当前版本 **V1.2.3（2026-12-31 审计修复后）**。运行时图集为 `GhostOverlay.Atlas/2`：`schema=GhostOverlay.Atlas/2`、`targetGameVersion=0.21.0.1`、`compiledOn=2026-12-18`；数据库版本 1.1.0。地图笔记 `checkedThrough=0.21.1.0` 为独立双基线（见 §3/§6）。
-> 相关文档：[README](../README.md) · [REQUIREMENTS](../REQUIREMENTS.md) · [DATA_SCHEMA](DATA_SCHEMA.md) · [DEVELOPMENT](DEVELOPMENT.md) · [地图核对](地图核对.md) · [Assets/Atlas/README](../Assets/Atlas/README.md) · [TEST_RESULTS_V1.2.3](../TEST_RESULTS_V1.2.3.md) · [CHANGELOG](../CHANGELOG.md)。
+> 相关文档：[README](../README.md) · [REQUIREMENTS](REQUIREMENTS.md) · [DATA_SCHEMA](DATA_SCHEMA.md) · [DEVELOPMENT](DEVELOPMENT.md) · [地图核对](地图核对.md) · [Assets/Atlas/README](../src/GhostOverlay/Assets/Atlas/README.md) · [TEST_RESULTS_V1.2.3](TEST_RESULTS_V1.2.3.md) · [CHANGELOG](../CHANGELOG.md)。
 > 历史说明：V1.2.0 时期的 `V1.2.0_ACCEPTANCE_REPORT.md` 未随当前仓库保留；V1.2.0/V1.2.1 增量摘要见 `CHANGELOG.md` 历史条目。
 
 ## 1. 来源、保留与替换边界
 
 - 来源：V1.2.0 接入的 `GhostOverlay-Atlas-v2.zip`（`atlas.json` + `base/` 50 透明 PNG）+ V1.1.0 数据合并；V1.2.3 不更换 Atlas 资源，只新增独立内嵌地图笔记 `field-notes.json`（22 条）。
-- 运行资源：`Assets/Atlas/atlas.json` + `Assets/Atlas/base/**/*.png`（50 个路径、45 个唯一内容），随程序复制到 `AppContext.BaseDirectory/Assets/Atlas/`；`Assets/Atlas/field-notes.json` 与 `Assets/Atlas/README.md` **不**作为松散运行文件（前者嵌入 `GhostOverlay.dll`，后者是仓库维护说明）。
+- 运行资源：仓库源 `src/GhostOverlay/Assets/Atlas/atlas.json` + `src/GhostOverlay/Assets/Atlas/base/**/*.png`（50 个路径、45 个唯一内容），发布时随程序复制到 `AppContext.BaseDirectory/Assets/Atlas/`；`src/GhostOverlay/Assets/Atlas/field-notes.json` 与 `src/GhostOverlay/Assets/Atlas/README.md` **不**作为松散运行文件（前者嵌入 `GhostOverlay.dll`，后者是仓库维护说明）。
 - 仓库没有 `Backups/` 目录；V1.2.2 归档位于 `archive/GhostOverlay-v1.2.2/`（仅作基线/回退，不参与编译发布）；旧 `preview.html` 已清理，预览校验请用 `--preview`、离线测试或测试生成的预览图。
 
 | 内容 | 处理 |
@@ -19,7 +19,7 @@
 | 42 号 | 使用重制资料（`reworked=true`、重制状态/楼层/文字）；F2 地下室钥匙笔记与音乐盒提示见 `field-notes.json` |
 | 地图楼层/底图/坐标/分区/方案 | 运行时以 Atlas 叠加到 Data；`atlas.json` 与 `base` 50 PNG 整套同步，逐层 `sha256` 匹配 |
 | 刷新点主键 | 主点位沿用旧 ID 119 条；备用点位 14 条保留 `mapId_layoutId_floorId_itemKey` 唯一 ID，不并入主列表 |
-| 地图笔记（V1.2.3） | 新增 `Assets/Atlas/field-notes.json` 22 条（7 `钥` + 15 条 A–D 待验证），以 `EmbeddedResource`（`GhostOverlay.FieldNotes.json`）进入 DLL；按 `image` 相对路径 + `sha256` 匹配楼层；旧 26 条废弃 |
+| 地图笔记（V1.2.3） | 新增 `src/GhostOverlay/Assets/Atlas/field-notes.json` 22 条（7 `钥` + 15 条 A–D 待验证），以 `EmbeddedResource`（`GhostOverlay.FieldNotes.json`）进入 DLL；按 `image` 相对路径 + `sha256` 匹配楼层；旧 26 条废弃 |
 
 ## 2. 统计（实际载入 / 资源口径）
 
@@ -34,7 +34,7 @@
 | 备用点位 | **14**（仅褐石高中受限版 `left`/`right` 各 7 件） |
 | 点位合计 | **133**（全部 `accuracy=schematic`、`gameVerified=false`） |
 | 地图笔记 | **22**（7 `钥` + 15 条 A–D 待验证；A 6 / B 5 / C 3 / D 1；`gameVerified=false`） |
-| 来源记录 | **151**（`Data/sources.json`，V1.2.3 补登记 29 个缺失 URL） |
+| 来源记录 | **151**（`src/GhostOverlay/Data/sources.json`，V1.2.3 补登记 29 个缺失 URL） |
 | 数据库 / Atlas 版本 | 1.1.0 / `GhostOverlay.Atlas/2`；目标游戏版本 **0.21.0.1** |
 | 地图笔记版本基线 | `checkedThrough=0.21.1.0`、`status=待验证`（仅 15 条 A–D，双基线） |
 
@@ -51,7 +51,7 @@
 
 ## 3. 地图笔记（FieldNotes，V1.2.3 增量）
 
-- 唯一事实源 `Assets/Atlas/field-notes.json`：**22 条**（7 `钥` + 15 条 `A–D` 待验证；全部 `accuracy=区域示意`、`gameVerified=false`）；字段、来源与匹配规则见 [DATA_SCHEMA §3](DATA_SCHEMA.md)；逐条核对见自动生成的 [`docs/地图核对.md`](地图核对.md)。
+- 唯一事实源 `src/GhostOverlay/Assets/Atlas/field-notes.json`：**22 条**（7 `钥` + 15 条 `A–D` 待验证；全部 `accuracy=区域示意`、`gameVerified=false`）；字段、来源与匹配规则见 [DATA_SCHEMA §3](DATA_SCHEMA.md)；逐条核对见自动生成的 [`docs/地图核对.md`](地图核对.md)。
 - 15 条 A–D 带 `status=待验证`、`checkedThrough=0.21.1.0`、`episode`/`timestamp`，来源全部为抖音视频（6 个 URL、15 条引用）；7 条 `钥` 无 `status`/`checkedThrough`，来源为 Wattle Wiki / dotesports / YouTube / destructoid（22 条共 27 个来源 URL 引用）。
 - 嵌入方式：`<EmbeddedResource Include="Assets\Atlas\field-notes.json" LogicalName="GhostOverlay.FieldNotes.json" />`；不复制到发布包。
 - 匹配方式：`floor.ImageStatus == "available"` 且 `floor.Image == "Assets/Atlas/" + note.image`（忽略大小写）且 `note.sha256 == floor.Sha256`（忽略大小写）→ 22/22 唯一命中。
@@ -83,5 +83,5 @@
 ## 6. 版本双基线与验证边界
 
 - **双版本基线**：Atlas/数据库目标 **0.21.0.1**（`verifiedAt` 2026-12-17、`compiledOn` 2026-12-18、数据库 1.1.0）；`field-notes.json` 15 条 A–D 的 `checkedThrough=0.21.1.0`、`status=待验证`。不得把笔记基线写成 Atlas/数据库已升到 0.21.1.0，也不得把待验证笔记当作官方确认。
-- **已离线/自动化验证（结果以 [TEST_RESULTS_V1.2.3](../TEST_RESULTS_V1.2.3.md) 为准）**：17 图/50 层/19 套×7/119+14 计数；50 路径 PNG 存在且哈希匹配；50 路径/45 唯一内容/5 对复用；22 条笔记按 `image`+`sha256` 唯一命中与 7/15 分类；逐层渲染/锚点数学关系、留白视口、缩放拖动后锚点、学校普通版/受限三方案/楼层切换/七件汇总、`atlas-adjusted` 兼容/回退、畸形 Atlas 降级（SEC-01）。
+- **已离线/自动化验证（结果以 [TEST_RESULTS_V1.2.3](TEST_RESULTS_V1.2.3.md) 为准）**：17 图/50 层/19 套×7/119+14 计数；50 路径 PNG 存在且哈希匹配；50 路径/45 唯一内容/5 对复用；22 条笔记按 `image`+`sha256` 唯一命中与 7/15 分类；逐层渲染/锚点数学关系、留白视口、缩放拖动后锚点、学校普通版/受限三方案/楼层切换/七件汇总、`atlas-adjusted` 兼容/回退、畸形 Atlas 降级（SEC-01）。
 - **未实机验证**：真实 Phasmophobia 中底图显示、示意图坐标与实机位置差异；15 条 A–D 待验证笔记在 0.21.1.0 热修后是否仍有效；默认/最小缩放/150% DPI 下笔记可读性、遮挡与图例跳转；多屏/混合 DPI；真实游戏独占全屏与前台焦点/热键。全部坐标为示意图坐标，**不得视为实机复核通过**。

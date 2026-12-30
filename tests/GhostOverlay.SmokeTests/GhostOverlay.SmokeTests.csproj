@@ -16,6 +16,6 @@
     <PublishTrimmed>false</PublishTrimmed>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\..\GhostOverlay.csproj" />
+    <ProjectReference Include="..\..\src\GhostOverlay\GhostOverlay.csproj" />
   </ItemGroup>
 </Project>

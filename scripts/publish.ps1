@@ -152,7 +152,7 @@ else {
     $releaseRoot = [IO.Path]::GetFullPath($releaseRoot)
 }
 
-$csprojPath = Join-Path $repoRoot 'GhostOverlay.csproj'
+$csprojPath = Join-Path $repoRoot 'src\GhostOverlay\GhostOverlay.csproj'
 if (-not (Test-Path -LiteralPath $csprojPath -PathType Leaf)) { throw "未找到主工程：$csprojPath" }
 $csproj = [xml]([IO.File]::ReadAllText($csprojPath, $utf8NoBom))
 $versionNode = $csproj.SelectSingleNode('/Project/PropertyGroup/Version')
@@ -255,7 +255,7 @@ try {
     # 2.1 dotnet publish 到 staging
     $pathMap = "$repoRoot=/_/"
     $publishArgs = @(
-        'publish', 'GhostOverlay.csproj',
+        'publish', 'src/GhostOverlay/GhostOverlay.csproj',
         '-c', 'Release',
         '-r', 'win-x64',
         '--self-contained', 'true',
@@ -288,7 +288,7 @@ try {
     }
     $stagedDataDir = Join-Path $stagingApp 'Data'
     if (-not (Test-Path -LiteralPath $stagedDataDir -PathType Container)) { throw '发布产物缺少 Data 目录' }
-    $repoDataDir = Join-Path $repoRoot 'Data'
+    $repoDataDir = Join-Path $repoRoot 'src\GhostOverlay\Data'
     $repoDataFiles = @(Get-ChildItem -LiteralPath $repoDataDir -Filter '*.json' -File -Recurse -ErrorAction SilentlyContinue)
     if ($repoDataFiles.Count -eq 0) { throw '仓库 Data 目录中没有 JSON 数据文件' }
     foreach ($dataFile in $repoDataFiles) {
@@ -301,7 +301,7 @@ try {
         throw '发布产物缺少 Assets\Atlas\atlas.json'
     }
     $stagedPngs = @(Get-ChildItem -LiteralPath (Join-Path $stagingApp 'Assets\Atlas\base') -Filter '*.png' -File -Recurse -ErrorAction SilentlyContinue)
-    $repoPngs = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'Assets\Atlas\base') -Filter '*.png' -File -Recurse -ErrorAction SilentlyContinue)
+    $repoPngs = @(Get-ChildItem -LiteralPath (Join-Path $repoRoot 'src\GhostOverlay\Assets\Atlas\base') -Filter '*.png' -File -Recurse -ErrorAction SilentlyContinue)
     if ($stagedPngs.Count -eq 0) { throw '发布产物缺少 Assets\Atlas\base 底图' }
     if ($repoPngs.Count -ne $stagedPngs.Count) {
         throw "发布产物 Atlas 底图数量不一致：仓库 $($repoPngs.Count)，产物 $($stagedPngs.Count)"
@@ -313,7 +313,7 @@ try {
         '.pdb', '.cs', '.xaml', '.csproj', '.sln', '.slnx', '.md', '.bat', '.cmd', '.ps1',
         '.diff', '.log', '.tmp', '.bak', '.user', '.suo', '.zip', '.nupkg', '.snupkg'
     )
-    $forbiddenDirs = @('tests', 'archive', 'samples', 'audit', 'scripts', 'docs', 'release', '.git', '.github', 'obj', 'bin')
+    $forbiddenDirs = @('tests', 'archive', 'samples', 'audit', 'scripts', 'docs', 'release', '.git', '.github', 'obj', 'bin', 'src')
     $problems = New-Object System.Collections.Generic.List[string]
     foreach ($file in $allFiles) {
         $rel = $file.FullName.Substring($stagingApp.Length).TrimStart('\', '/')

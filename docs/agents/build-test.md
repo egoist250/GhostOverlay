@@ -1,6 +1,6 @@
 # 构建与测试（代理细则）
 
-> 主入口：[AGENTS.md](../../AGENTS.md)；项目交接：[docs/先读我.md](../先读我.md)；实测记录：[TEST_RESULTS_V1.2.3.md](../../TEST_RESULTS_V1.2.3.md)。
+> 主入口：[AGENTS.md](../../AGENTS.md)；项目交接：[docs/先读我.md](../先读我.md)；实测记录：[docs/TEST_RESULTS_V1.2.3.md](../TEST_RESULTS_V1.2.3.md)。
 
 ## 环境与命令
 
@@ -8,7 +8,7 @@
 - **不是 `dotnet test`**。测试工程是自定义控制台运行器（`OutputType=Exe`），入口 `tests/GhostOverlay.SmokeTests/Program.cs`：
 
 ```powershell
-dotnet build GhostOverlay.csproj -c Debug
+dotnet build src/GhostOverlay/GhostOverlay.csproj -c Debug
 dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj -c Debug
 dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj -c Release
 ```
@@ -31,11 +31,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1
   - `AuditCorrectnessTests.cs` → `TestAuditCorrectnessRegressions`（F-01…F-04）
   - `AuditDataTests.cs` → `TestAuditDataRegressions`（DATA-F1/F3/F4）
 - 测试会创建真实 WPF 窗口/模拟游戏窗口；必须在有桌面会话的 Windows 上运行，测试结束应清理窗口/临时目录，不访问真实游戏、不联网、不写工作区（除预览目录）。
-- 断言/数据变更：`field-notes.json` 当前 22 条（7 钥 + 15 A–D）；`Data/sources.json` 当前 151 条；`docs/地图核对.md` 由 `python tools/generate_map_notes_doc.py` 生成。
+- 断言/数据变更：`src/GhostOverlay/Assets/Atlas/field-notes.json` 当前 22 条（7 钥 + 15 A–D）；`src/GhostOverlay/Data/sources.json` 当前 151 条；`docs/地图核对.md` 由 `python tools/generate_map_notes_doc.py` 生成。
 
 ## 常见问题
 
-- **工作区含 `archive/` 导致旧版编译冲突**：已由 `GhostOverlay.csproj` 的 `DefaultItemExcludes` 排除 `archive\**;audit\**;release\**;tools\**;scripts\**;.github\**;docs\**`；仍建议干净检出/清理 `bin/obj` 后构建。
+- **工作区含 `archive/` 导致旧版编译冲突**：主工程已迁入 `src/GhostOverlay/`，且 `src/GhostOverlay/GhostOverlay.csproj` 的 `DefaultItemExcludes` 排除 `archive\**;audit\**;release\**;tools\**;scripts\**;.github\**;docs\**`；仍建议干净检出/清理 `bin/obj` 后构建。
 - **Windows PowerShell 中文/编码**：脚本带 UTF-8 输出设置；终端若显示乱码不代表文件损坏，优先用 `Get-Content -Encoding UTF8` 或读取工具确认。
 - **构建警告**：主工程启用 `TreatWarningsAsErrors=true`，新增警告即失败；不要用 `NoWarn` 掩盖真实问题。
 - **不要运行 `publish.bat` 来“测一下”**：它会跑完整门禁并原子替换 `release/`；本地验证用 `scripts/verify.ps1`，隔离发布用 `scripts/publish.ps1 -SkipTests -OutputRoot <临时目录>`。

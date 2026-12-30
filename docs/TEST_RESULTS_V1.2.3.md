@@ -1,12 +1,12 @@
 # GhostOverlay V1.2.3 测试与验收记录
 
 > 状态：**V1.2.3（2026-12-31 审计修复后）最终测试记录**。本文件记录已实际执行的构建、测试、发布与文档自检结果；自动化通过不等于真实游戏/真实桌面通过，未实机项见 §六。
-> 相关：[README](README.md) · [REQUIREMENTS](REQUIREMENTS.md) · [docs/先读我.md](docs/先读我.md) · [CHANGELOG](CHANGELOG.md) · [docs/地图核对.md](docs/地图核对.md) · [PRIVACY.txt](PRIVACY.txt) · [AGENTS.md](AGENTS.md)。
+> 相关：[README](../README.md) · [REQUIREMENTS](REQUIREMENTS.md) · [docs/先读我.md](先读我.md) · [CHANGELOG](../CHANGELOG.md) · [docs/地图核对.md](地图核对.md) · [PRIVACY.txt](../PRIVACY.txt) · [AGENTS.md](../AGENTS.md)。
 
 ## 一、记录口径
 
 - **自动化（Debug/Release 冒烟）通过 ≠ 真机/实机通过**。测试运行器是自定义控制台进程内验收；窗口/焦点/托盘/DPI/游戏场景使用进程内模拟或计算断言；真实游戏独占全屏、真实跨进程 Alt+Tab、真实系统托盘、多屏/DPI、ZIP 解压后 GUI 启动等必须在 §六 未实机清单中保留。
-- 旧 [`TEST_RESULTS_V1.2.2.md`](TEST_RESULTS_V1.2.2.md) 的 20/20 仅适用于 V1.2.2，不作为 V1.2.3 的通过证据。
+- 旧 [`TEST_RESULTS_V1.2.2.md`](history/TEST_RESULTS_V1.2.2.md) 的 20/20 仅适用于 V1.2.2，不作为 V1.2.3 的通过证据。
 - V1.2.3 的测试由 `scripts/verify.ps1` / `scripts/publish.ps1` 执行与采集；发布记录来自 `release/release-manifest.json`、`release/SHA256SUMS` 与实际 ZIP 校验。
 
 ## 二、环境
@@ -16,7 +16,7 @@
 | 操作系统 | Windows x64（Windows NT 10.0.26300.0） |
 | 运行时 / SDK | `.NET SDK 10.0.405`（`global.json` 固定 10.0.405、`rollForward=latestFeature`；`scripts/verify.ps1` 校验 `dotnet --version` 完全一致）；`net10.0-windows`；无 NuGet 包依赖 |
 | 测试运行器 | 自定义控制台运行器 `tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj`（**不是 `dotnet test`**） |
-| 构建命令 | `dotnet build GhostOverlay.csproj -c Debug` / `dotnet build GhostOverlay.csproj -c Release`（`scripts/verify.ps1` 内置） |
+| 构建命令 | `dotnet build src/GhostOverlay/GhostOverlay.csproj -c Debug` / `dotnet build src/GhostOverlay/GhostOverlay.csproj -c Release`（`scripts/verify.ps1` 内置） |
 | 测试命令 | `dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj -c Debug` / `-c Release` |
 | 一键门禁 | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
 | 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（发布时工作树干净；见 §五） |
@@ -91,9 +91,9 @@
 | F-05 | `--ghost-query` 独立模式保存设置后二次打开显示新值，取消不回退旧缩放 | `App.xaml.cs`：`_standaloneSettings` 字段持有/回写；构建通过 | 静态/代码复核通过；无自动化 GUI 用例，真实独立模式双开设置未实机（已披露） |
 | DATA-F1 | `sources.json` 151 条，缺失 URL 全部补登记并统一归一化 | 数据脚本 + `AuditDataTests` + 正式数据库回归 | 自动化通过（151 条、id 唯一、引用 URL 归一化后缺失 0） |
 | DATA-F2 | 50 个路径 / 45 个唯一内容 / 5 对复用口径在文档与校验中一致 | 文档 + `GameDataRepository` 校验文案 + 数据/PNG 测试 | 文档/校验文案已更新；50/50 哈希与 19×7/119+14/22 条断言通过；数据脚本实测 45 唯一哈希 |
-| DATA-F3 | 鬼魂正文统一卡片新名（雷兽/达彦），旧称保留检索/兼容；Preview 与主卡一致 | `Data/ghosts.json`、`PreviewWindow.xaml.cs` + `AuditDataTests`/V2 检索回归 | 自动化通过（旧称/新名均可检索，长文本与预览显示新名） |
+| DATA-F3 | 鬼魂正文统一卡片新名（雷兽/达彦），旧称保留检索/兼容；Preview 与主卡一致 | `src/GhostOverlay/Data/ghosts.json`、`PreviewWindow.xaml.cs` + `AuditDataTests`/V2 检索回归 | 自动化通过（旧称/新名均可检索，长文本与预览显示新名） |
 | DATA-F4 | 拟魂提示基于证据候选集合，不受搜索词误判 | `GhostQueryWindow.xaml.cs` + `AuditDataTests`/证据回归 | 自动化通过 |
-| V-01 | `archive/audit/release/tools/scripts/.github/docs` 排除出默认编译/发布 | `GhostOverlay.csproj` `DefaultItemExcludes` + 含 `archive/` 工作区构建 | 自动化通过（当前工作区 Debug/Release 构建 0 警告 0 错误） |
+| V-01 | `archive/audit/release/tools/scripts/.github/docs` 排除出默认编译/发布 | `src/GhostOverlay/GhostOverlay.csproj` `DefaultItemExcludes` + 含 `archive/` 工作区构建 | 自动化通过（当前工作区 Debug/Release 构建 0 警告 0 错误） |
 | 测试运行器过滤提示 | `GHOSTOVERLAY_ONLY` 时打印“过滤模式（非全量结果）；跳过 N 项”；`verify.ps1` 拒绝过滤、要求失败 0/跳过 0 | `Program.cs`、`scripts/verify.ps1` | 隔离验证通过（build-release 线）；正式全量门禁跳过 0；过滤模式未用于验收 |
 | PDB 去除 | 发布 `-p:DebugType=none`；发布目录/ZIP 不含 `.pdb` | `scripts/publish.ps1` 参数 + ZIP 清单/DLL 扫描 | 实测通过（327 条目，无 `.pdb`；DLL 不含 `EmbeddedPortablePdb`/`Egoist`） |
 | 发布治理 | `publish.bat`→`scripts/publish.ps1`；先 verify；输出 `release/` 五件产物；正斜杠 ZIP/顶层 `GhostOverlay/`/含 `PRIVACY.txt`；原子替换可重复 | `cmd /c publish.bat` 实际执行；核对 `release-manifest.json`、`SHA256SUMS`、ZIP | 实测通过（327 文件、正斜杠 0 反斜杠、顶层一致、无禁止扩展名/目录、含 `PRIVACY.txt`、SHA-256 与清单一致） |
@@ -116,7 +116,7 @@
 | ZIP 内容校验 | 顶层 `GhostOverlay/`；条目全部正斜杠；含 `PRIVACY.txt`；不含 `.pdb`/源码/测试/脚本/文档/便携配置/归档/审计目录；DLL 无嵌入 PDB 标记、无 `Egoist` 路径 |
 | 发布时工作区状态 | `release-manifest.json.sourceStatus` 记录 `clean=true`、0 个已修改、0 个未跟踪（发布前已提交全部修复） |
 
-校验命令：`Get-FileHash .\release\GhostOverlay-v1.2.3-win-x64.zip -Algorithm SHA256`（对照 `release/SHA256SUMS` 与 `release-manifest.json`）；Git Bash/WSL 可在 `release/` 下执行 `sha256sum -c SHA256SUMS`。**版本单一来源**为 `GhostOverlay.csproj` 的 `<Version>1.2.3</Version>`。
+校验命令：`Get-FileHash .\release\GhostOverlay-v1.2.3-win-x64.zip -Algorithm SHA256`（对照 `release/SHA256SUMS` 与 `release-manifest.json`）；Git Bash/WSL 可在 `release/` 下执行 `sha256sum -c SHA256SUMS`。**版本单一来源**为 `src/GhostOverlay/GhostOverlay.csproj` 的 `<Version>1.2.3</Version>`。
 
 ## 六、未实机清单（必须保留并逐项确认）
 
@@ -134,9 +134,9 @@
 ## 七、文档与交付线自检记录
 
 - `tools/generate_map_notes_doc.py` 已运行并覆盖 `docs/地图核对.md`：22 条数据行（钥 7、A 6、B 5、C 3、D 1；27 个来源 URL 引用；11 个 mapKey；15 条 `status=待验证`、`checkedThrough=0.21.1.0`、`gameVerified=false`）；生成器重跑幂等。
-- `docs/changes.diff` 已由 `tools/generate_changes_diff.py --output docs/changes.diff` 重新生成：在临时 V1.2.2 基线执行 `git apply --check`、`git apply` 并逐文件 SHA-256 比对通过；补丁排除 `archive/`、`audit/`、`release/`、`bin/`、`obj/`、`samples/`、`docs/changes.diff` 自身，包含新增源码/测试/脚本/文档/AGENTS.md 等。
+- `docs/changes.diff` 已由 `tools/generate_changes_diff.py --output docs/changes.diff` 重新生成：在临时 V1.2.2 基线执行 `git apply --check`、`git apply` 并逐文件 SHA-256 比对通过；补丁排除 `archive/`、`docs/audit/`、`release/`、`bin/`、`obj/`、`samples/`、`docs/changes.diff` 自身，包含新增源码/测试/脚本/文档/AGENTS.md 等。
 - 文档链接、版本/计数一致性、CHANGELOG 历史保留、旧 26 条残留检查：12+ 份文档相对链接扫描 0 死链；README 不含旧哈希/旧大小；旧 26 条仅出现在“已废弃”说明中；CHANGELOG 历史条目保留。
-- `Data/sources.json` 实测 151 条；50 个 PNG 实测 50 个路径、45 个唯一 SHA-256；`field-notes.json` 实测 22 条（7 钥 + 15 待验证）；Atlas 17 图/46 主层 + 4 备用层/119+14；`release/GhostOverlay-v1.2.3-win-x64.zip` 327 条目全部正斜杠、顶层 `GhostOverlay/`、含 `PRIVACY.txt`、无 `.pdb`/禁止扩展名/目录、SHA-256 与 `release/SHA256SUMS`/manifest 一致。
+- `src/GhostOverlay/Data/sources.json` 实测 151 条；50 个 PNG 实测 50 个路径、45 个唯一 SHA-256；`src/GhostOverlay/Assets/Atlas/field-notes.json` 实测 22 条（7 钥 + 15 待验证）；Atlas 17 图/46 主层 + 4 备用层/119+14；`release/GhostOverlay-v1.2.3-win-x64.zip` 327 条目全部正斜杠、顶层 `GhostOverlay/`、含 `PRIVACY.txt`、无 `.pdb`/禁止扩展名/目录、SHA-256 与 `release/SHA256SUMS`/manifest 一致。
 
 ## 八、结论口径
 

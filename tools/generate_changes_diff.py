@@ -12,15 +12,15 @@
 CLEANUP_REPORT.md 属于发布/清理产物，不进入源码补丁视图）。
 目标：当前工作树（E:\\GhostOverlay）按同一排除规则取“源码视图”。
 
-补丁不包含：.git、archive/、audit/、release/、bin/、obj/、samples/、.vs/、
+补丁不包含：.git、archive/、docs/audit/（路径段 audit）、release/、bin/、obj/、samples/、.vs/、
         任意层级的 Archive/、*.zip、CLEANUP_REPORT.md、docs/changes.diff、
         portable-settings.json、*.tmp/*.log/*.user/*.suo。
-补丁包含：源码、Data、Assets、tests、scripts、tools、docs（除 changes.diff）、
-        .github/workflows、README/CHANGELOG/REQUIREMENTS/TEST_RESULTS 等全部
+补丁包含：src/（源码、Data、Assets）、tests、scripts、tools、docs（除 changes.diff/audit）、
+        .github/workflows、README/CHANGELOG/LICENSE 等全部
         1.2.3 新增或修改的文本内容。
 
 流程：临时目录建临时 git 仓库 -> 提交基线视图 -> 替换为目标视图 ->
-git diff --cached --binary --no-renames 生成补丁 -> 在另一份基线视图上
+git diff --cached --binary --find-renames=50% 生成补丁（目录整理产生的重命名不重复写入二进制内容）-> 在另一份基线视图上
 git apply --check、git apply，并逐文件 SHA-256 对比应用结果与目标视图。
 只依赖 Python 3 标准库与 git。
 """
@@ -214,9 +214,10 @@ def main(argv: list[str]) -> int:
         target_hashes = copy_view(target, repo)
         git(repo, "add", "-A")
 
-        # 3) 生成 unified diff（含新增/修改/删除；二进制文件用 --binary）
+        # 3) 生成 unified diff（含新增/修改/删除；识别目录整理产生的重命名，避免把
+        #    50 张底图等未改内容以二进制形式重复写入补丁）
         proc = git(
-            repo, "diff", "--cached", "--binary", "--no-renames",
+            repo, "diff", "--cached", "--binary", "--find-renames=50%",
             "--full-index", "--no-ext-diff", "-U3",
         )
         diff_bytes = proc.stdout

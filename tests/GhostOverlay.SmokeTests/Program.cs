@@ -50,6 +50,7 @@ internal static partial class Program
     private static int _passed;
     private static int _failed;
     private static int _skipped;
+    private static string _repoRoot = string.Empty;
     private static string _projectRoot = string.Empty;
     private static string _previewDir = string.Empty;
     private static readonly List<string> RenderedPreviews = new();
@@ -58,10 +59,11 @@ internal static partial class Program
     private static int Main(string[] args)
     {
         Console.OutputEncoding = Encoding.UTF8;
+        _repoRoot = Fixtures.FindRepoRoot();
         _projectRoot = Fixtures.FindProjectRoot();
         string? previewOverride = Environment.GetEnvironmentVariable("GHOSTOVERLAY_PREVIEW_DIR");
         _previewDir = string.IsNullOrWhiteSpace(previewOverride)
-            ? Path.Combine(_projectRoot, "samples", "previews-20261218")
+            ? Path.Combine(_repoRoot, "samples", "previews-20261218")
             : Path.GetFullPath(previewOverride);
         Console.WriteLine("GhostOverlay V1.2.3 手动查询内部冒烟/验收测试（不访问游戏、不截图、不联网）");
         Console.WriteLine("============================================================");

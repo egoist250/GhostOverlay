@@ -1,10 +1,12 @@
 # GhostOverlay V1.2.3 数据规范（数据库版本 1.1.0）
 
-> 当前版本 **V1.2.3**。数据库 schema 2 / 数据库版本 **1.1.0**；**双版本基线**：`Data/` 与 `Assets/Atlas/atlas.json` 的目标游戏版本为 **0.21.0.1**（2026-12-17 核对 / `compiledOn=2026-12-18`），`Assets/Atlas/field-notes.json` 的 15 条 A–D 待验证笔记 `checkedThrough=0.21.1.0`（仅表示社区线索核验参考版本，不代表官方确认或数据库整体升级）。
+> 当前版本 **V1.2.3**。数据库 schema 2 / 数据库版本 **1.1.0**；**双版本基线**：`src/GhostOverlay/Data/` 与 `src/GhostOverlay/Assets/Atlas/atlas.json` 的目标游戏版本为 **0.21.0.1**（2026-12-17 核对 / `compiledOn=2026-12-18`），`src/GhostOverlay/Assets/Atlas/field-notes.json` 的 15 条 A–D 待验证笔记 `checkedThrough=0.21.1.0`（仅表示社区线索核验参考版本，不代表官方确认或数据库整体升级）。
 >
-> 相关文档：[README](../README.md) · [ATLAS_INTEGRATION](ATLAS_INTEGRATION.md) · [DEVELOPMENT](DEVELOPMENT.md) · [地图核对](地图核对.md) · [Assets/Atlas/README](../Assets/Atlas/README.md) · [TEST_RESULTS_V1.2.3](../TEST_RESULTS_V1.2.3.md)。
+> 相关文档：[README](../README.md) · [ATLAS_INTEGRATION](ATLAS_INTEGRATION.md) · [DEVELOPMENT](DEVELOPMENT.md) · [地图核对](地图核对.md) · [Assets/Atlas/README](../src/GhostOverlay/Assets/Atlas/README.md) · [TEST_RESULTS_V1.2.3](TEST_RESULTS_V1.2.3.md)。
 
 ## 一、运行时目录
+
+> 仓库源码路径：`src/GhostOverlay/Data/`、`src/GhostOverlay/Assets/Atlas/`（下方为发布/运行目录布局）。
 
 ```text
 程序根目录/（发布包解压后的 GhostOverlay/）
@@ -31,7 +33,7 @@
    └─ Assets/GhostOverlay.ico        程序/托盘图标
 ```
 
-**不进入 Release/ZIP**：`tests/`、`docs/`、`tools/`、`scripts/`、`samples/`、`Backups/`（当前仓库无此目录）、`archive/`、`audit/`、`release/`、`.github/`、`README.md`、`CHANGELOG.md` 等 Markdown/脚本/批处理/`.pdb`、`portable-settings.json`、`Assets/Atlas/README.md`（开发维护说明）。`GhostOverlay.csproj` 的 `DefaultItemExcludes` 已排除 `archive/audit/release/tools/scripts/.github/docs` 等目录（V-01）。
+**不进入 Release/ZIP**：`tests/`、`docs/`、`tools/`、`scripts/`、`samples/`、`Backups/`（当前仓库无此目录）、`archive/`、`docs/audit/`、`release/`、`.github/`、`README.md`、`CHANGELOG.md` 等 Markdown/脚本/批处理/`.pdb`、`portable-settings.json`、`src/GhostOverlay/Assets/Atlas/README.md`（开发维护说明）。`src/GhostOverlay/GhostOverlay.csproj` 的 `DefaultItemExcludes` 已排除 `archive/audit/release/tools/scripts/.github/docs` 等目录（V-01）。
 
 ## 二、数据计数与口径
 
@@ -44,13 +46,13 @@
 | 点位 | 119 主 + 14 备 = **133** | 119 = 17 图 × 7（含受限高中 lobby 7 件）；14 = 高中受限 left/right 各 7；全部 `accuracy=schematic`、`gameVerified=false` |
 | 底图 PNG | **50 个路径 / 45 个唯一内容** | 5 对字节级复用：`point_hope/F2 ≡ point_hope_restricted/F2`、`point_hope/F3 ≡ point_hope_restricted/F3`、`prison/F1 ≡ prison_restricted/F1`、`brownstone_high_school/F1 ≡ brownstone_high_school_restricted/F1`、`sunny_meadows_mental_institution/F1 ≡ sunny_meadows_mental_institution_restricted/F1`；每层 `sha256` 与各自路径文件匹配（DATA-F2） |
 | 地图笔记 | **22 条** | 7 `钥` + 15 条 A–D 待验证（A 6 / B 5 / C 3 / D 1）；覆盖 11 个 mapKey；全部 `gameVerified=false`、`accuracy=区域示意` |
-| 来源记录 | **151 条** | `Data/sources.json`；含补登记的 5 个 Phasmopedia 地图页、12 个 kgznmsl 图片 URL、2 个 Wattle Key/Car、4 个攻略/视频、6 个抖音视频；URL 归一化（DATA-F1） |
+| 来源记录 | **151 条** | `src/GhostOverlay/Data/sources.json`；含补登记的 5 个 Phasmopedia 地图页、12 个 kgznmsl 图片 URL、2 个 Wattle Key/Car、4 个攻略/视频、6 个抖音视频；URL 归一化（DATA-F1） |
 | 数据库 / Atlas 版本 | 1.1.0 / schema 2 | 目标游戏版本 **0.21.0.1** |
 | 笔记版本基线 | `checkedThrough=0.21.1.0` | 仅 15 条 A–D；`status=待验证`；7 条 `钥` 无 `status`/`checkedThrough` 字段 |
 
 ## 三、地图笔记（FieldNotes / `field-notes.json`）
 
-**唯一事实源**：`Assets/Atlas/field-notes.json`（当前 22 条、419 行）；核对表 `docs/地图核对.md` 由 `tools/generate_map_notes_doc.py` 从该 JSON 生成，**禁止手改核对表**。旧 26 条`钥/躲/藏/险`（含“柳树街画布”“楼梯下方”等）已废弃，不属于当前数据。
+**唯一事实源**：`src/GhostOverlay/Assets/Atlas/field-notes.json`（当前 22 条、419 行）；核对表 `docs/地图核对.md` 由 `tools/generate_map_notes_doc.py` 从该 JSON 生成，**禁止手改核对表**。旧 26 条`钥/躲/藏/险`（含“柳树街画布”“楼梯下方”等）已废弃，不属于当前数据。
 
 ### 3.1 字段
 
@@ -71,7 +73,7 @@
 | `checkedThrough` | string | 仅 A–D | 15 条均为 `0.21.1.0`；表示核验参考至该游戏版本 |
 | `sources` | string[] | 是 | 来源 URL 数组（非空）；A–D 全部为抖音视频（6 个 URL、15 条引用）；`钥` 来源为 Wattle Wiki / dotesports / YouTube / destructoid |
 
-- 22 条共 27 个来源 URL 引用：Wattle Wiki 8、抖音 15、dotesports 2、YouTube 1、destructoid 1。`Data/sources.json` 151 条已补登记这些 URL（DATA-F1）。
+- 22 条共 27 个来源 URL 引用：Wattle Wiki 8、抖音 15、dotesports 2、YouTube 1、destructoid 1。`src/GhostOverlay/Data/sources.json` 151 条已补登记这些 URL（DATA-F1）。
 - 实际示例（A–D）：`grafton_farmhouse` F1 `A`“客厅钢琴区”（`status=待验证`、`checkedThrough=0.21.1.0`、`episode=2`、`timestamp=00:00`）；`13_willow_street` F1 `A`“客厅猫箱”（备注“作者反馈雾影仍能击杀”）；`brownstone_high_school` L1 `A`“右侧食堂”（备注“评论有已修反馈，优先排查”）。
 
 ### 3.2 嵌入与匹配
@@ -104,5 +106,5 @@
 ## 五、数据库校验
 
 - 自动化校验：`GhostOverlay.exe --preview` 展示 30 鬼魂、17 地图、褐石受限 3 套方案、50 图层、119 主点位 + 14 备用点位、来源与校验清单；`tests/GhostOverlay.SmokeTests` 的正式数据库/Atlas 测试核对计数、50 张 PNG SHA-256、19 套×7、119+14、22 条笔记与 151 条来源登记；`tools/generate_map_notes_doc.py` 回读核对表 22 行。
-- V1.2.3 的 Debug/Release 实测结果、审计修复验证项与未实机清单统一以 [`TEST_RESULTS_V1.2.3.md`](../TEST_RESULTS_V1.2.3.md) 为准（2026-12-31 实测：Debug 23/23、Release 23/23，失败 0、跳过 0）；历史上“正式数据 0 错误 / 0 警告”的 V1.1.1 陈述不再单独作为当前证据。
+- V1.2.3 的 Debug/Release 实测结果、审计修复验证项与未实机清单统一以 [`TEST_RESULTS_V1.2.3.md`](TEST_RESULTS_V1.2.3.md) 为准（2026-12-31 实测：Debug 23/23、Release 23/23，失败 0、跳过 0）；历史上“正式数据 0 错误 / 0 警告”的 V1.1.1 陈述不再单独作为当前证据。
 - 已确认的数据口径结论（审计实测）：50/50 底图存在且哈希匹配；50 路径对应 45 个唯一内容；22/22 笔记按 `image`+`sha256` 唯一命中；29 个归一化后未登记的来源 URL 缺口已在 V1.2.3 补登记至 151 条。

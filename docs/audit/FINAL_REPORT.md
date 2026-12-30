@@ -82,7 +82,7 @@
 
 **V-01｜当前工作区 `archive/` 污染编译，4 条规定命令全部失败（工作区级）**
 - **证据**：当前工作区 `dotnet build` Debug/Release 均 0 警告 **856 个错误**、冒烟测试 0 用例执行（exit 1）；`GhostOverlay.csproj:43` 的 `DefaultItemExcludes` 仅排除 `tests/samples/Backups`，未排除 `archive`；`Compile` 79 项中 41 项来自 `archive/GhostOverlay-v1.2.2/`；`git archive HEAD` 快照不含 `archive/`，构建与 20/20 测试通过。
-- **影响**：开发者按 [`docs/先读我.md`](../docs/先读我.md) 在本工作区运行命令先撞 856 个错误；`publish.bat` 在工作区会在第 15 行失败；干净 clone 不受影响。
+- **影响**：开发者按 [`docs/先读我.md`](../先读我.md) 在本工作区运行命令先撞 856 个错误；`publish.bat` 在工作区会在第 15 行失败；干净 clone 不受影响。
 - **修复**：`DefaultItemExcludes` 增加 `archive\**`（或把归档移出工程根目录）；发布/CI 前以干净导出目录构建并检查 `git status`。
 - **详情**：[verification.md](verification.md) §2、§7 V-01；日志 `audit/logs/build-debug.log`、`recheck-workspace-*.log`。
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从 Assets/Atlas/field-notes.json 生成 docs/地图核对.md。
+"""从 src/GhostOverlay/Assets/Atlas/field-notes.json 生成 docs/地图核对.md。
 
 用法（仓库根目录）：
     python tools/generate_map_notes_doc.py
     python tools/generate_map_notes_doc.py --output docs/地图核对.md
 
-唯一事实源是 Assets/Atlas/field-notes.json；不要手改生成结果。
+唯一事实源是 src/GhostOverlay/Assets/Atlas/field-notes.json；不要手改生成结果。
 只依赖 Python 3 标准库。
 """
 from __future__ import annotations
@@ -19,9 +19,9 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parent.parent
-DEFAULT_NOTES = ROOT / "Assets" / "Atlas" / "field-notes.json"
-DEFAULT_MAPS = ROOT / "Data" / "maps.json"
-DEFAULT_ATLAS = ROOT / "Assets" / "Atlas" / "atlas.json"
+DEFAULT_NOTES = ROOT / "src" / "GhostOverlay" / "Assets" / "Atlas" / "field-notes.json"
+DEFAULT_MAPS = ROOT / "src" / "GhostOverlay" / "Data" / "maps.json"
+DEFAULT_ATLAS = ROOT / "src" / "GhostOverlay" / "Assets" / "Atlas" / "atlas.json"
 DEFAULT_OUTPUT = ROOT / "docs" / "地图核对.md"
 
 DOMAIN_LABELS = {
@@ -96,10 +96,10 @@ def build(notes_path: Path, maps_path: Path, atlas_path: Path) -> tuple[str, dic
             domains[DOMAIN_LABELS.get(host, host)] += 1
 
     lines: list[str] = []
-    lines.append("<!-- 本文件由 tools/generate_map_notes_doc.py 从 Assets/Atlas/field-notes.json 自动生成，请勿手改。 -->")
+    lines.append("<!-- 本文件由 tools/generate_map_notes_doc.py 从 src/GhostOverlay/Assets/Atlas/field-notes.json 自动生成，请勿手改。 -->")
     lines.append(f"# V1.2.3 地图笔记核对表（{len(notes)} 条）")
     lines.append("")
-    lines.append("> **自动生成，请勿手改。** 唯一事实源：`Assets/Atlas/field-notes.json`；生成命令：`python tools/generate_map_notes_doc.py`。")
+    lines.append("> **自动生成，请勿手改。** 唯一事实源：`src/GhostOverlay/Assets/Atlas/field-notes.json`；生成命令：`python tools/generate_map_notes_doc.py`。")
     lines.append("> 修改笔记后请重跑脚本覆盖本文件；本表字段（地图、楼层、类别、标题、说明、状态、checkedThrough、坐标、图层、底图 SHA-256、来源链接）全部来自 JSON 与 Atlas 元数据。")
     lines.append("> 旧 26 条“钥 / 躲 / 藏 / 险”（含柳树街画室、楼梯下方等）已废弃，不属于当前数据；详见 `docs/先读我.md`。")
     lines.append("")
@@ -169,8 +169,8 @@ def build(notes_path: Path, maps_path: Path, atlas_path: Path) -> tuple[str, dic
     lines.append("## 三、字段与维护说明")
     lines.append("")
     lines.append("- 字段：`mapKey`、`image`（相对 `Assets/Atlas/`，运行时与 `floor.Image` 及 `sha256` 匹配）、`floorId`、`sha256`（对应底图 SHA-256）、`glyph`、`title`、`detail`、`x`/`y`（0–1 归一化坐标）、`accuracy`（全部为“区域示意”）、`gameVerified`、`sources`；A–D 另带 `status`、`episode`、`timestamp`、`checkedThrough`。")
-    lines.append("- 嵌入方式：`Assets/Atlas/field-notes.json` 在 `GhostOverlay.csproj` 以 `<EmbeddedResource Include=\"Assets\\Atlas\\field-notes.json\" LogicalName=\"GhostOverlay.FieldNotes.json\" />` 编译进 `GhostOverlay.dll`，不单独复制到运行包。")
-    lines.append("- 维护流程：先改 `Assets/Atlas/field-notes.json`（同步 `tests/GhostOverlay.SmokeTests/Program.cs` 中 22 条 / 7 钥 / 15 条 A–D 断言与 `docs/DATA_SCHEMA.md`），再运行 `python tools/generate_map_notes_doc.py` 覆盖本文件；禁止只改本表。")
+    lines.append("- 嵌入方式：`src/GhostOverlay/Assets/Atlas/field-notes.json` 在 `src/GhostOverlay/GhostOverlay.csproj` 以 `<EmbeddedResource Include=\"Assets\\Atlas\\field-notes.json\" LogicalName=\"GhostOverlay.FieldNotes.json\" />` 编译进 `GhostOverlay.dll`，不单独复制到运行包。")
+    lines.append("- 维护流程：先改 `src/GhostOverlay/Assets/Atlas/field-notes.json`（同步 `tests/GhostOverlay.SmokeTests/Program.cs` 中 22 条 / 7 钥 / 15 条 A–D 断言与 `docs/DATA_SCHEMA.md`），再运行 `python tools/generate_map_notes_doc.py` 覆盖本文件；禁止只改本表。")
     lines.append("- 已知验证边界：15 条 A–D 来源为抖音视频（集数与时间点见“说明”列括注），均 `status=待验证`、`checkedThrough=0.21.1.0`、`gameVerified=false`；7 条钥来源为 Wattle Wiki / dotesports / YouTube / destructoid，同样未实机验证。")
     lines.append("")
     text = "\n".join(lines)
@@ -186,7 +186,7 @@ def build(notes_path: Path, maps_path: Path, atlas_path: Path) -> tuple[str, dic
 
 
 def main(argv: list[str]) -> int:
-    parser = argparse.ArgumentParser(description="Generate docs/地图核对.md from Assets/Atlas/field-notes.json")
+    parser = argparse.ArgumentParser(description="Generate docs/地图核对.md from src/GhostOverlay/Assets/Atlas/field-notes.json")
     parser.add_argument("--notes", type=Path, default=DEFAULT_NOTES)
     parser.add_argument("--maps", type=Path, default=DEFAULT_MAPS)
     parser.add_argument("--atlas", type=Path, default=DEFAULT_ATLAS)

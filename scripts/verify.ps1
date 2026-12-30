@@ -100,7 +100,7 @@ try {
     Push-Location -LiteralPath $repoRoot
     try {
         foreach ($configuration in @('Debug', 'Release')) {
-            $build = Invoke-Dotnet -Label "build $configuration" -Arguments @('build', 'GhostOverlay.csproj', '-c', $configuration)
+            $build = Invoke-Dotnet -Label "build $configuration" -Arguments @('build', 'src/GhostOverlay/GhostOverlay.csproj', '-c', $configuration)
             if ($build.ExitCode -ne 0) {
                 throw "$configuration 构建失败（退出码 $($build.ExitCode)）"
             }

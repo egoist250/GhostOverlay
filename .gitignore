@@ -1,6 +1,8 @@
-# 构建产物（仅仓库根与测试工程，避免误伤 release/）
+# 构建产物（主工程在 src/GhostOverlay，测试在 tests；避免误伤 release/）
 /bin/
 /obj/
+/src/**/bin/
+/src/**/obj/
 /tests/**/bin/
 /tests/**/obj/
 
