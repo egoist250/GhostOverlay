@@ -27,10 +27,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish.ps1 -SkipT
 ## 可追溯性与提交
 
 - 发布清单记录 `commit`（当前 HEAD）与 `sourceStatus`（modified/untracked 列表）。若工作树含未提交修改，`sourceStatus.clean=false` 会如实记录；正式对外交付前建议审阅并提交全部修复，再重跑 `publish.bat`，随后由用户/负责人打 tag（例如 `v1.2.3`）。**代理不得自行 `git commit`/`git push`/打 tag，除非用户明确要求。**
-- 当前已发布 ZIP（2026-12-31）：`75,942,227` 字节、SHA-256 `2D21FA99C2F48C6AE31E7E68B98495C2F123B8EE88F6306545B039769F5939BD`、327 文件；发布时 HEAD `e1b4b64`，工作树含未提交审计修复。
+- 当前已发布 ZIP（2026-12-31）：`75,942,123` 字节、SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF`、327 文件；发布时 HEAD `086dd44`、`sourceStatus.clean=true`；随后仅文档回填提交，不改变发布包。
 - 历史 RC1 与旧 release 包仅作历史参考，不再作为当前交付物；旧 `docs/changes.diff` 已废弃，正式补丁用 `python tools/generate_changes_diff.py --output docs/changes.diff` 生成并验证。
 
 ## CI 与验证边界
 
-- `.github/workflows/ci.yml` 在 `windows-latest` 上用 `.NET SDK 10.0.405` 运行 `scripts/verify.ps1`；远端 Actions 尚未实际运行，需首次 push 后观察。
+- `.github/workflows/ci.yml` 在 `windows-latest` 上用 `.NET SDK 10.0.405` 运行 `scripts/verify.ps1`；首次 push 后由 GitHub Actions 运行，远端结果以 Actions 页面为准。
 - 自动化通过不等于实机通过：真实游戏独占全屏、真实跨进程 Alt+Tab、真实托盘、多屏/混合 DPI、ZIP 解压后 GUI 启动、F-05 独立模式双开设置均未实机；详见 `TEST_RESULTS_V1.2.3.md` §六，不得在发布说明中写成已通过。

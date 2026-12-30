@@ -1,14 +1,14 @@
 {
     "version":  "1.2.3",
-    "commit":  "e1b4b649228d9794fca2b6d421e33ecb3aebeec0",
+    "commit":  "086dd44c1ea20a390cb3b251da165938f80e590e",
     "sdkVersion":  "10.0.405",
-    "builtAtUtc":  "2026-12-30T20:07:27Z",
+    "builtAtUtc":  "2026-12-30T20:17:28Z",
     "configuration":  "Release",
     "runtime":  "win-x64",
     "selfContained":  true,
     "zipFile":  "GhostOverlay-v1.2.3-win-x64.zip",
-    "zipSize":  75942227,
-    "zipSha256":  "2D21FA99C2F48C6AE31E7E68B98495C2F123B8EE88F6306545B039769F5939BD",
+    "zipSize":  75942123,
+    "zipSha256":  "565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF",
     "fileCount":  327,
     "files":  [
                   {
@@ -354,12 +354,12 @@
                   {
                       "path":  "GhostOverlay/GhostOverlay.dll",
                       "size":  3854336,
-                      "sha256":  "5CC703B01468912D2BB0B198B03C7351B3D70C6658C91090A4B60CBF53F17B23"
+                      "sha256":  "DCEA53AAE0AC05475507334187864F9ED6FAB62720264FBF2FB92BFA2CCAC9C2"
                   },
                   {
                       "path":  "GhostOverlay/GhostOverlay.exe",
                       "size":  544768,
-                      "sha256":  "E101608ABD207FF76D4E40683756801E946B4971653B7C9CD3EE87548CA1B9E2"
+                      "sha256":  "55D672683A6DAAF7D4D8039F2FE1217DB7A6EBA79F00648E70E05E43DE658831"
                   },
                   {
                       "path":  "GhostOverlay/GhostOverlay.runtimeconfig.json",
@@ -1662,51 +1662,14 @@
                     },
     "sourceStatus":  {
                          "gitAvailable":  true,
-                         "clean":  false,
-                         "modifiedCount":  24,
-                         "untrackedCount":  15,
+                         "clean":  true,
+                         "modifiedCount":  0,
+                         "untrackedCount":  0,
                          "modified":  [
-                                          "M .gitignore",
-                                          "M App.xaml.cs",
-                                          "M CHANGELOG.md",
-                                          "M Data/ghosts.json",
-                                          "M Data/sources.json",
-                                          "M DiagnosticsWindow.xaml.cs",
-                                          "M GhostOverlay.csproj",
-                                          "M GhostQueryWindow.xaml.cs",
-                                          "M OverlayController.cs",
-                                          "M PreviewWindow.xaml",
-                                          "M PreviewWindow.xaml.cs",
-                                          "M README.md",
-                                          "M REQUIREMENTS.md",
-                                          "M Services/AppLogger.cs",
-                                          "M Services/AtlasOverlayLoader.cs",
-                                          "M Services/GameDataRepository.cs",
-                                          "M Services/PathSafety.cs",
-                                          "M Services/PortableSettingsStore.cs",
-                                          "M Services/SettingsValidator.cs",
-                                          "M docs/ATLAS_INTEGRATION.md",
-                                          "M docs/DATA_SCHEMA.md",
-                                          "M docs/DEVELOPMENT.md",
-                                          "M publish.bat",
-                                          "M tests/GhostOverlay.SmokeTests/Program.cs"
+
                                       ],
                          "untracked":  [
-                                           ".github/",
-                                           "Assets/Atlas/README.md",
-                                           "LICENSE.md",
-                                           "PRIVACY.txt",
-                                           "TEST_RESULTS_V1.2.3.md",
-                                           "THIRD_PARTY_NOTICES.md",
-                                           "audit/",
-                                           "docs/changes.diff",
-                                           "docs/先读我.md",
-                                           "docs/地图核对.md",
-                                           "scripts/",
-                                           "tests/GhostOverlay.SmokeTests/AuditCorrectnessTests.cs",
-                                           "tests/GhostOverlay.SmokeTests/AuditDataTests.cs",
-                                           "tests/GhostOverlay.SmokeTests/AuditSecurityTests.cs",
-                                           "tools/"
+
                                        ]
                      },
     "privacyFile":  "GhostOverlay/PRIVACY.txt"

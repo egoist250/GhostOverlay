@@ -19,7 +19,7 @@
 | 构建命令 | `dotnet build GhostOverlay.csproj -c Debug` / `dotnet build GhostOverlay.csproj -c Release`（`scripts/verify.ps1` 内置） |
 | 测试命令 | `dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj -c Debug` / `-c Release` |
 | 一键门禁 | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
-| 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `e1b4b649228d9794fca2b6d421e33ecb3aebeec0`（工作树含未提交的审计修复；见 §五） |
+| 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（发布时工作树干净；见 §五） |
 | 预览图输出 | 默认 `samples/previews-20261218/`（`GHOSTOVERLAY_PREVIEW_DIR` 可重定向；`verify.ps1` 重定向到临时目录并清理；仓库不预置 `samples/`） |
 
 **过滤提示**：运行器支持 `GHOSTOVERLAY_ONLY=<子串>` 仅本地调试，会打印“过滤模式（非全量结果）；跳过 N 项”与 `[跳过]` 行；`scripts/verify.ps1` 检测到该环境变量直接报错退出，并校验输出含“失败 0 项”、无“过滤模式”、通过/失败/跳过统计为通过 > 0 / 失败 = 0 / 跳过 = 0。**过滤结果不得写入本表作为全量结果。**
@@ -106,15 +106,15 @@
 | 项目 | 值 |
 | --- | --- |
 | ZIP 名称 | `GhostOverlay-v1.2.3-win-x64.zip` |
-| ZIP 大小（字节） | `75,942,227`（72.42 MiB） |
-| ZIP SHA-256 | `2D21FA99C2F48C6AE31E7E68B98495C2F123B8EE88F6306545B039769F5939BD` |
+| ZIP 大小（字节） | `75,942,123`（72.42 MiB） |
+| ZIP SHA-256 | `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF` |
 | ZIP 文件条目数 | `327` |
 | 解压目录 | `release/GhostOverlay/`（327 文件） |
 | 校验文件 | `release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md` |
 | 发布前测试 | Debug 23/23、Release 23/23；失败 0、跳过 0；`release-manifest.json` 的 `testSummary.mode=full` |
-| 构建时间（UTC） / commit / SDK | `2026-12-30T20:07:27Z` / HEAD `e1b4b649228d9794fca2b6d421e33ecb3aebeec0`（工作树含未提交审计修复） / `10.0.405` |
+| 构建时间（UTC） / commit / SDK | `2026-12-30T20:17:28Z` / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（`sourceStatus.clean=true`） / `10.0.405` |
 | ZIP 内容校验 | 顶层 `GhostOverlay/`；条目全部正斜杠；含 `PRIVACY.txt`；不含 `.pdb`/源码/测试/脚本/文档/便携配置/归档/审计目录；DLL 无嵌入 PDB 标记、无 `Egoist` 路径 |
-| 发布时工作区状态 | `release-manifest.json.sourceStatus` 记录 HEAD 之上有 24 个已修改/15 个未跟踪条目（未提交）；建议审阅后提交并打 tag，再重跑发布以得到 clean 清单 |
+| 发布时工作区状态 | `release-manifest.json.sourceStatus` 记录 `clean=true`、0 个已修改、0 个未跟踪（发布前已提交全部修复） |
 
 校验命令：`Get-FileHash .\release\GhostOverlay-v1.2.3-win-x64.zip -Algorithm SHA256`（对照 `release/SHA256SUMS` 与 `release-manifest.json`）；Git Bash/WSL 可在 `release/` 下执行 `sha256sum -c SHA256SUMS`。**版本单一来源**为 `GhostOverlay.csproj` 的 `<Version>1.2.3</Version>`。
 
@@ -142,4 +142,4 @@
 
 - 自动化结果：**Debug 23/23、Release 23/23，失败 0、跳过 0**；发布脚本产物与清单校验通过；自动化通过项与未实机项已分开陈述。
 - 真实游戏/真实桌面/CI 远端/独立模式 GUI（F-05）等仍未实机；任何对外声明必须保留 §六 的未实机边界，不得用自动化结果冒充实机验收。
-- 发布时 HEAD 为 `e1b4b64`，审计修复尚在工作树（未提交）；`release-manifest.json.sourceStatus.clean=false` 如实记录。审阅后提交并打 tag 可补齐最终可追溯性，随后重跑 `publish.bat` 更新清单。
+- 发布基于 clean 提交 `086dd44`（`release-manifest.json.sourceStatus.clean=true`）；随后仅文档/发布记录回填提交与 `v1.2.3` tag 不改变 ZIP 载荷。

@@ -93,7 +93,7 @@ dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.cspro
   5. 生成 `SHA256SUMS`（`<ZIP大写SHA256>  <ZIP名>`）、`release-manifest.json`（`version`、`commit`、`sdkVersion`、`builtAtUtc`、`configuration=Release`、`runtime=win-x64`、`zipFile`、`zipSize`、`zipSha256`、`fileCount`、逐文件 `files[]{path,size,sha256}`、`testSummary`、`sourceStatus`、`privacyFile`）与 `release/README.md`。
   6. 暂存目录 `.staging-*` 就绪后替换 `release/GhostOverlay/` 与 4 个发布文件（ZIP/SHA256SUMS/release-manifest.json/README.md），失败回滚；不把旧 ZIP/旧 staging 纳入压缩，可重复运行。
 - 产物路径（统一 `release/`，可用 `-OutputRoot` 覆盖用于测试）：`release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`。发布包只含程序运行所需 exe/DLL、.NET 运行时、`Data/` 正式数据、`Assets/Atlas/`（`atlas.json` + 50 PNG）与 `PRIVACY.txt`；不含 `field-notes.json` 松散文件（嵌入 DLL）、`Assets/Atlas/README.md`、Casebook 松散资源（嵌入）、文档、测试、脚本、归档/审计目录、便携配置。
-- `release/` 由发布脚本生成；2026-12-31 已按正式流程重新发布：`release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`（75,942,227 字节，SHA-256 `2D21FA99…39BD`，327 文件）、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`；文档中的发布/测试占位符已回填。
+- `release/` 由发布脚本生成；2026-12-31 已按正式流程重新发布：`release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`（75,942,123 字节，SHA-256 `565337CF…1CDF`，327 文件）、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`；文档中的发布/测试占位符已回填。
 
 ## 六、数据与文档维护
 

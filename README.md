@@ -106,8 +106,8 @@ dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.cspro
 | 项目 | 值 |
 | --- | --- |
 | ZIP 名称 | `GhostOverlay-v1.2.3-win-x64.zip` |
-| ZIP 大小 | `75,942,227 字节（72.42 MiB）` |
-| ZIP SHA-256 | `2D21FA99C2F48C6AE31E7E68B98495C2F123B8EE88F6306545B039769F5939BD` |
+| ZIP 大小 | `75,942,123 字节（72.42 MiB）` |
+| ZIP SHA-256 | `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF` |
 | ZIP 文件数 | `327` |
 | 发布前测试 | `Debug 与 Release 均通过 23 项、失败 0 项、跳过 0 项` |
 | 校验 | `Get-FileHash .\release\GhostOverlay-v1.2.3-win-x64.zip -Algorithm SHA256` 或 `sha256sum -c release/SHA256SUMS` |
