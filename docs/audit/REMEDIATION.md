@@ -44,7 +44,7 @@
 | DOC-V3 | Medium | 已修复：REQUIREMENTS 升 V1.2.3，纸面 Casebook 主题/纯手动/当前快捷键/验收/未实机/双基线；旧暗色仪器风列入废弃项 | REQUIREMENTS 复核 |
 | DOC-V4 | Medium | 已修复：DEVELOPMENT/DATA_SCHEMA/ATLAS_INTEGRATION 升 V1.2.3，覆盖 FieldNotes/嵌入/哈希匹配/50/45/151/双基线/新发布流程 | 文档复核 |
 | DOC-P1 | High | 已修复：新增 `docs/TEST_RESULTS_V1.2.3.md` 实测终稿（环境/命令/23 项/发布/审计验证/未实机/限制）；旧 1.2.2 20/20 仅作历史 | `verify.ps1` 实测输出、`release-manifest.json` |
-| DOC-P2 | High | 已闭环：三份文档与发布元数据已提交；发布在 clean 工作树重跑，`release/README.md`/`SHA256SUMS`/manifest 纳入版本管理；本次推送创建 `v1.2.3` tag 并发布 GitHub Release | 提交 `086dd44`（clean=true）；发布 manifest `clean=true`/0 modified/0 untracked；`.gitignore` 验证；tag/Release 见 GitHub |
+| DOC-P2 | High | 已闭环：三份文档与发布元数据已提交；发布在 clean 工作树重跑，`release/README.md`/`SHA256SUMS`/manifest 纳入版本管理；本次推送创建 `v1.2.3` tag 并发布 GitHub Release | 提交 `d5740f4`（clean=true）；发布 manifest `clean=true`/0 modified/0 untracked；`.gitignore` 验证；tag/Release 见 GitHub |
 | DOC-P3 | High | 已修复：发布输出统一 `release/` 五件产物；README/CHANGELOG 记录新哈希与旧 RC1/旧 release 历史说明；`publish.bat` 不再写根 `Release-1.2.3/` | 正式发布输出；README/CHANGELOG 历史说明 |
 | DOC-P4 | Medium | 已修复：删除旧“两包 CRC/Node 133+26”不可复现声明；改为 `verify.ps1`、`tools/generate_map_notes_doc.py`、`tools/generate_changes_diff.py` 与 `docs/audit/logs` 可复现记录；计数 133+22 | `TEST_RESULTS` §七、`docs/先读我.md`、工具脚本自检 |
 | DOC-P5 | Medium | 已修复：清理不存在报告/Backups/samples 死链；新建 Atlas README；预览图说明为运行测试生成；文档链接扫描 0 死链 | 相对链接扫描 19 份 MD / 140 链接 0 缺失 |
@@ -56,14 +56,14 @@
 ## 2. 本轮实测证据摘要
 
 - 构建/测试：`powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` → Debug 23/23、Release 23/23，0 失败、0 跳过；当前工作区含 `archive/` 仍 0 警告 0 错误。
-- 正式发布：`cmd /c publish.bat` → 先 verify 再 publish；`release/GhostOverlay-v1.2.3-win-x64.zip` 75,942,123 B / SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF` / 327 文件；ZIP 条目全正斜杠、顶层 `GhostOverlay/`、含 `PRIVACY.txt`、无 `.pdb`/源码/测试/便携配置/归档目录；`release/SHA256SUMS` 与 manifest 一致。
+- 正式发布：`cmd /c publish.bat` → 先 verify 再 publish；`release/GhostOverlay-v1.2.3-win-x64.zip` 75,849,991 B / SHA-256 `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4` / 327 文件；ZIP 条目全正斜杠、顶层 `GhostOverlay/`、含 `PRIVACY.txt`、无 `.pdb`/源码/测试/便携配置/归档目录；`release/SHA256SUMS` 与 manifest 一致。
 - 数据：151 来源、id 唯一、引用 URL 归一化缺失 0；22 条笔记（7 钥 + A6/B5/C3/D1）；50 PNG 路径/45 唯一哈希；`docs/地图核对.md` 生成 22 行；`docs/changes.diff` 47 文件、`git apply --check`/应用/树哈希通过。
 - 文档：19 份 Markdown、140 个相对链接、0 缺失；无遗留 `{{占位符}}`/“待回填”/“冻结前”等旧标记；AGENTS.md 17 行 / 5,355 字节（主入口）+ `docs/agents/build-test.md`、`release.md` 独立细则。
-- 受限检查：`git diff --check` 对 CRLF 文件的 `CR` 报 trailing whitespace（原仓库 CRLF 基线导致，非真实尾随空格）；`release-manifest.json` 生成于 clean 提交 `086dd44`（`sourceStatus.clean=true`）；后续仅文档/发布记录回填提交，不改变发布包内容。
+- 受限检查：`git diff --check` 对 CRLF 文件的 `CR` 报 trailing whitespace（原仓库 CRLF 基线导致，非真实尾随空格）；`release-manifest.json` 生成于 clean 提交 `d5740f4`（`sourceStatus.clean=true`）；后续仅文档/发布记录回填提交，不改变发布包内容。
 
 ## 3. 未闭环/残余风险（需用户或实机）
 
-1. **Git 提交与 tag**：用户已明确授权提交/推送/发 Release；发布基于 clean 提交 `086dd44`，最终文档回填提交与 `v1.2.3` tag 仅更新记录、不改变 ZIP 载荷。
+1. **Git 提交与 tag**：用户已明确授权提交/推送/发 Release；发布基于 clean 提交 `d5740f4`，最终文档回填提交与 `v1.2.3` tag 仅更新记录、不改变 ZIP 载荷。
 2. **F-05 无自动化 GUI 用例**：代码修复+静态复核+构建通过，真实 `--ghost-query` 保存→再次打开→取消流程未实机。
 3. **真实游戏/桌面未实机**：独占全屏失焦最小化（F-03 条件性）、真实跨进程 Alt+Tab（F-02）、真实系统托盘（F-01/F-04）、多屏/混合 DPI、ZIP 解压后 GUI 启动、15 条 A–D 笔记实机有效性；自动化仅为进程内/模拟窗口验证。
 4. **CI 远端未运行**：`.github/workflows/ci.yml` 已落盘但未 push，GitHub Actions 结果未观察。

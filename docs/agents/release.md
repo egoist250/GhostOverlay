@@ -27,7 +27,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\publish.ps1 -SkipT
 ## 可追溯性与提交
 
 - 发布清单记录 `commit`（当前 HEAD）与 `sourceStatus`（modified/untracked 列表）。若工作树含未提交修改，`sourceStatus.clean=false` 会如实记录；正式对外交付前建议审阅并提交全部修复，再重跑 `publish.bat`，随后由用户/负责人打 tag（例如 `v1.2.3`）。**代理不得自行 `git commit`/`git push`/打 tag，除非用户明确要求。**
-- 当前已发布 ZIP（2026-12-31）：`75,942,123` 字节、SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF`、327 文件；发布时 HEAD `086dd44`、`sourceStatus.clean=true`；随后仅文档回填提交，不改变发布包。
+- 当前已发布 ZIP（2026-12-31）：`75,849,991` 字节、SHA-256 `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4`、327 文件；发布时 HEAD `d5740f4`、`sourceStatus.clean=true`；随后仅文档回填提交，不改变发布包。
 - 历史 RC1 与旧 release 包仅作历史参考，不再作为当前交付物；旧 `docs/changes.diff` 已废弃，正式补丁用 `python tools/generate_changes_diff.py --output docs/changes.diff` 生成并验证。
 
 ## CI 与验证边界

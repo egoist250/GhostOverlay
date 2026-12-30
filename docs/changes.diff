@@ -113,7 +113,7 @@ index 0000000000000000000000000000000000000000..3a58632ff49e27acb85ffe56a05226d3
 +- 旧 26 条笔记（`钥/躲/藏/险`，含“柳树街画布”“楼梯下方”）及其核对表/旧 diff；暗色仪器风需求；旧 `publish.bat` 输出根目录 `Release-1.2.3/` 并拒绝覆盖的行为。
 +- 不存在的 `OPTIMIZATION_REPORT_V1.2.1.md`、`PERFORMANCE_V1.2.1.md`、`V1.2.0_ACCEPTANCE_REPORT.md`、`VERIFICATION.md`、`TESTING.md`、`F7_FIX_REPORT.md`、`Backups/`、预置 `samples/`。
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index 27b16f27c1a696da1e1ec60b824652c71b08555e..40dbe321ff0cee73dfe135ada680900ab9c2abce 100644
+index 27b16f27c1a696da1e1ec60b824652c71b08555e..a9e3dae0ed50c14f1ffb79c0c923a2468659a2bf 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -1,9 +1,58 @@
@@ -166,7 +166,7 @@ index 27b16f27c1a696da1e1ec60b824652c71b08555e..40dbe321ff0cee73dfe135ada680900a
 +  - 重写 [`README.md`](README.md)、[`REQUIREMENTS.md`](docs/REQUIREMENTS.md)（纸面 Casebook 主题、纯手动、F/SEC/DATA 验收、双版本基线），升级 [`CHANGELOG.md`](CHANGELOG.md)、[`docs/DEVELOPMENT.md`](docs/DEVELOPMENT.md)、[`docs/DATA_SCHEMA.md`](docs/DATA_SCHEMA.md)、[`docs/ATLAS_INTEGRATION.md`](docs/ATLAS_INTEGRATION.md)；重写 [`docs/先读我.md`](docs/先读我.md) 为当前可执行交接单；清理死链（不再引用不存在的 1.2.1/1.2.0/V1.1 报告、`Backups/`、`samples/` 作为当前交付物）。
 +  - 新增 [`src/GhostOverlay/Assets/Atlas/README.md`](src/GhostOverlay/Assets/Atlas/README.md)、[`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)、[`LICENSE`](LICENSE)（MIT + No Capture License（MITNC-1.1，Source-Available，非 OSI 开源）；第三方内容归原权利方）、[`PRIVACY.txt`](PRIVACY.txt)、[`docs/TEST_RESULTS_V1.2.3.md`](docs/TEST_RESULTS_V1.2.3.md)，并新建精简入口 [`AGENTS.md`](AGENTS.md)（含 `docs/agents/` 独立说明）。
 +  - 新增 `tools/generate_map_notes_doc.py`（由 `field-notes.json` 生成 [`docs/地图核对.md`](docs/地图核对.md)，22 条）与 `tools/generate_changes_diff.py`（从 `archive/GhostOverlay-v1.2.2` 到当前工作树生成可 `git apply` 的 `docs/changes.diff`；已重新生成并通过 `git apply --check`）。
-+- **测试与发布记录（2026-12-31 实测）**：测试摘要 `Debug 与 Release 均通过 23 项、失败 0 项、跳过 0 项`（`Debug 23 通过 / 0 失败 / 0 跳过；Release 23 通过 / 0 失败 / 0 跳过`）；发布包 `GhostOverlay-v1.2.3-win-x64.zip`、大小 `75,942,123 字节（72.42 MiB）`、SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF`、文件数 `327`；详见 [`docs/TEST_RESULTS_V1.2.3.md`](docs/TEST_RESULTS_V1.2.3.md)。
++- **测试与发布记录（2026-12-31 实测）**：测试摘要 `Debug 与 Release 均通过 23 项、失败 0 项、跳过 0 项`（`Debug 23 通过 / 0 失败 / 0 跳过；Release 23 通过 / 0 失败 / 0 跳过`）；发布包 `GhostOverlay-v1.2.3-win-x64.zip`、大小 `75,849,991 字节（72.34 MiB）`、SHA-256 `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4`、文件数 `327`；详见 [`docs/TEST_RESULTS_V1.2.3.md`](docs/TEST_RESULTS_V1.2.3.md)。
 +- **未实机验证**：真实 Phasmophobia 独占全屏、真实跨进程 Alt+Tab、真实系统托盘、多屏/混合 DPI、ZIP 解压后 GUI 启动；15 条 A–D 待验证笔记（0.21.1.0 热修后有效性/遮挡/可读性）与 7 条钥、F-01…F-05 的真实桌面交互、真实点位坐标均未实机验收；自动化通过不等于实机通过。
 +- **回退**：V1.2.2 归档基线位于 `archive/GhostOverlay-v1.2.2/`（旧报告/旧包只作历史）；当前仓库不存在 `Backups/` 目录。旧 `docs/changes.diff`（26 条旧笔记、文件头损坏）已废弃，不得用于合并；请使用重新生成的补丁。
  
@@ -1148,7 +1148,7 @@ index 0b85dbe475a3da216c69b2435a46b5967766dbd0..6d8222e842c0d544724613e3a0ca0532
 +- V1.2.3 的 Debug/Release 实测结果、审计修复验证项与未实机清单统一以 [`TEST_RESULTS_V1.2.3.md`](TEST_RESULTS_V1.2.3.md) 为准（2026-12-31 实测：Debug 23/23、Release 23/23，失败 0、跳过 0）；历史上“正式数据 0 错误 / 0 警告”的 V1.1.1 陈述不再单独作为当前证据。
 +- 已确认的数据口径结论（审计实测）：50/50 底图存在且哈希匹配；50 路径对应 45 个唯一内容；22/22 笔记按 `image`+`sha256` 唯一命中；29 个归一化后未登记的来源 URL 缺口已在 V1.2.3 补登记至 151 条。
 diff --git a/docs/DEVELOPMENT.md b/docs/DEVELOPMENT.md
-index 96195937c9b0da9af75f81bc44315e731f2329a6..20c625274c105e99848194fccc8089d88e2e54e6 100644
+index 96195937c9b0da9af75f81bc44315e731f2329a6..60089113fa3a17e42418ae8f4211022f08fdba62 100644
 --- a/docs/DEVELOPMENT.md
 +++ b/docs/DEVELOPMENT.md
 @@ -1,60 +1,118 @@
@@ -1284,7 +1284,7 @@ index 96195937c9b0da9af75f81bc44315e731f2329a6..20c625274c105e99848194fccc8089d8
 +  5. 生成 `SHA256SUMS`（`<ZIP大写SHA256>  <ZIP名>`）、`release-manifest.json`（`version`、`commit`、`sdkVersion`、`builtAtUtc`、`configuration=Release`、`runtime=win-x64`、`zipFile`、`zipSize`、`zipSha256`、`fileCount`、逐文件 `files[]{path,size,sha256}`、`testSummary`、`sourceStatus`、`privacyFile`）与 `release/README.md`。
 +  6. 暂存目录 `.staging-*` 就绪后替换 `release/GhostOverlay/` 与 4 个发布文件（ZIP/SHA256SUMS/release-manifest.json/README.md），失败回滚；不把旧 ZIP/旧 staging 纳入压缩，可重复运行。
 +- 产物路径（统一 `release/`，可用 `-OutputRoot` 覆盖用于测试）：`release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`。发布包只含程序运行所需 exe/DLL、.NET 运行时、`Data/` 正式数据、`Assets/Atlas/`（`atlas.json` + 50 PNG）与 `PRIVACY.txt`；不含 `field-notes.json` 松散文件（嵌入 DLL）、`Assets/Atlas/README.md`、Casebook 松散资源（嵌入）、文档、测试、脚本、归档/审计目录、便携配置。
-+- `release/` 由发布脚本生成；2026-12-31 已按正式流程重新发布：`release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`（75,942,123 字节，SHA-256 `565337CF…1CDF`，327 文件）、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`；文档中的发布/测试占位符已回填。
++- `release/` 由发布脚本生成；2026-12-31 已按正式流程重新发布：`release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`（75,849,991 字节，SHA-256 `D12B25D6…C9D4`，327 文件）、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`；文档中的发布/测试占位符已回填。
 +
 +## 六、数据与文档维护
 +
@@ -1311,7 +1311,7 @@ index 96195937c9b0da9af75f81bc44315e731f2329a6..20c625274c105e99848194fccc8089d8
 +| V-01/发布治理/CI/过滤提示/PDB | csproj 排除、`scripts/publish.ps1`、`scripts/verify.ps1`、`.github/workflows/ci.yml`、测试运行器提示 | 已实测：含 `archive/` 工作区 Debug/Release 0 警告 0 错误、23/23；正式发布 327 文件、ZIP 无 PDB/正斜杠、清单/SHA256SUMS 通过；CI 配置已落盘，远端 Actions 未运行 |
 diff --git a/docs/REQUIREMENTS.md b/docs/REQUIREMENTS.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..6d36d1745d5fcaf2c80288d460e63cbdf6ff0b01
+index 0000000000000000000000000000000000000000..d9e55789750309be63fecd935bce0f68b58a6541
 --- /dev/null
 +++ b/docs/REQUIREMENTS.md
 @@ -0,0 +1,135 @@
@@ -1360,7 +1360,7 @@ index 0000000000000000000000000000000000000000..6d36d1745d5fcaf2c80288d460e63cbd
 +| V-01 | 归档/审计/旧发布/工具脚本/文档/CI 目录必须排除出默认编译与发布项（`archive/`、`audit/`、`release/`、`tools/`、`scripts/`、`.github/`、`docs/`）；不得被当作源码编译或打进 ZIP | `src/GhostOverlay/GhostOverlay.csproj` 的 `DefaultItemExcludes` 复核；干净构建/发布产物清单 |
 +| 测试运行器 | 明确不是 `dotnet test`；自定义控制台运行器在 `GHOSTOVERLAY_ONLY` 过滤时必须提示“过滤模式（非全量结果）；跳过 N 项”；验证/发布门禁拒绝过滤模式，必须“失败 0 项、跳过 0 项” | `scripts/verify.ps1` 拒绝该环境变量并校验统计行；最终结果见 `TEST_RESULTS_V1.2.3.md` |
 +| PDB 去除 | 发布参数 `-p:DebugType=none`；发布目录/ZIP 不含 `.pdb`；本地 `dotnet build` 的 `DebugType` 不作为发布依据 | `scripts/publish.ps1` 参数与禁止扩展名校验；发布清单复核 |
-+| 发布治理 | `publish.bat` 转发到 `scripts/publish.ps1`；版本单一来源为 csproj `<Version>`；默认先跑 `scripts/verify.ps1`；统一输出 `release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`；正斜杠 ZIP 条目、顶层 `GhostOverlay/`、包含 `PRIVACY.txt`；暂存后原子替换、可重复运行；`-SkipTests` 仅本地调试并在清单标记 | 2026-12-31 实测：`publish.bat` 全流程通过，327 文件，ZIP SHA-256 `565337CF…1CDF`，清单/校验和一致 |
++| 发布治理 | `publish.bat` 转发到 `scripts/publish.ps1`；版本单一来源为 csproj `<Version>`；默认先跑 `scripts/verify.ps1`；统一输出 `release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`；正斜杠 ZIP 条目、顶层 `GhostOverlay/`、包含 `PRIVACY.txt`；暂存后原子替换、可重复运行；`-SkipTests` 仅本地调试并在清单标记 | 2026-12-31 实测：`publish.bat` 全流程通过，327 文件，ZIP SHA-256 `D12B25D6…C9D4`，清单/校验和一致 |
 +| CI | `.github/workflows/ci.yml` 在 Windows 上安装 .NET SDK 10.0.405 并运行 `scripts/verify.ps1`（Debug/Release 构建 + 全量冒烟） | 配置已落盘；远端运行结果为未实机项（首次 push 后观察） |
 +
 +## 一、项目定位与安全边界
@@ -1438,7 +1438,7 @@ index 0000000000000000000000000000000000000000..6d36d1745d5fcaf2c80288d460e63cbd
 +或一键 `scripts/verify.ps1`（Debug/Release 构建 + 全量冒烟，要求失败 0、跳过 0）。过滤模式（`GHOSTOVERLAY_ONLY`）仅本地调试并明确提示，不得作为全量验收；验证/发布门禁拒绝过滤模式。
 +3. 测试必须覆盖（当前注册 23 项：20 项既有回归 + 3 项审计回归）：正式数据库/Atlas 2（17 图/50 层/19 套×7/119+14/50 PNG 哈希/45 唯一内容/5 对复用/22 条笔记/151 来源断言）、atlas-adjusted 与畸形降级、三态证据与拟魂提示（含搜索交互）、会话状态与切层复位、焦点策略（F-01…F-04 自动化；F-05 静态复核/独立模式 GUI 未实机）、地图/鬼魂/设置/选图窗口、PanelDock/Anchor/DPI、窗口复用与稳定性、Alt+Tab 状态、延迟激活、交互压力、纸面面板、预览输出；安全回归（SEC-01/02/03/04/07 等）。
 +4. 发布：`publish.bat` 转发 `scripts/publish.ps1`；默认先跑 `scripts/verify.ps1`；`dotnet publish src/GhostOverlay/GhostOverlay.csproj -c Release -r win-x64 --self-contained true`，`PublishSingleFile=false`、`PublishTrimmed=false`、`DebugType=none`、固定 `PathMap`；ZIP 正斜杠条目、顶层 `GhostOverlay/`、包含 `PRIVACY.txt`；产物位于 `release/`：`GhostOverlay/`、`GhostOverlay-v1.2.3-win-x64.zip`、`SHA256SUMS`、`release-manifest.json`、`README.md`；不得包含源码、测试、`.pdb`、脚本、文档、`tests/`、`samples/`、`Backups/`、`archive/`、`audit/`、便携配置/`portable-settings.json`。
-+5. 验收记录：每次发布前必须运行测试并把环境、命令、Debug/Release 通过/失败/跳过数、审计修复验证项、发布包大小/哈希/文件数、**未实机清单**写入 [`TEST_RESULTS_V1.2.3.md`](TEST_RESULTS_V1.2.3.md)（当前已回填 2026-12-31 实测：Debug/Release 23/23、ZIP 75,942,123 字节/SHA-256 `565337CF…1CDF`/327 文件）。不得用编译成功或自动化通过冒充实机通过。
++5. 验收记录：每次发布前必须运行测试并把环境、命令、Debug/Release 通过/失败/跳过数、审计修复验证项、发布包大小/哈希/文件数、**未实机清单**写入 [`TEST_RESULTS_V1.2.3.md`](TEST_RESULTS_V1.2.3.md)（当前已回填 2026-12-31 实测：Debug/Release 23/23、ZIP 75,849,991 字节/SHA-256 `D12B25D6…C9D4`/327 文件）。不得用编译成功或自动化通过冒充实机通过。
 +6. **未实机清单（必须明示）**：真实 Phasmophobia 独占全屏；真实跨进程 Alt+Tab；真实系统托盘（菜单/状态/最小化恢复/不闪现）；多屏/混合 DPI/负坐标；ZIP 解压后 GUI 启动；15 条 A–D 待验证笔记（0.21.1.0 热修后有效性/遮挡/可读性）与 7 条钥；F-01…F-05 的真实桌面交互；示意图坐标与真实游戏位置一致性。
 +7. 交付物（当前仓库实际）：`README.md`、`CHANGELOG.md`（含 V1.2.2 及更早历史）、`docs/REQUIREMENTS.md`、`docs/TEST_RESULTS_V1.2.3.md`、`docs/先读我.md`、`docs/地图核对.md`（自动生成）、`docs/DEVELOPMENT.md`、`docs/DATA_SCHEMA.md`、`docs/ATLAS_INTEGRATION.md`、`src/GhostOverlay/Assets/Atlas/README.md`、`THIRD_PARTY_NOTICES.md`、`LICENSE`、`PRIVACY.txt`、`docs/changes.diff`（重新生成并通过 `git apply --check`）、`tools/generate_map_notes_doc.py`、`tools/generate_changes_diff.py`、`release/` 发布产物、`AGENTS.md` 与 `docs/agents/`。历史报告（`docs/history/BUGFIX_REPORT_V1.2.2.md`、`docs/history/TEST_RESULTS_V1.2.2.md`、`docs/history/CHANGES_V1.2.2.diff`）仅适用于 V1.2.2；不再要求不存在的 `VERIFICATION.md`/`TESTING.md`/预览图/`Backups/`。
 +8. 维护约束：不修改全局配置、不安装系统依赖；文档中的旧 26 条笔记、暗色仪器风、`Backups/`、不存在报告链接不再作为验收依据；改动 `field-notes.json` 后必须重跑 `tools/generate_map_notes_doc.py` 并同步测试断言/数据文档。
@@ -1452,7 +1452,7 @@ index 0000000000000000000000000000000000000000..6d36d1745d5fcaf2c80288d460e63cbd
 +- 旧 `docs/changes.diff`（26 条旧数据、文件头损坏、`git apply --check` 失败）：废弃，不得使用；以 `tools/generate_changes_diff.py` 从 `archive/GhostOverlay-v1.2.2` 重新生成的补丁为准。
 diff --git a/docs/TEST_RESULTS_V1.2.3.md b/docs/TEST_RESULTS_V1.2.3.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..af8833bbede253c5d05344632745a73f222d3c49
+index 0000000000000000000000000000000000000000..280e9d1be9eef7818f1826c433141a4323ba7cd1
 --- /dev/null
 +++ b/docs/TEST_RESULTS_V1.2.3.md
 @@ -0,0 +1,145 @@
@@ -1477,7 +1477,7 @@ index 0000000000000000000000000000000000000000..af8833bbede253c5d05344632745a73f
 +| 构建命令 | `dotnet build src/GhostOverlay/GhostOverlay.csproj -c Debug` / `dotnet build src/GhostOverlay/GhostOverlay.csproj -c Release`（`scripts/verify.ps1` 内置） |
 +| 测试命令 | `dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj -c Debug` / `-c Release` |
 +| 一键门禁 | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
-+| 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（发布时工作树干净；见 §五） |
++| 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `d5740f4ad7ece45c6fc544b52b15b7ea77784c7a`（发布时工作树干净；见 §五） |
 +| 预览图输出 | 默认 `samples/previews-20261218/`（`GHOSTOVERLAY_PREVIEW_DIR` 可重定向；`verify.ps1` 重定向到临时目录并清理；仓库不预置 `samples/`） |
 +
 +**过滤提示**：运行器支持 `GHOSTOVERLAY_ONLY=<子串>` 仅本地调试，会打印“过滤模式（非全量结果）；跳过 N 项”与 `[跳过]` 行；`scripts/verify.ps1` 检测到该环境变量直接报错退出，并校验输出含“失败 0 项”、无“过滤模式”、通过/失败/跳过统计为通过 > 0 / 失败 = 0 / 跳过 = 0。**过滤结果不得写入本表作为全量结果。**
@@ -1564,13 +1564,13 @@ index 0000000000000000000000000000000000000000..af8833bbede253c5d05344632745a73f
 +| 项目 | 值 |
 +| --- | --- |
 +| ZIP 名称 | `GhostOverlay-v1.2.3-win-x64.zip` |
-+| ZIP 大小（字节） | `75,942,123`（72.42 MiB） |
-+| ZIP SHA-256 | `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF` |
++| ZIP 大小（字节） | `75,849,991`（72.34 MiB） |
++| ZIP SHA-256 | `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4` |
 +| ZIP 文件条目数 | `327` |
 +| 解压目录 | `release/GhostOverlay/`（327 文件） |
 +| 校验文件 | `release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md` |
 +| 发布前测试 | Debug 23/23、Release 23/23；失败 0、跳过 0；`release-manifest.json` 的 `testSummary.mode=full` |
-+| 构建时间（UTC） / commit / SDK | `2026-12-30T20:17:28Z` / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（`sourceStatus.clean=true`） / `10.0.405` |
++| 构建时间（UTC） / commit / SDK | `2026-12-30T20:37:25Z` / HEAD `d5740f4ad7ece45c6fc544b52b15b7ea77784c7a`（`sourceStatus.clean=true`） / `10.0.405` |
 +| ZIP 内容校验 | 顶层 `GhostOverlay/`；条目全部正斜杠；含 `PRIVACY.txt`；不含 `.pdb`/源码/测试/脚本/文档/便携配置/归档/审计目录；DLL 无嵌入 PDB 标记、无 `Egoist` 路径 |
 +| 发布时工作区状态 | `release-manifest.json.sourceStatus` 记录 `clean=true`、0 个已修改、0 个未跟踪（发布前已提交全部修复） |
 +
@@ -1600,7 +1600,7 @@ index 0000000000000000000000000000000000000000..af8833bbede253c5d05344632745a73f
 +
 +- 自动化结果：**Debug 23/23、Release 23/23，失败 0、跳过 0**；发布脚本产物与清单校验通过；自动化通过项与未实机项已分开陈述。
 +- 真实游戏/真实桌面/CI 远端/独立模式 GUI（F-05）等仍未实机；任何对外声明必须保留 §六 的未实机边界，不得用自动化结果冒充实机验收。
-+- 发布基于 clean 提交 `086dd44`（`release-manifest.json.sourceStatus.clean=true`）；随后仅文档/发布记录回填提交与 `v1.2.3` tag 不改变 ZIP 载荷。
++- 发布基于 clean 提交 `d5740f4`（`release-manifest.json.sourceStatus.clean=true`）；随后仅文档/发布记录回填提交与 `v1.2.3` tag 不改变 ZIP 载荷。
 diff --git a/docs/agents/build-test.md b/docs/agents/build-test.md
 new file mode 100644
 index 0000000000000000000000000000000000000000..81119f9dd4d8247d46101da3ac31278d2e80a243
@@ -1650,7 +1650,7 @@ index 0000000000000000000000000000000000000000..81119f9dd4d8247d46101da3ac31278d
 +- **不要运行 `publish.bat` 来“测一下”**：它会跑完整门禁并原子替换 `release/`；本地验证用 `scripts/verify.ps1`，隔离发布用 `scripts/publish.ps1 -SkipTests -OutputRoot <临时目录>`。
 diff --git a/docs/agents/release.md b/docs/agents/release.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..1975db08c9fd3cf745540b754f57eb52c84f83d3
+index 0000000000000000000000000000000000000000..0a1d853b98a9cbed333bf5bc2da1fa043fe37bad
 --- /dev/null
 +++ b/docs/agents/release.md
 @@ -0,0 +1,36 @@
@@ -1683,7 +1683,7 @@ index 0000000000000000000000000000000000000000..1975db08c9fd3cf745540b754f57eb52
 +## 可追溯性与提交
 +
 +- 发布清单记录 `commit`（当前 HEAD）与 `sourceStatus`（modified/untracked 列表）。若工作树含未提交修改，`sourceStatus.clean=false` 会如实记录；正式对外交付前建议审阅并提交全部修复，再重跑 `publish.bat`，随后由用户/负责人打 tag（例如 `v1.2.3`）。**代理不得自行 `git commit`/`git push`/打 tag，除非用户明确要求。**
-+- 当前已发布 ZIP（2026-12-31）：`75,942,123` 字节、SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF`、327 文件；发布时 HEAD `086dd44`、`sourceStatus.clean=true`；随后仅文档回填提交，不改变发布包。
++- 当前已发布 ZIP（2026-12-31）：`75,849,991` 字节、SHA-256 `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4`、327 文件；发布时 HEAD `d5740f4`、`sourceStatus.clean=true`；随后仅文档回填提交，不改变发布包。
 +- 历史 RC1 与旧 release 包仅作历史参考，不再作为当前交付物；旧 `docs/changes.diff` 已废弃，正式补丁用 `python tools/generate_changes_diff.py --output docs/changes.diff` 生成并验证。
 +
 +## CI 与验证边界
@@ -35766,7 +35766,7 @@ HcmV?d00001
 
 diff --git a/docs/先读我.md b/docs/先读我.md
 new file mode 100644
-index 0000000000000000000000000000000000000000..727db78ebbe9cb9e3d213308752b3a82075ba0c3
+index 0000000000000000000000000000000000000000..2906e1c5e0348ac977f03ea98f2748be1a0c8ec6
 --- /dev/null
 +++ b/docs/先读我.md
 @@ -0,0 +1,78 @@
@@ -35803,7 +35803,7 @@ index 0000000000000000000000000000000000000000..727db78ebbe9cb9e3d213308752b3a82
 +```
 +
 +- 说明：`GHOSTOVERLAY_ONLY=<子串>` 仅本地调试，会打印“过滤模式（非全量结果）；跳过 N 项”，**不得作为验收结果**；`verify.ps1` 会直接拒绝该环境变量。测试预览图默认输出到 `samples/previews-20261218/`（`GHOSTOVERLAY_PREVIEW_DIR` 可重定向；`verify.ps1` 重定向到临时目录并清理），仓库不预置 `samples/` 预览图。当前测试共注册 **23 项**（20 项既有回归 + 3 项审计回归，均已在 `Program.cs` 接入）；2026-12-31 实测 Debug 23/23、Release 23/23，失败 0、跳过 0。
-+- 发布：`publish.bat` 仅转发到 `scripts/publish.ps1`；正式发布默认先跑 `scripts/verify.ps1`，`-SkipTests` 仅本地调试并在清单标记、不能作正式发布依据。发布脚本用 `-p:DebugType=none`、固定 `PathMap`，ZIP 条目正斜杠 `/`、顶层 `GhostOverlay/`、包含 `PRIVACY.txt`，输出 `release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`（原子替换、可重复运行）。2026-12-31 已重新发布：ZIP 75,942,123 字节、SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF`、327 文件。
++- 发布：`publish.bat` 仅转发到 `scripts/publish.ps1`；正式发布默认先跑 `scripts/verify.ps1`，`-SkipTests` 仅本地调试并在清单标记、不能作正式发布依据。发布脚本用 `-p:DebugType=none`、固定 `PathMap`，ZIP 条目正斜杠 `/`、顶层 `GhostOverlay/`、包含 `PRIVACY.txt`，输出 `release/GhostOverlay/`、`release/GhostOverlay-v1.2.3-win-x64.zip`、`release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md`（原子替换、可重复运行）。2026-12-31 已重新发布：ZIP 75,849,991 字节、SHA-256 `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4`、327 文件。
 +
 +## 三、数据、脚本与发布路径
 +
@@ -35828,7 +35828,7 @@ index 0000000000000000000000000000000000000000..727db78ebbe9cb9e3d213308752b3a82
 +1. **构建/测试**：运行 `scripts/verify.ps1`（或两条 `dotnet run` 命令）；确认 Debug/Release 均“失败 0 项、跳过 0 项”（当前记录：Debug 23/23、Release 23/23，0 失败 0 跳过）；如变更代码/测试，更新 `TEST_RESULTS_V1.2.3.md`。
 +2. **地图核对表**：`python tools/generate_map_notes_doc.py` 应重新生成 22 条数据行（7 钥 + A6/B5/C3/D1）；检查 15 条 A–D 均 `status=待验证`、`checkedThrough=0.21.1.0`、`gameVerified=false`；确认无“躲/藏/险”旧行。
 +3. **数据口径**：`src/GhostOverlay/Data/sources.json` = 151 条；50 PNG 路径 / 45 唯一 SHA-256；`atlas.json` 17 图、50 层、19 套×7、119+14；测试断言 22/7/15 与 133。
-+4. **发布**：运行 `publish.bat`（正式发布不要加 `-SkipTests`）；核对 `release/` 五件产物、`release-manifest.json` 的 `testSummary`（full、Debug/Release 通过、failed=0、skipped=0）、`files` 清单 / `fileCount` / `zipSha256` / `zipSize`，ZIP 无 `.pdb`/反斜杠/禁止目录、顶层 `GhostOverlay/`、含 `PRIVACY.txt`；2026-12-31 实测为 327 文件、75,942,123 字节、SHA-256 `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF`。
++4. **发布**：运行 `publish.bat`（正式发布不要加 `-SkipTests`）；核对 `release/` 五件产物、`release-manifest.json` 的 `testSummary`（full、Debug/Release 通过、failed=0、skipped=0）、`files` 清单 / `fileCount` / `zipSha256` / `zipSize`，ZIP 无 `.pdb`/反斜杠/禁止目录、顶层 `GhostOverlay/`、含 `PRIVACY.txt`；2026-12-31 实测为 327 文件、75,849,991 字节、SHA-256 `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4`。
 +5. **补丁**：已运行 `python tools/generate_changes_diff.py --output docs/changes.diff` 并通过 `git apply --check`、临时应用与逐文件 SHA-256 比对；后续改动后请重跑，不要手工拼接 diff。
 +6. **发布包 GUI 冒烟**（若有人工时间）：解压 `release/GhostOverlay-v1.2.3-win-x64.zip` 到全新目录，双击 `GhostOverlay.exe` 确认首次启动静默、F6/F7/托盘可用；未执行必须在 `TEST_RESULTS_V1.2.3.md` 的未实机清单中保留说明。
 +

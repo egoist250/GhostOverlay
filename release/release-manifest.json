@@ -1,14 +1,14 @@
 {
     "version":  "1.2.3",
-    "commit":  "086dd44c1ea20a390cb3b251da165938f80e590e",
+    "commit":  "d5740f4ad7ece45c6fc544b52b15b7ea77784c7a",
     "sdkVersion":  "10.0.405",
-    "builtAtUtc":  "2026-12-30T20:17:28Z",
+    "builtAtUtc":  "2026-12-30T20:37:25Z",
     "configuration":  "Release",
     "runtime":  "win-x64",
     "selfContained":  true,
     "zipFile":  "GhostOverlay-v1.2.3-win-x64.zip",
-    "zipSize":  75942123,
-    "zipSha256":  "565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF",
+    "zipSize":  75849991,
+    "zipSha256":  "D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4",
     "fileCount":  327,
     "files":  [
                   {
@@ -353,13 +353,13 @@
                   },
                   {
                       "path":  "GhostOverlay/GhostOverlay.dll",
-                      "size":  3854336,
-                      "sha256":  "DCEA53AAE0AC05475507334187864F9ED6FAB62720264FBF2FB92BFA2CCAC9C2"
+                      "size":  3761152,
+                      "sha256":  "848632AFBA807A1EE051BCB979EA7A282F65E9EB6104267208DD2A7C39D74907"
                   },
                   {
                       "path":  "GhostOverlay/GhostOverlay.exe",
                       "size":  544768,
-                      "sha256":  "55D672683A6DAAF7D4D8039F2FE1217DB7A6EBA79F00648E70E05E43DE658831"
+                      "sha256":  "099FF8794589FEA65CADF326A12806271F0B711CF5669CFC652AF35B49F1BFD1"
                   },
                   {
                       "path":  "GhostOverlay/GhostOverlay.runtimeconfig.json",

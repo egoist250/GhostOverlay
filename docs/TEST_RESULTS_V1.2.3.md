@@ -19,7 +19,7 @@
 | 构建命令 | `dotnet build src/GhostOverlay/GhostOverlay.csproj -c Debug` / `dotnet build src/GhostOverlay/GhostOverlay.csproj -c Release`（`scripts/verify.ps1` 内置） |
 | 测试命令 | `dotnet run --project tests/GhostOverlay.SmokeTests/GhostOverlay.SmokeTests.csproj -c Debug` / `-c Release` |
 | 一键门禁 | `powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify.ps1` |
-| 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（发布时工作树干净；见 §五） |
+| 测试日期 / 执行人 / commit | 2026-12-31 / lead + 子代理团队 / HEAD `d5740f4ad7ece45c6fc544b52b15b7ea77784c7a`（发布时工作树干净；见 §五） |
 | 预览图输出 | 默认 `samples/previews-20261218/`（`GHOSTOVERLAY_PREVIEW_DIR` 可重定向；`verify.ps1` 重定向到临时目录并清理；仓库不预置 `samples/`） |
 
 **过滤提示**：运行器支持 `GHOSTOVERLAY_ONLY=<子串>` 仅本地调试，会打印“过滤模式（非全量结果）；跳过 N 项”与 `[跳过]` 行；`scripts/verify.ps1` 检测到该环境变量直接报错退出，并校验输出含“失败 0 项”、无“过滤模式”、通过/失败/跳过统计为通过 > 0 / 失败 = 0 / 跳过 = 0。**过滤结果不得写入本表作为全量结果。**
@@ -106,13 +106,13 @@
 | 项目 | 值 |
 | --- | --- |
 | ZIP 名称 | `GhostOverlay-v1.2.3-win-x64.zip` |
-| ZIP 大小（字节） | `75,942,123`（72.42 MiB） |
-| ZIP SHA-256 | `565337CF90654B349C05AF357B0FA38AFDC37F0C62BB3CF0D9DDD5CC9B771CDF` |
+| ZIP 大小（字节） | `75,849,991`（72.34 MiB） |
+| ZIP SHA-256 | `D12B25D6AC4D79EF1A37E74E167797586A1921F96DE1B8D68445639915AFC9D4` |
 | ZIP 文件条目数 | `327` |
 | 解压目录 | `release/GhostOverlay/`（327 文件） |
 | 校验文件 | `release/SHA256SUMS`、`release/release-manifest.json`、`release/README.md` |
 | 发布前测试 | Debug 23/23、Release 23/23；失败 0、跳过 0；`release-manifest.json` 的 `testSummary.mode=full` |
-| 构建时间（UTC） / commit / SDK | `2026-12-30T20:17:28Z` / HEAD `086dd44c1ea20a390cb3b251da165938f80e590e`（`sourceStatus.clean=true`） / `10.0.405` |
+| 构建时间（UTC） / commit / SDK | `2026-12-30T20:37:25Z` / HEAD `d5740f4ad7ece45c6fc544b52b15b7ea77784c7a`（`sourceStatus.clean=true`） / `10.0.405` |
 | ZIP 内容校验 | 顶层 `GhostOverlay/`；条目全部正斜杠；含 `PRIVACY.txt`；不含 `.pdb`/源码/测试/脚本/文档/便携配置/归档/审计目录；DLL 无嵌入 PDB 标记、无 `Egoist` 路径 |
 | 发布时工作区状态 | `release-manifest.json.sourceStatus` 记录 `clean=true`、0 个已修改、0 个未跟踪（发布前已提交全部修复） |
 
@@ -142,4 +142,4 @@
 
 - 自动化结果：**Debug 23/23、Release 23/23，失败 0、跳过 0**；发布脚本产物与清单校验通过；自动化通过项与未实机项已分开陈述。
 - 真实游戏/真实桌面/CI 远端/独立模式 GUI（F-05）等仍未实机；任何对外声明必须保留 §六 的未实机边界，不得用自动化结果冒充实机验收。
-- 发布基于 clean 提交 `086dd44`（`release-manifest.json.sourceStatus.clean=true`）；随后仅文档/发布记录回填提交与 `v1.2.3` tag 不改变 ZIP 载荷。
+- 发布基于 clean 提交 `d5740f4`（`release-manifest.json.sourceStatus.clean=true`）；随后仅文档/发布记录回填提交与 `v1.2.3` tag 不改变 ZIP 载荷。
