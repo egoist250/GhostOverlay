@@ -1,0 +1,2587 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.21.0.1",
+  "verifiedDate": "2026-12-17",
+  "source": "Phasmophobia Wiki (wattle.wiki, CC BY-SA 3.0)、中文社区术语库（官方简中译名对照）与公开攻略交叉核对；详见各条目 sources",
+  "verificationNote": "已交叉核对=证据/强制证据/机制与数值在 Wiki 双页面与公开资料核对；部分核实=页面未明确某数值或存在版本/描述差异，已在 cautions 标注。所有数据均为离线静态资料，不读取游戏。 2026-12-17 已增量合并用户提供的 GhostOverlay_Ghosts_30.json 与 GhostOverlay_Maps_13.json：新增扩展鬼魂字段与地图刷新位置描述；保留原 ID、模板、底图路径与有效坐标。 2026-12-18 已合并用户提供的 GhostOverlay_Ghosts_QuickCards_ZH.json 的 cardZh 中文速查显示层（按 key 匹配 30/30）；原数据库字段与证据筛选逻辑保持不变，原称呼与速查卡名称均保留为检索别名。",
+  "ghosts": [
+    {
+      "id": "spirit",
+      "nameZh": "魂魄",
+      "nameEn": "Spirit",
+      "aliases": [
+        "幽灵（旧译，易与 Yurei 混淆，建议用英文名区分）",
+        "魂魄"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "通灵盒",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "无特殊能力；被熏香阻止猎杀的时间加倍。",
+      "quickIdentification": "平均理智低于 50% 后对鬼使用熏香并计时：约 180 秒内没有再次猎杀，才倾向魂魄；若约 60 秒内就再次猎杀，需重测。",
+      "introduction": "最基础的鬼魂类型，几乎没有额外特性，常被当作衡量其他鬼魂的基准。",
+      "behaviors": "互动、游荡与鬼魂事件均按常规规则，没有特殊偏好；在低理智时同样会正常猎杀。",
+      "abilities": "无主动特殊能力。",
+      "strengths": "没有突出强项。",
+      "weaknesses": "熏香使其无法发起猎杀的时间加倍（约 180 秒，普通鬼约 90 秒）；若在猎杀中被熏香，同样延长。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规条件时尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "无独有行为；最可靠的特征是熏香后的长禁猎期。",
+      "investigationTips": "先排除有明确速度/能力特征的鬼；在安全处等待理智低于 50%，用熏香后计时，约 180 秒内不猎杀更支持魂魄（注意诅咒猎杀不受熏香阻止）。",
+      "noEvidenceTips": "主要做熏香禁猎期测试：第一次可能因未命中/时机不对失效，建议重复两次；同时观察其完全没有特殊速度、传送、多投等表现。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "拟魂",
+        "暗影",
+        "幽灵"
+      ],
+      "differencesFromSimilar": "拟魂会轮流模仿其他鬼的能力；暗影猎杀阈值仅 35%，且玩家在鬼房时基本不互动、不猎杀；幽灵以关门双动和更高理智流失为特征；魂魄没有任何能力特征。",
+      "cautions": "熏香必须实际命中鬼（通常需靠近）；诅咒猎杀（通灵板、塔罗死亡牌等）不受熏香阻止；仅凭“看起来普通”无法排除拟魂。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Spirit",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/spirit/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 180,
+      "summary": "成功熏香后的常规猎杀封锁长达180秒。",
+      "practicalTest": "先确认鬼在作用范围内，记下熏香生效时间，再记录首次常规猎杀。",
+      "zeroEvidenceTest": "无证据时重复计时，重点看90至180秒区间。",
+      "similarGhostEn": "Demon",
+      "caution": "180秒没猎杀只是支持线索，理智过高或十字架拦截都会延迟。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "魂魄",
+        "evidence": [
+          "电磁场5级",
+          "鬼魂笔迹",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "180秒",
+        "trait": "熏香后180秒内不会常规起猎。",
+        "test": "成功熏香后计时，重点观察90～180秒。",
+        "note": "180秒未起猎只能作为线索。"
+      }
+    },
+    {
+      "id": "wraith",
+      "nameZh": "魅影",
+      "nameEn": "Wraith",
+      "aliases": [
+        "幽灵（社区旧称，注意与 Yurei 混淆）",
+        "魅影"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "通灵盒",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "会传送到玩家附近；不留足迹、不踩盐堆。",
+      "quickIdentification": "在鬼房和走廊撒盐封路：魅影不会踩动盐堆或留下足迹；同时留意它是否突然出现在远处玩家附近。",
+      "introduction": "少数会飞/传送的鬼魂，能够突然出现在玩家身边，并完全不留足迹。",
+      "behaviors": "移动不产生足迹，也不会扰动盐堆；会传送到随机玩家附近（可能在猎杀前/期间发生）；传送不会直接造成猎杀，但会把鬼带到新位置。",
+      "abilities": "传送至随机玩家附近；没有足迹，盐堆不会被踩动。",
+      "strengths": "传送能绕过常规路线接近玩家；无法靠足迹追踪。",
+      "weaknesses": "不会踩盐、不留足迹，可用盐堆封路测试排除或识别；传送本身不是猎杀。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "会传送到玩家附近；不留足迹、不踩盐堆。",
+      "investigationTips": "在鬼房门口或必经走道撒盐并定期检查；若长时间无任何足迹/盐堆扰动，倾向魅影；听到鬼突然从远处出现也可辅助判断。",
+      "noEvidenceTips": "盐堆封路测试最直接：盐堆完整且无足迹支持魅影；但需确保它确实经过该路线并多次尝试，否则其他鬼也可能未踩到。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "幻影",
+        "魂魄",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "幻影是拍照后消失、看它掉理智且猎杀中更隐身；魅影是传送、无足迹、不踩盐；魂魄无此类能力。",
+      "cautions": "盐堆测试需要覆盖足够路线；鬼没经过盐堆不能当作排除证据；传送落点随机，不代表它会一直追你。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Wraith",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/wraith/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "不会踩出盐坑，非猎杀时能传送到玩家附近并留下EMF。",
+      "practicalTest": "狭窄门口用盐覆盖通路，两侧放运动传感器确认确实穿越。",
+      "zeroEvidenceTest": "多次传感器依次触发但盐完好，再检查玩家身边的孤立EMF。",
+      "similarGhostEn": "Gallu",
+      "caution": "愤怒加鲁也可能不踩盐。没看到紫外线脚印和盐未被踩动是两回事。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "魅影",
+        "evidence": [
+          "电磁场5级",
+          "点阵投影仪",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "不会踩出盐坑；可传送到玩家附近。",
+        "test": "用运动传感器确认穿过盐堆，盐仍完好。",
+        "note": "愤怒的加鲁也可能不踩盐。"
+      }
+    },
+    {
+      "id": "phantom",
+      "nameZh": "幻影",
+      "nameEn": "Phantom",
+      "aliases": [
+        "幽灵（旧社区译名）",
+        "幻影"
+      ],
+      "evidence": [
+        "通灵盒",
+        "紫外线",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "注视它或给它拍照会损失理智/让它消失；猎杀中更难看清。",
+      "quickIdentification": "用相机给它拍照：若照片里鬼影消失，且平时看它时理智下降更快，倾向幻影；猎杀时观察它是否大部分时间看不见。",
+      "introduction": "会附身并散播恐惧的鬼魂，直视它会让理智加速流失，拍照还能让它短暂消失。",
+      "behaviors": "鬼魂事件中看它/听心跳会额外损失理智；猎杀中可见时间明显短于普通鬼，隐身时间更长；偶尔会走向随机玩家。",
+      "abilities": "被注视时持续消耗观察者理智；被拍到会消失且照片中不显影；猎杀时闪现可见比例仅约 12%–14%（普通约 31%–33%）。",
+      "strengths": "看它掉理智更快；猎杀时大部分时间不可见，难以判断位置。",
+      "weaknesses": "拍照会使它消失且照片拍不到；可用相机反复验证。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "注视它或给它拍照会损失理智/让它消失；猎杀中更难看清。",
+      "investigationTips": "优先用相机拍照验证（鬼影消失=幻影）；再结合看它时理智掉得更快、猎杀闪现时间更短；不要只凭一次拍照失败下结论。",
+      "noEvidenceTips": "拍照测试最有效：在它现身时拍照，照片里看不到鬼即支持幻影；另外可在安全距离看它是否让理智明显下降。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "魅影",
+        "魂魄",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "魅影会传送且不踩盐；幻影不传送，主要靠拍照/注视/猎杀隐身识别；拟魂只有在模仿幻影时才表现相同但会切换能力。",
+      "cautions": "立即拍照与鬼魂事件时机有关；照片没拍清不等于不是幻影；鬼魂事件中它可能自然消失；拟魂可复制该特征。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Phantom",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/phantom/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "显形时成功拍照可使模型消失，猎杀时不可见间隔长。",
+      "practicalTest": "在可拍照的灵异事件中拍摄，留意模型消失后事件声音是否仍持续。",
+      "zeroEvidenceTest": "从安全视角比较多轮猎杀的可见时长；它也可能主动走向玩家。",
+      "similarGhostEn": "Oni",
+      "caution": "事件自然结束容易造成假阳性，拍照不能终止猎杀。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "幻影",
+        "evidence": [
+          "紫外线",
+          "点阵投影仪",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "拍照使显形消失；猎杀时隐身间隔长。",
+        "test": "拍显形事件，观察模型消失但声音仍在。",
+        "note": "拍照不能终止猎杀。"
+      }
+    },
+    {
+      "id": "poltergeist",
+      "nameZh": "捣蛋鬼",
+      "nameEn": "Poltergeist",
+      "aliases": [
+        "骚灵（旧译，仍常被玩家使用）",
+        "骚灵",
+        "强灵",
+        "捣蛋鬼"
+      ],
+      "evidence": [
+        "通灵盒",
+        "紫外线",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "可一次抛飞多件物品并大量扣理智；附近无可投物时无力。",
+      "quickIdentification": "在摆满可投掷物的房间（厨房/客厅）观察：多件物品同时飞起或高速连投，强烈指向捣蛋鬼；先堆满可投物再测试。",
+      "introduction": "以操控周围物体闻名的鬼魂，能同时抛掷多件物品，在物品丰富的房间非常危险。",
+      "behaviors": "互动时更偏向投掷物品；v0.20.0.0 起也可能只互动不投掷，但整体投掷频率仍高于普通鬼；可快速连续投掷并一次抛起多件物体，造成范围理智损失。",
+      "abilities": "多物体投掷（一次鬼魂事件/互动可让多件物品同时飞出）；高投掷速度与频率；v0.20.0.0 后保留更高投掷倾向，同时有机会改为普通互动。",
+      "strengths": "多件同时抛掷会造成大量理智损失；投掷力度大、频率高。",
+      "weaknesses": "周围没有可投掷物时无法展示投掷能力；清空房间可降低威胁。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "可一次抛飞多件物品并大量扣理智；附近无可投物时无力。",
+      "investigationTips": "把可投掷物集中到鬼房附近；若多件物品同时飞起/频繁高速投掷，基本可锁定；注意 v0.20 后它可能偶尔只互动，需多轮观察。",
+      "noEvidenceTips": "布置一堆可投物在鬼房（不要挡住走位），观察是否出现多件同时抛飞；单次投掷不能定，但连续快速/多件抛掷高度支持捣蛋鬼。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "幻妖",
+        "界灵",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "幻妖靠指纹/变形；界灵靠物件互动减速；拟魂可复制多投行为但会切换；普通鬼偶尔也会投掷单件，但不会一次大量抛飞。",
+      "cautions": "v0.20 起投掷不再是每次必现；没有任何投掷不能单独排除；照片/证据仍需交叉验证。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Poltergeist",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/poltergeist/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "一次可抛出多件物品，空房间里较难发挥。",
+      "practicalTest": "把可投掷杂物堆在频繁互动区，用摄像机观察是否同一瞬间向外散开。",
+      "zeroEvidenceTest": "猎杀前沿路径摆物品，观察连续抛物强度及密度。",
+      "similarGhostEn": "The Twins",
+      "caution": "先后两次互动不同于同时爆发；一次没扔不能排除。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "捣蛋鬼",
+        "evidence": [
+          "紫外线",
+          "鬼魂笔迹",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "可同时抛飞多件物品；空房难发挥。",
+        "test": "将杂物堆在活跃区，观察是否同时炸散。",
+        "note": "连续两次投掷不等于同时抛飞。"
+      }
+    },
+    {
+      "id": "banshee",
+      "nameZh": "女妖",
+      "nameEn": "Banshee",
+      "aliases": [
+        "报丧女妖",
+        "女妖"
+      ],
+      "evidence": [
+        "灵球",
+        "紫外线",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "锁定单一玩家；唱歌事件多；抛物麦克风/录音机可录到独特尖叫；只使用女性名字与模型。",
+      "quickIdentification": "观察它是否持续只追同一名玩家；用抛物麦克风/录音机捕捉独特尖叫；多人时让玩家分开站位观察它追谁。",
+      "introduction": "用歌声吸引猎物的女妖，会选定一名玩家重点追杀，并拥有独特的尖叫。",
+      "behaviors": "唱歌类鬼魂事件概率明显更高（约 46.67%）；常向锁定目标游荡或靠近；只使用女性名字与模型；目标在调查区内时基本只攻击目标。",
+      "abilities": "开局选定猎杀目标；猎杀中主要追击目标并无视其他玩家（其他玩家不会成为其击杀目标）；目标不在调查区时改按普通方式攻击；麦克风/录音机约 33% 概率录到 20 种独特尖叫之一；歌唱事件中对目标额外扣理智（15% 而非 10%）。",
+      "strengths": "频繁唱歌事件与独特尖叫；目标在调查区内时，其他玩家不会被其猎杀目标转移。",
+      "weaknesses": "只能使用女性名字与模型；唯一尖叫可被录音设备识别；目标在调查区外时失去锁定优势。",
+      "huntThresholdText": "目标玩家理智 ≤50%（只按锁定目标判定）",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "开局锁定一名玩家；只检查该目标的理智是否不超过 50% 来决定常规猎杀。目标在调查区外时仍按其理智判定；目标死亡/退出后重选。所以面板平均理智可能从约 12% 到 87% 都出现猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "锁定单一玩家；唱歌事件多；抛物麦克风/录音机可录到独特尖叫；只使用女性名字与模型。",
+      "investigationTips": "先看名字/模型性别（男性可直接排除）；用抛物麦克风/录音机听独特尖叫；多人分散站位看它优先追谁。",
+      "noEvidenceTips": "单人时主要靠录音尖叫（概率触发）、唱歌事件频率、以及被唱歌事件撞散时理智扣 15%；多人时用诱饵法确定目标。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。另：女妖无强制保留证据。",
+      "confusableGhosts": [
+        "拟魂",
+        "梦魇",
+        "怨灵"
+      ],
+      "differencesFromSimilar": "梦魇按灯光改变阈值；怨灵与火焰/关门相关；拟魂可复制女妖目标机制但会在不同鬼能力间切换；女妖始终只锁定一个目标并只出女性模型。",
+      "cautions": "尖叫与特殊歌唱都是概率事件，没有录到不能排除；目标死亡/断开后会重新选择目标；女性专属规则从 v0.15.1.0 起生效；目标在调查区外时可能攻击其他人。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Banshee",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmophobia.wattle.wiki/wiki/Banshee",
+        "https://phasmopedia.com/en/ghosts/banshee/"
+      ],
+      "verificationStatus": "部分核实",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "指定目标个人理智"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "以指定目标个人理智判断普通猎杀，可能跟随目标并发出独特尖叫。",
+      "practicalTest": "用抛物面收音器监听，同队记录鬼多次靠近谁。",
+      "zeroEvidenceTest": "轮换玩家所在区域，比较目标在场与离开建筑时的行为。",
+      "similarGhostEn": "Phantom",
+      "caution": "目标不在调查区时其他人也有危险；没有尖叫不能排除。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "女妖",
+        "evidence": [
+          "紫外线",
+          "点阵投影仪",
+          "灵球"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "目标个人50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "锁定特定玩家；可能发出独特尖叫。",
+        "test": "用抛物面收音器听尖叫，观察跟随对象。",
+        "note": "目标不在调查区，其他玩家仍有危险。"
+      }
+    },
+    {
+      "id": "jinn",
+      "nameZh": "巨灵",
+      "nameEn": "Jinn",
+      "aliases": [
+        "灯神",
+        "巨灵"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "刺骨寒温",
+        "紫外线"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "电闸开启且与远处（>3 米）同层目标有视线时，以 2.50 m/s 固定速度追击；偶尔远程吸取附近玩家理智；电闸关闭时能力失效，且不会主动关电闸。",
+      "quickIdentification": "保持电闸开启并观察猎杀远距离直线追逐时速度是否约 2.50 m/s；关闭电闸后若恢复普通速度，支持巨灵。",
+      "introduction": "以电能为基础的鬼魂，电闸开启时能在远距离快速冲刺并远程消耗理智，但无法在断电时使用能力。",
+      "behaviors": "不会主动关闭电闸；电闸断电时无法发动能力；平时保持普通速度；可远程分次吸取附近玩家理智。",
+      "abilities": "同一层、有视线且距离目标 >3 米时，猎杀速度固定 2.50 m/s，条件失效后回到标准规则；可远程快速消耗附近玩家理智。",
+      "strengths": "在通电环境中远距离追击速度很快，并能远程消耗理智。",
+      "weaknesses": "电闸关闭时失去加速与远程吸理智能力；不会主动关电闸，玩家可主动断电限制它。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "常规猎杀阈值 50%；不会直接关闭电闸，但电闸关闭时无法使用能力加速/远程吸理智。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.5,
+      "baseSpeed": 1.7,
+      "speedSummary": "常规 1.70→2.475 m/s；能力生效时固定 2.50 m/s。",
+      "speedModifiers": "电闸开启、与目标玩家同层、有视线且距离超过 3 米时，猎杀中固定为 2.50 m/s；条件不满足时回到标准速度规则。",
+      "lineOfSightAcceleration": "能力未生效时按标准视线加速（最高约 2.475 m/s）；固定 2.50 m/s 期间仍会后台累计视线加速，能力结束后再结算。",
+      "uniqueBehaviors": "电闸开启且与远处（>3 米）同层目标有视线时，以 2.50 m/s 固定速度追击；偶尔远程吸取附近玩家理智；电闸关闭时能力失效，且不会主动关电闸。",
+      "investigationTips": "测试前打开电闸并保持同层视线；用速度记录看是否出现 2.5 m/s 平台；再关闭电闸对比速度。",
+      "noEvidenceTips": "先开电闸测速：若远距离追逐稳定在约 2.5 m/s，倾向巨灵（注意区分雷魂/寒魔等）；也可关闭电闸再测，能力消失支持巨灵。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "雷魂",
+        "寒魔",
+        "孪魂",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "雷魂看附近电子设备，寒魔看房间温度，孪魂为 1.5/1.9 m/s 两档，巨灵必须有电闸且满足距离/同层/视线条件后固定 2.5 m/s。",
+      "cautions": "必须同时满足电闸开启、同层、视线和距离条件；否则速度可能仍是普通 1.7 m/s，不能单凭一次没加速排除。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Jinn",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/jinn/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "通电、看见远处玩家时可冲刺；还能使附近玩家损失理智并在电闸留下EMF。",
+      "practicalTest": "对比电闸开关前后远距离追击，留意接近时速度变化。",
+      "zeroEvidenceTest": "电闸旁放EMF，结合无明显事件时约25点的理智突降判断。",
+      "similarGhostEn": "Raiju",
+      "caution": "跳闸可能由灯光过载造成；要区分电闸供电和手持电器。",
+      "speedDescription": "常态1.7，通电且视线内目标超过3米时固定2.5",
+      "cardZh": {
+        "name": "巨灵",
+        "evidence": [
+          "电磁场5级",
+          "紫外线",
+          "刺骨寒温"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；通电且看见3米外玩家时2.5",
+        "incense": "90秒",
+        "trait": "通电时远距离冲刺；可突然降低理智。",
+        "test": "比较开闸、断闸后的追击速度；电闸旁测电磁场。",
+        "note": "区分灯具过载跳闸与主动关电。"
+      }
+    },
+    {
+      "id": "mare",
+      "nameZh": "梦魇",
+      "nameEn": "Mare",
+      "aliases": [
+        "梦魇（Mare）",
+        "梦魇"
+      ],
+      "evidence": [
+        "灵球",
+        "通灵盒",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "关灯时更容易猎杀（60%），开灯时更难（40%）；会立刻关掉玩家刚开的灯，且永远不会主动开灯。",
+      "quickIdentification": "尽量打开鬼房及相邻房间的灯：若它马上关灯，且平均理智高于 40% 仍可能猎杀，倾向梦魇；从不开灯也是重要特征。",
+      "introduction": "与黑暗相伴的鬼魂，在关灯房间里更具攻击性，并会主动熄灭灯光。",
+      "behaviors": "永远不会主动开灯；玩家开灯后常立刻把灯关掉；在黑暗房间提高猎杀阈值，在明亮房间降低阈值。",
+      "abilities": "根据所在房间灯光调整猎杀阈值（关灯 60%/开灯 40%）；可立即关掉玩家刚打开的灯；从不主动开灯。",
+      "strengths": "黑暗房间中猎杀阈值高达 60%，且会迅速熄灭玩家刚开的灯。",
+      "weaknesses": "明亮房间中阈值降至 40%；从不开灯，保持照明可降低威胁并提供识别依据。",
+      "huntThresholdText": "关灯房间 60%；开灯房间 40%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "猎杀阈值取决于鬼所在房间的灯光：关灯时提高到 60%，开灯时降低到 40%（电闸关闭/损坏但房间灯仍亮仍算开灯；灯泡被破坏则不算）。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "关灯时更容易猎杀（60%），开灯时更难（40%）；会立刻关掉玩家刚开的灯，且永远不会主动开灯。",
+      "investigationTips": "多开灯（包括相邻房间）并观察是否立刻被关；记录猎杀时的理智与灯态：>50% 猎杀且灯被秒关，基本可锁定。",
+      "noEvidenceTips": "持续保持鬼房有光：若鬼在 >40% 仍猎杀且从不开灯/秒关灯，可判梦魇；关灯后 50%–60% 区间猎杀也支持，但需排除恶魔/妖怪等。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "怨灵",
+        "恶魔",
+        "暗影",
+        "妖怪",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "怨灵与火焰有关且会关灯吹灭（阈值 60/40）；恶魔恒定 70% 可无视理智；暗影仅 35%；妖怪 50/80% 取决于同房说话；梦魇只随房间灯光在 60/40 间变化且永不开灯。",
+      "cautions": "灯泡损坏时不算开灯；电闸关闭不影响灯具开关对梦魇阈值的判定；不要把“灯灭了”只归因于梦魇，怨灵等也会熄灭火源/灯光（区分火焰与普通灯）。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Mare",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/mare/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 60,
+          "condition": "鬼所在房间熄灯"
+        },
+        {
+          "percent": 40,
+          "condition": "鬼所在房间开灯"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "偏好黑暗，可能在玩家开灯后立刻关灯，不主动打开普通房灯。",
+      "practicalTest": "换不同房间测试开灯，留意瞬间反关。",
+      "zeroEvidenceTest": "对比鬼所在房间亮暗与普通猎杀时机；区分开灯与开启电视。",
+      "similarGhostEn": "Yokai",
+      "caution": "偶然快速关灯也会发生；房间照明会影响阈值，猎杀步速仍属常规。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "梦魇",
+        "evidence": [
+          "鬼魂笔迹",
+          "灵球",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "熄灯60%；开灯40%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "偏好黑暗；不会主动开普通房灯。",
+        "test": "观察是否刚开灯就被关灯，比较亮暗起猎时机。",
+        "note": "一次快速关灯不能确认。"
+      }
+    },
+    {
+      "id": "moroi",
+      "nameZh": "魔洛伊",
+      "nameEn": "Moroi",
+      "aliases": [
+        "魔洛伊"
+      ],
+      "evidence": [
+        "通灵盒",
+        "刺骨寒温",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [
+        "通灵盒"
+      ],
+      "coreTraits": "平均理智越低越快，最高约 3.71 m/s；能诅咒玩家加速掉理智；熏香致盲 7 秒；通灵盒必出。",
+      "quickIdentification": "保持安全距离记录猎杀速度：理智越低速度明显阶梯式上升；听到通灵盒/抛物麦克风/录音机回应后，被诅咒者理智掉得更快、开灯也无法阻止。",
+      "introduction": "从坟墓归来吸取生气的鬼魂，会诅咒玩家并随平均理智下降不断加速，是后期最危险的鬼之一。",
+      "behaviors": "使用通灵盒得到回应、听抛物麦克风或尝试用录音机录音时，会诅咒对应玩家；被诅咒者被动掉理智加倍且开灯也无法阻止，离开调查区或使用理智药可解除。",
+      "abilities": "诅咒（通灵盒回应、抛物麦克风、录音机）；按平均理智提升基础移速（每 5% 约 +0.083 m/s）；熏香致盲持续 7 秒（普通 5 秒）。",
+      "strengths": "理智越低越快，配合诅咒可让队伍迅速崩理智；最高速度可达约 3.71 m/s。",
+      "weaknesses": "高理智（约 45% 以上）时基础速度仅 1.5 m/s，比普通鬼慢；熏香致盲时间延长 50%，更容易被拖延。",
+      "huntThresholdText": "50%（平均理智）；移速随理智下降而增加",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "常规猎杀阈值 50%；没有其他特殊阈值，但平均理智越低，猎杀基础速度越高。",
+      "minSpeed": 1.5,
+      "standardSpeed": 1.5,
+      "maxSpeed": 3.71,
+      "baseSpeed": 1.5,
+      "speedSummary": "基础随理智变化：≥45% 约 1.5 m/s，0%–5% 约 2.25 m/s；叠加视线加速最高约 3.71 m/s。",
+      "speedModifiers": "平均理智每比 50% 低 5%，基础速度约增加 0.083 m/s（0%–5% 时基础 2.25 m/s）；猎杀中随实时平均理智变化。",
+      "lineOfSightAcceleration": "低理智时仍会叠加标准视线加速，平均理智低于 5% 时最高可达约 3.71 m/s，为全游戏最高潜在速度。",
+      "uniqueBehaviors": "平均理智越低越快，最高约 3.71 m/s；能诅咒玩家加速掉理智；熏香致盲 7 秒；通灵盒必出。",
+      "investigationTips": "安全时测速：低理智下速度远超普通鬼；留意通灵盒回应后谁的理智掉得更快；熏香压制时间约 7 秒可作辅助。",
+      "noEvidenceTips": "低理智时速度阶梯上冲是最强线索（>3 m/s 且持续加速）；通灵盒/麦克风回应后玩家掉理智速度翻倍、开灯无效；高理智阶段它可能很慢，别因此排除。",
+      "limitedEvidenceTips": "强制保留：通灵盒。噩梦（2 证据）/疯狂（1 证据）及自定义 1–2 证据时该证据不会被隐藏；其余证据仍可能被隐藏。",
+      "confusableGhosts": [
+        "刹耶",
+        "界灵",
+        "寒魔",
+        "孪魂",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "刹耶随年龄变慢，魔洛伊随理智降低变快；界灵按互动物件数减速；寒魔按房间温度；孪魂固定 1.5/1.9 基础档；魔洛伊基础速度随理智连续变化且可诅咒。",
+      "cautions": "诅咒只对触发回应的玩家生效，可离开调查区或吃理智药解除；高理智时速度可能低于普通鬼；熏香致盲 7 秒是弱点而非速度能力。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Moroi",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/moroi/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "团队平均理智越低越快；通灵盒或收音器回应可能给玩家施加诅咒。",
+      "practicalTest": "比较回应者与队友在明亮环境中的理智变化，理智药可解除诅咒。",
+      "zeroEvidenceTest": "在相似路径上对比用药前后的初始猎杀速度。",
+      "similarGhostEn": "Thaye",
+      "caution": "追击视线也会加速；猎杀中熏香致盲与猎杀前封锁计时应分开。",
+      "speedDescription": "平均理智≥45%时约1.5，低于5%时约2.25，仍可视线加速",
+      "cardZh": {
+        "name": "魔洛伊",
+        "evidence": [
+          "鬼魂笔迹",
+          "刺骨寒温",
+          "通灵盒"
+        ],
+        "forcedEvidence": [
+          "通灵盒"
+        ],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "平均理智≥45%约1.5；低于5%约2.25；可视线加速",
+        "incense": "90秒",
+        "trait": "理智越低越快；通灵盒或收音器回应可施加诅咒。",
+        "test": "对比用理智药前后初速及理智流失。",
+        "note": "理智药可解除诅咒。"
+      }
+    },
+    {
+      "id": "myling",
+      "nameZh": "鬼婴",
+      "nameEn": "Myling",
+      "aliases": [
+        "鬼婴"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "紫外线",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "猎杀时脚步声与说话声只在约 12 米内可闻（普通约 20 米），电子干扰仍约 10 米；抛物麦克风超自然声音更频繁。",
+      "quickIdentification": "猎杀时站在安全距离听声音：若电子设备已经被干扰、但脚步/叫声仍很轻或听不到，倾向鬼婴。",
+      "introduction": "被遗弃孩童化成的鬼魂，猎杀时行动安静，脚步和说话声的可闻范围明显缩短。",
+      "behaviors": "电子干扰范围与普通鬼相同（约 10 米），但脚步/语音可闻范围约 12 米而非 20 米；在抛物麦克风上产生超自然声音的频率更高。",
+      "abilities": "脚步声/猎杀语音可闻范围缩短到约 12 米；电子干扰范围不变；抛物麦克风超自然声音更频繁。",
+      "strengths": "猎杀时更难通过声音判断距离与方向。",
+      "weaknesses": "电子干扰范围不变，可对比“设备已受干扰但脚步仍很轻”识别；抛物麦克风超自然声音更频繁。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "猎杀时脚步声与说话声只在约 12 米内可闻（普通约 20 米），电子干扰仍约 10 米；抛物麦克风超自然声音更频繁。",
+      "investigationTips": "不要只靠听脚步大小判断远近；用电子设备干扰作参照：干扰范围已到而脚步/语音微弱，支持鬼婴。",
+      "noEvidenceTips": "在安全位置对照电子干扰范围（约 10 米）与脚步/语音可闻范围（约 12 米）；若你在 12–20 米听到清晰脚步/猎杀叫声，基本可排除鬼婴；抛物麦克风声音更频繁为辅助。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "幻影",
+        "魂魄",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "鬼婴是听觉范围缩短而电子干扰不变；幻影是视觉/拍照与闪烁问题；拟魂可复制鬼婴的安静特性但会切换能力。",
+      "cautions": "声音受耳机、音量、天气与距离影响；一次听不到不代表鬼婴；需在相对安全距离多轮对比。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Myling",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/myling/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "猎杀脚步及发声可听范围短，非猎杀时可能频繁产生超自然声音。",
+      "practicalTest": "同楼层对比灯具开始受干扰与脚步刚能听到的时刻。",
+      "zeroEvidenceTest": "从固定安全点反复听，约12米才听到脚步且与干扰时间接近时重点排查。",
+      "similarGhostEn": "Yokai",
+      "caution": "楼层、隔音和雷魂扩大干扰范围都会影响对比。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "鬼婴",
+        "evidence": [
+          "电磁场5级",
+          "紫外线",
+          "鬼魂笔迹"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "猎杀脚步声传播较近；非猎杀时超自然声音较多。",
+        "test": "同层对比灯光干扰和脚步声何时出现。",
+        "note": "约12米才听到脚步为线索；留意楼层和隔音。"
+      }
+    },
+    {
+      "id": "obake",
+      "nameZh": "幻妖",
+      "nameEn": "Obake",
+      "aliases": [
+        "化け狐（社区别称）",
+        "幻妖"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "灵球",
+        "紫外线"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [
+        "紫外线"
+      ],
+      "coreTraits": "互动可能不留指纹、指纹消失更快；小概率出现六指手印；猎杀中会短暂变形为其他同性别模型；紫外线必出。",
+      "quickIdentification": "反复用紫外线检查门、窗、灯开关与把手：出现六指手印或指纹异常快消失，倾向幻妖；猎杀中留意模型短暂变化。",
+      "introduction": "会变换外形的变形鬼，互动时指纹不稳定，偶尔留下特殊的六指手印。",
+      "behaviors": "互动时有概率不留下指纹；留下的指纹消失速度比普通鬼更快；小概率出现六指手印；猎杀中按固定闪现计时器短暂变成同性别其他鬼模型，再变回自己。",
+      "abilities": "六指手印（小概率）；互动可能无指纹；指纹更快消失；猎杀时短暂变形（通常在宽限结束后约 6–8 秒首次出现，之后按可见计时循环）。",
+      "strengths": "指纹不稳定且更快消失，难以靠指纹确认；猎杀中变形会干扰识别。",
+      "weaknesses": "六指手印几乎可直接确认；指纹消失较快也可通过频繁复查发现。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "互动可能不留指纹、指纹消失更快；小概率出现六指手印；猎杀中会短暂变形为其他同性别模型；紫外线必出。",
+      "investigationTips": "对同一扇门/开关反复用紫外线检查；找六指印；猎杀时盯紧模型变化，但不要只凭一次换形（可能没活到变形计时）。",
+      "noEvidenceTips": "猎杀中观察是否变形（需猎杀足够久）；平时反复用 UV 查同一交互点，看指纹是否很快消失或缺失；六指印可直接锁定（拟魂也能模仿，需排除）。",
+      "limitedEvidenceTips": "强制保留：紫外线。噩梦（2 证据）/疯狂（1 证据）及自定义 1–2 证据时该证据不会被隐藏；其余证据仍可能被隐藏。",
+      "confusableGhosts": [
+        "拟魂",
+        "捣蛋鬼",
+        "鬼婴"
+      ],
+      "differencesFromSimilar": "拟魂可复制六指手印/变形但会切换能力；捣蛋鬼以多投为主；鬼婴是听觉；普通鬼指纹较稳定且不会变形。",
+      "cautions": "六指手印和变形都是概率/计时触发，未出现不能排除；模型变形需真人玩家（死亡玩家看不到）；uv 为强制保留证据。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Obake",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/obake/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "可能留下异常指纹、跳过紫外线痕迹或缩短其寿命；猎杀时模型短暂变化。",
+      "practicalTest": "及时检查触碰后的门窗和开关，留意六指等特殊痕迹。",
+      "zeroEvidenceTest": "逐次看猎杀闪烁前后模型是否改变，可回看录像。",
+      "similarGhostEn": "The Mimic",
+      "caution": "一次正常指纹或一次漏看变形都不能排除。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "幻妖",
+        "evidence": [
+          "电磁场5级",
+          "紫外线",
+          "灵球"
+        ],
+        "forcedEvidence": [
+          "紫外线"
+        ],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "可能出现六指；猎杀时可短暂变换模型。",
+        "test": "及时查门窗指纹，观察连续闪烁是否换模。",
+        "note": "一次普通指纹不能排除。"
+      }
+    },
+    {
+      "id": "obambo",
+      "nameZh": "奥班博",
+      "nameEn": "Obambo",
+      "aliases": [
+        "奥班博（Obambo）",
+        "奥班博"
+      ],
+      "evidence": [
+        "紫外线",
+        "灵异书写",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "平静/狂暴两态每约 2 分钟切换：平静阈值仅 10%、移速慢；狂暴阈值 65%、移速快且猎杀更短；可叠常规视线加速。",
+      "quickIdentification": "记录猎杀发生的理智与速度变化：若有时理智很低仍不猎杀、速度慢，而另一时段高理智也猎杀且更快/猎杀更短，倾向奥班博；两态会周期切换。",
+      "introduction": "未被妥善安葬的鬼魂，会在平静与狂暴两种状态间周期切换，威胁程度随时间明显波动。",
+      "behaviors": "开局平静；首次开门 1 分钟后切换，之后每 2 分钟切换；平静活动度约 90、狂暴约 25；状态可在猎杀中途切换。",
+      "abilities": "状态切换：平静（猎杀阈值 10%，基础速度 1.445 m/s，较易追踪）；狂暴（阈值 65%，基础速度 1.955 m/s，狂暴起手的猎杀时长 -20%）；有常规视线加速。",
+      "strengths": "狂暴状态猎杀阈值高达 65%、移速快；可周期进入高威胁状态。",
+      "weaknesses": "平静状态阈值仅 10%、移速慢（但仍会正常完成猎杀）；狂暴起手的猎杀持续时间更短。",
+      "huntThresholdText": "平静 10%；狂暴 65%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "开局为平静状态；首次打开出口门 1 分钟后切换状态，之后每 2 分钟切换一次（猎杀中也可能切换）。平静：阈值 10%；狂暴：阈值 65%，且以狂暴开始的猎杀时长缩短 20%。",
+      "minSpeed": 1.445,
+      "standardSpeed": null,
+      "maxSpeed": null,
+      "baseSpeed": 1.445,
+      "speedSummary": "平静基础 1.445 m/s；狂暴基础 1.955 m/s；可叠加常规视线加速。",
+      "speedModifiers": "速度随状态切换：平静 1.445 m/s、狂暴 1.955 m/s；切换可在猎杀中发生；以狂暴开始的猎杀时长缩短 20%。",
+      "lineOfSightAcceleration": "按常规基础速度享有标准视线加速（约 +45.5% 上限）；当前状态的基础速度决定最终速度。",
+      "uniqueBehaviors": "平静/狂暴两态每约 2 分钟切换：平静阈值仅 10%、移速慢；狂暴阈值 65%、移速快且猎杀更短；可叠常规视线加速。",
+      "investigationTips": "不要只用一小段时间的猎杀频率下结论；连续观察多小时段的状态切换，结合测速（1.445/1.955 两档）与猎杀理智（10%/65%）。",
+      "noEvidenceTips": "看极端反差：同一局中若出现“极低理智才猎杀且速度慢”与“高理智也猎杀且更快”两种阶段周期交替，强烈支持奥班博；击退/熏香可帮助拖过狂暴期。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "刹耶",
+        "界灵",
+        "恶魔",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "刹耶随年龄单向变慢且无视线加速；界灵开局 3.0 按物件数减速；恶魔恒定 70%；奥班博在 10%/65% 两态间周期性来回切换且有标准视线加速。",
+      "cautions": "新手常把它与刹耶混淆：奥班博有常规视线加速且状态会来回切换；狂暴起手猎杀时间更短；极端平静期可能很久不猎杀，不能因此排除。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Obambo",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/obambo/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 10,
+          "condition": "平静"
+        },
+        {
+          "percent": 65,
+          "condition": "激进"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "在平静和激进之间周期切换，激进状态启动的猎杀可能较短。",
+      "practicalTest": "以首次打开出口门为计时起点，首轮约1分钟切换，之后约每2分钟切换。",
+      "zeroEvidenceTest": "记录多轮脚步与猎杀时长，观察同一猎杀中是否按时间变速。",
+      "similarGhostEn": "The Twins",
+      "caution": "实际时长还受难度、诅咒猎杀和击杀延长影响。",
+      "speedDescription": "平静1.445，激进1.955，状态可在猎杀中切换",
+      "cardZh": {
+        "name": "奥班博",
+        "evidence": [
+          "鬼魂笔迹",
+          "紫外线",
+          "点阵投影仪"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "平静10%；激进65%",
+        "speed": "平静1.445；激进1.955；猎杀中可切换",
+        "incense": "90秒",
+        "trait": "平静与激进交替，激进起猎可能更短。",
+        "test": "首次开出口门约1分钟切换，之后约每2分钟切换。",
+        "note": "猎杀时长还受难度及诅咒影响。"
+      }
+    },
+    {
+      "id": "oni",
+      "nameZh": "赤鬼",
+      "nameEn": "Oni",
+      "aliases": [
+        "赤鬼"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "刺骨寒温",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "附近有玩家时更活跃、事件更多；猎杀时可见时间更长（更少隐身）；不会使用“空气球”鬼魂事件；移速标准。",
+      "quickIdentification": "近距离观察猎杀：若鬼几乎一直显形、闪现可见比例明显高于普通鬼，倾向赤鬼；同时鬼魂事件频繁且不会出现无实体空气球。",
+      "introduction": "力量强大的日本鬼，玩家靠近时格外活跃，猎杀时也更容易看清它的实体。",
+      "behaviors": "鬼魂事件频率更高；多名玩家靠近时更容易现身；不会使用无实体的“空气球”事件；猎杀中可见时间约占 55%–63%（普通约 31%–33%）。",
+      "abilities": "附近玩家越多活动越强；猎杀时持续更久可见，更容易看清模型；无空气球事件。",
+      "strengths": "近距离活动极频繁、猎杀时更容易被看清行踪，但这也方便识别。",
+      "weaknesses": "猎杀中可见时间很长，容易辨认；不会空气球事件。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "附近有玩家时更活跃、事件更多；猎杀时可见时间更长（更少隐身）；不会使用“空气球”鬼魂事件；移速标准。",
+      "investigationTips": "猎杀时在安全位置观察其可见时长（若几乎全程显形很像赤鬼）；留意它是否频繁现身；缺少空气球是辅助特征。",
+      "noEvidenceTips": "猎杀可见比例最长的一档通常就是赤鬼（与幻影相反）；没有空气球事件；附近有人时活动度明显升高。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "幻影",
+        "魂魄",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "幻影猎杀时大部分隐身；赤鬼几乎一直可见；魂魄无这些特征；拟魂仅在模仿时相同。",
+      "cautions": "能见度受光照、烟熏/致盲与站位影响；观察需保持安全距离；一次猎杀不出现空气球不能单独定赤鬼。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Oni",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/oni/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "猎杀时显形占比高，通常不触发白雾球迎面扑来的事件。",
+      "practicalTest": "比较多个闪烁周期中实体可见时长。",
+      "zeroEvidenceTest": "确认是真正的空气球事件再作排除，留意玩家附近的高活动。",
+      "similarGhostEn": "Phantom",
+      "caution": "低温呼气、猎杀白气与空气球事件不同。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "赤鬼",
+        "evidence": [
+          "电磁场5级",
+          "刺骨寒温",
+          "点阵投影仪"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "猎杀时显形时间长；不触发白雾球扑脸事件。",
+        "test": "比较猎杀闪烁；确认是否真的出现空气球。",
+        "note": "低温呼气不属于空气球事件。"
+      }
+    },
+    {
+      "id": "onryo",
+      "nameZh": "怨灵",
+      "nameEn": "Onryo",
+      "aliases": [
+        "怨灵（Onryo）",
+        "怨灵"
+      ],
+      "evidence": [
+        "灵球",
+        "通灵盒",
+        "刺骨寒温"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "默认阈值 60%；靠近点燃火焰时降到 40%，火焰还会像十字架一样阻止其猎杀；吹灭火焰后可能无视理智立刻猎杀；从不主动点火。",
+      "quickIdentification": "点亮蜡烛/火源并站在附近：若它不猎杀且猎杀前火焰先被吹灭，随后立刻开猎，倾向怨灵；不开火焰时 60% 左右就猎杀。",
+      "introduction": "畏惧火焰的怨灵，会优先吹灭蜡烛与火源；火焰熄灭后可能立刻发动无视理智的猎杀。",
+      "behaviors": "不会自然点燃任何火源（可用巫毒娃娃强制）；会主动吹灭蜡烛/火盆/营火，死亡玩家越多吹灭越频繁；火焰在 4 米内阻止其猎杀并降低阈值。",
+      "abilities": "火焰周围 4 米内猎杀阈值 60%→40% 且火焰起十字架阻挡作用；吹灭火源后可能无视当前理智直接尝试猎杀；吹灭火焰概率随死亡玩家数提高。",
+      "strengths": "吹灭火焰后可无视理智触发猎杀；死亡玩家越多越容易吹灭火焰。",
+      "weaknesses": "附近有点燃火焰时无法猎杀，且猎杀阈值降低到 40%；火焰可当十字架使用。",
+      "huntThresholdText": "60%；4 米内有火焰时 40%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "默认猎杀阈值 60%；当它位于点燃的火焰（蜡烛/火盆/营火等）4 米内时，阈值降为 40%。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "默认阈值 60%；靠近点燃火焰时降到 40%，火焰还会像十字架一样阻止其猎杀；吹灭火焰后可能无视理智立刻猎杀；从不主动点火。",
+      "investigationTips": "在鬼房附近点燃多根蜡烛/火源：若它优先吹灭，并在火焰熄灭后很快猎杀（哪怕理智尚可），倾向怨灵；没火时看是否约 60% 猎杀。",
+      "noEvidenceTips": "点燃蜡烛观察是否被主动吹灭并在随后触发猎杀；火焰靠近时 40% 才猎杀、无火焰时 60% 即猎杀也是强线索；从不自己点火。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "梦魇",
+        "恶魔",
+        "妖怪",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "梦魇开关普通电灯，阈值 60/40 且从不开灯；怨灵专门针对火源/火焰，火焰会阻止其猎杀；恶魔恒定 70%；妖怪靠同房语音。",
+      "cautions": "吹灭火焰与随后猎杀是概率触发；火焰必须点燃并在 4 米内；营火/火盆/蜡烛都可；不要与梦魇的普通灯混淆。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Onryo",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://www.phasmopedia.com/en/ghosts/onryo/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 60,
+          "condition": "普通"
+        },
+        {
+          "percent": 40,
+          "condition": "4米内有火焰，火焰还可阻止猎杀"
+        },
+        {
+          "percent": 100,
+          "condition": "每吹灭三次火焰可无视理智尝试"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "吹灭火焰可触发特殊猎杀尝试，附近火焰也能挡猎杀。",
+      "practicalTest": "记录由鬼吹灭的次数，关注每第三次后的灭火、十字架消耗或起猎。",
+      "zeroEvidenceTest": "将火源和十字架放在同一区域，观察谁先消耗。",
+      "similarGhostEn": "Demon",
+      "caution": "自然燃尽不计；其他火焰或十字架可能拦下尝试，第三次不一定开猎。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "怨灵",
+        "evidence": [
+          "刺骨寒温",
+          "灵球",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "常规60%；近火40%；每吹灭3次可无视理智",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "火焰可挡猎杀；每吹灭三次可触发猎杀尝试。",
+        "test": "火源和十字架放同一区域，记录鬼吹灭次数。",
+        "note": "自然燃尽不算；第三次也可能被拦截。"
+      }
+    },
+    {
+      "id": "raiju",
+      "nameZh": "雷魂",
+      "nameEn": "Raiju",
+      "aliases": [
+        "雷兽",
+        "雷魂"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "灵球",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "开启的电子设备会让它阈值升到 65%、速度固定 2.50 m/s，并扩大电子干扰范围到约 15 米；关掉设备可削弱。",
+      "quickIdentification": "猎杀时打开/关闭附近的电子设备（手电、相机、收音器等）：若开设备时它更快（2.5 m/s）且更容易猎杀，关掉后变慢，倾向雷魂。",
+      "introduction": "吸收电子设备能量的鬼魂，附近有通电设备时会更快、更易猎杀，并扩大干扰范围。",
+      "behaviors": "显形/猎杀时对同层电子设备的干扰范围约 15 米（普通 10 米）；玩家心跳可听范围也扩至约 15 米；计数设备包括开启的手电、手持/放置的多数电子设备（部分设备如关闭的 D.O.T.S.、扔地的摄像/运动传感器等不计）。",
+      "abilities": "开启电子设备使阈值 50%→65%、速度固定 2.50 m/s（范围随地图尺寸 6/8/10 米）；电子干扰约 15 米；关闭或移走设备可解除。",
+      "strengths": "开设备时阈值和速度都提升，且干扰范围大；适合反制依赖电子设备的玩家。",
+      "weaknesses": "关闭/移走电子设备后失去加速与高阈值；干扰范围大也更容易暴露位置。",
+      "huntThresholdText": "50%；附近有开启的电子设备时 65%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "同层且范围内有开启的电子设备时（小图 6 米/中图 8 米/大图 10 米），猎杀阈值升到 65% 且猎杀固定速度 2.50 m/s；否则为 50% 与标准速度。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.5,
+      "baseSpeed": 1.7,
+      "speedSummary": "常规 1.70→2.475 m/s；附近有开启电子设备时固定 2.50 m/s。",
+      "speedModifiers": "同层范围内有开启电子设备（小图 6m/中图 8m/大图 10m）时：阈值 65%、固定速度 2.50 m/s；条件消失后回到 50% 与标准规则，后台累计的视线加速会补结算。",
+      "lineOfSightAcceleration": "无电子设备加成时按标准视线加速；电子设备加成期间固定 2.50 m/s 并后台累计标准视线加速。",
+      "uniqueBehaviors": "开启的电子设备会让它阈值升到 65%、速度固定 2.50 m/s，并扩大电子干扰范围到约 15 米；关掉设备可削弱。",
+      "investigationTips": "控制变量测试：只留/只关某个电子设备，在安全处观察猎杀阈值/速度与干扰距离是否变化；注意关闭手电（若开启也会计入）。",
+      "noEvidenceTips": "核心测试是开关电子设备：开设备时出现约 2.5 m/s 固定速度/65% 阈值，关闭后恢复普通；被动观察 15 米电子干扰也可辅助。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "巨灵",
+        "寒魔",
+        "孪魂",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "巨灵需电闸开启+距离+视线，雷魂只需附近有开启电子设备；寒魔按温度；孪魂按 1.5/1.9 两档；雷魂固定 2.5 m/s。",
+      "cautions": "不同设备是否计数不同（地上扔的相机、运动传感器、D.O.T.S. 等常不算；开启的手电算）；务必在安全距离测速，别为了关闭设备冒险。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Raiju",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://www.phasmopedia.com/en/ghosts/raiju/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "普通"
+        },
+        {
+          "percent": 65,
+          "condition": "附近有效电子设备开启"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "附近开启的有效电子设备会提高起猎阈值、改变步速并扩大干扰范围。",
+      "practicalTest": "沿固定路线放开启设备，对比经过设备区前后的节奏。",
+      "zeroEvidenceTest": "保持电闸不变，切换地面设备供电状态做两轮对比。",
+      "similarGhostEn": "Jinn",
+      "caution": "按地图大小和楼层判断有效距离；关电闸不等于所有道具断电。",
+      "speedDescription": "通常1.7，同层有效设备附近固定2.5；小中大图范围约6/8/10米",
+      "cardZh": {
+        "name": "雷兽",
+        "evidence": [
+          "电磁场5级",
+          "点阵投影仪",
+          "灵球"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "常规50%；附近有效设备开启65%",
+        "speed": "常规1.7；同层开启设备附近2.5",
+        "incense": "90秒",
+        "trait": "靠近开启的电子设备加速；干扰范围更大。",
+        "test": "固定路线放置开机设备，对比经过前后脚步。",
+        "note": "小/中/大图加速范围约6/8/10米。"
+      }
+    },
+    {
+      "id": "revenant",
+      "nameZh": "亡魂",
+      "nameEn": "Revenant",
+      "aliases": [
+        "亡魂"
+      ],
+      "evidence": [
+        "灵球",
+        "刺骨寒温",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "平时 1.0 m/s 极慢，一旦通过视线/声音/电子设备发现玩家就瞬间变为 3.0 m/s 高速追击；没有常规视线渐进加速。",
+      "quickIdentification": "安全观察猎杀：起步慢吞吞，发现你后突然以极快速度直冲，失去你后又明显慢下来，基本可定亡魂。",
+      "introduction": "移动模式极端的鬼魂：没有目标时非常缓慢，但一旦感知到玩家就会以极高速度直奔而来。",
+      "behaviors": "猎杀中未探测到玩家时以 1.0 m/s 缓慢搜索；通过视线、玩家语音或电子设备探测到玩家后立即升到 3.0 m/s，直到到达最后感知点；失去目标后用约 2.7 秒减速。",
+      "abilities": "1.0 m/s 慢速游荡与 3.0 m/s 高速追击切换；通过视觉/语音/电子设备感知玩家；到达最后感知点后失去目标并减速；无常规视线加速。",
+      "strengths": "侦测到玩家后 3.0 m/s 极快，几乎无法在开阔处甩掉。",
+      "weaknesses": "未发现玩家时仅 1.0 m/s，可躲藏/断开视线与声音电子设备；失去目标后逐渐变慢。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；行为特征在猎杀移速上（游荡极慢，探测到玩家后高速 3.0 m/s）。",
+      "minSpeed": 1.0,
+      "standardSpeed": 1.0,
+      "maxSpeed": 3.0,
+      "baseSpeed": 1.0,
+      "speedSummary": "未发现玩家时 1.0 m/s；探测到玩家后 3.0 m/s，持续到抵达最后感知位置；失去目标后约 2.7 秒减速回 1.0 m/s。",
+      "speedModifiers": "猎杀中通过视觉、语音或电子设备探测到玩家时升到 3.0 m/s，直到抵达最后感知位置；失去目标后以约 0.75 m/s² 减速回 1.0 m/s；无视线持续加速。",
+      "lineOfSightAcceleration": "无持续视线加速；速度只分“未探测到玩家 1.0 m/s”与“探测到玩家 3.0 m/s”，失去目标后逐步减速。",
+      "uniqueBehaviors": "平时 1.0 m/s 极慢，一旦通过视线/声音/电子设备发现玩家就瞬间变为 3.0 m/s 高速追击；没有常规视线渐进加速。",
+      "investigationTips": "不要只看猎杀开始的速度；躲好后听它是否慢下来，或制造声音/露面后立刻躲开，观察“慢—突然极快—再变慢”的节奏。",
+      "noEvidenceTips": "核心是速度节奏：平时明显很慢（约 1 m/s）、发现你后瞬间 3 m/s；若全程匀速或渐进加速则不是亡魂。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "雾影",
+        "界灵",
+        "孪魂",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "雾影越近越慢（0.4 m/s）；界灵初始 3.0 并随物件互动减速；亡魂平时 1.0、探测到玩家才 3.0；孪魂始终 1.5/1.9 基础；亡魂没有渐进视线加速。",
+      "cautions": "“已发现玩家”可由视线、语音或电子设备触发；躲藏点内不要发声/开电子设备；失去目标后会逐步减速而非瞬间。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Revenant",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/revenant/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "无目标时慢，察觉玩家后立即高速赶往最后定位点。",
+      "practicalTest": "比较巡逻与发现目标后的脚步，观察到达最后定位点后的减速。",
+      "zeroEvidenceTest": "躲好并关闭手持电器，听失去目标后的节奏。",
+      "similarGhostEn": "Deogen",
+      "caution": "声音或电器也会暴露位置；单纯断开视线不一定立刻变慢。",
+      "speedDescription": "巡逻1，侦测到目标3，到达最后定位点后减速",
+      "cardZh": {
+        "name": "亡魂",
+        "evidence": [
+          "鬼魂笔迹",
+          "刺骨寒温",
+          "灵球"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "未发现目标1.0；发现后3.0",
+        "incense": "90秒",
+        "trait": "找不到玩家时极慢；定位后立即加速。",
+        "test": "安全躲藏并关闭设备，听快慢速度切换。",
+        "note": "到达最后定位点后才开始减速。"
+      }
+    },
+    {
+      "id": "shade",
+      "nameZh": "暗影",
+      "nameEn": "Shade",
+      "aliases": [
+        "暗影（Shade）",
+        "暗影"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "刺骨寒温",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "最害羞的鬼之一：猎杀阈值仅 35%；玩家与鬼同房时不互动、不现身、不猎杀；玩家越多越难见到它。",
+      "quickIdentification": "在鬼房内安排玩家驻守并观察互动/猎杀：若有人同房时几乎完全安静、理智降到 35% 以下才可能猎杀，倾向暗影。",
+      "introduction": "极度害羞的鬼魂，只有在无人与它同房且平均理智很低时才会活跃与猎杀。",
+      "behaviors": "平均理智越高，鬼魂事件成功率越低（100% 理智时为 0%，每损失 1% 理智成功概率 +2%）；有玩家在鬼房时无法互动（包括电闸/巫毒娃娃强制互动）、无法鬼魂事件、无法猎杀，只会转为回鬼房状态；现身时多呈黑影。",
+      "abilities": "玩家同房时压制其互动/事件/猎杀；猎杀阈值仅 35%；高理智几乎不现身。",
+      "strengths": "高理智时极难现身，玩家同房时完全无法互动或猎杀。",
+      "weaknesses": "猎杀阈值只有 35%，必须等到很低理智；玩家守房会大幅削弱它，可借此安全调查。",
+      "huntThresholdText": "35%",
+      "huntSanityThreshold": 35,
+      "specialHuntConditions": "仅在平均理智不超过 35% 时尝试猎杀；并且只要有一名玩家与鬼同房，它就无法互动、现形或发起猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "最害羞的鬼之一：猎杀阈值仅 35%；玩家与鬼同房时不互动、不现身、不猎杀；玩家越多越难见到它。",
+      "investigationTips": "守房测试：留一人在鬼房及相邻房间，若长时间不互动/不猎杀，支持暗影；也可将平均理智压到接近 0 仍不猎杀（有人在鬼房）来区分。",
+      "noEvidenceTips": "把平均理智降到 35% 附近，并让玩家站在鬼房/相邻房：若它在有人同房时拒绝猎杀、要等人离开才猎杀，倾向暗影；高理智几乎不见它。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。另：暗影无强制保留证据。",
+      "confusableGhosts": [
+        "魂魄",
+        "恶魔",
+        "怨灵",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "魂魄 50% 且有人同房也正常；恶魔 70%；怨灵 60/40 与火焰；只有暗影阈值 35% 且有人同房时被压制。",
+      "cautions": "鬼魂事件被压制不等于绝对不互动（低理智仍可能在无人时活跃）；拟魂可模仿暗影行为；不要因为开局的沉默就直接下结论。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Shade",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/shade/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 35,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "同房有人时限制部分互动和普通猎杀，常规猎杀阈值低。",
+      "practicalTest": "先确认鬼当前房间，离开并通过远程设备对比活动。",
+      "zeroEvidenceTest": "用运动传感器确定鬼是否已跨房间，结合低理智表现。",
+      "similarGhostEn": "Goryo",
+      "caution": "同处偏好房间不等于与鬼同房；鬼可能从隔壁起猎。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "暗影",
+        "evidence": [
+          "电磁场5级",
+          "鬼魂笔迹",
+          "刺骨寒温"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "35%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "与玩家同房时限制互动和常规起猎。",
+        "test": "确认鬼的位置，离房后比较活动。",
+        "note": "鬼离开本房间后仍可起猎。"
+      }
+    },
+    {
+      "id": "thaye",
+      "nameZh": "刹耶",
+      "nameEn": "Thaye",
+      "aliases": [
+        "塔耶（音译）",
+        "刹耶"
+      ],
+      "evidence": [
+        "灵球",
+        "灵异书写",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "开局极强（阈值 75%、速度 2.75 m/s、活动 200%），随玩家靠近/时间“变老”逐渐变弱变慢，最终阈值 15%、速度 1.0 m/s；无视线加速。",
+      "quickIdentification": "尽早与它共处并记录不同阶段：如果开局非常活跃、极易在 70%+ 理智猎杀且移动很快，之后同一局越来越安静、慢、只在极低理智猎杀，倾向刹耶。",
+      "introduction": "会随时间迅速衰老的鬼魂：开局像最凶的鬼，停留越久越虚弱、缓慢。",
+      "behaviors": "年龄 0–10+ 影响活动度（200%→50%）、猎杀阈值（75%→15%）、猎杀速度（2.75→1.0 m/s）；每 1 岁后过鬼魂事件成功率降低；对门互动的概率略高于普通鬼。",
+      "abilities": "“衰老”机制：首次开门 1 分钟后，若玩家在鬼同房或 3 米内则年龄 +1，之后靠近时每 1–2 分钟重试，否则每 30 秒重试；每岁降低阈值/速度/活动度；无视线加速。",
+      "strengths": "开局阶段阈值 75%、速度 2.75 m/s、活动极高，非常危险。",
+      "weaknesses": "随年龄增长迅速变弱；玩家多在它附近活动可加速其衰老；没有视线加速。",
+      "huntThresholdText": "随年龄从 75% 逐级降到 15%（每级 -6%）",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "初始（年龄 0）猎杀阈值 75%，每增加 1 岁降 6%，年龄 10+ 时固定 15%；首次开门 1 分钟后若玩家在鬼同房/3 米内则尝试变老，之后依是否靠近每 1–2 分钟或 30 秒重试。\t",
+      "minSpeed": 1.0,
+      "standardSpeed": null,
+      "maxSpeed": 2.75,
+      "baseSpeed": 1.0,
+      "speedSummary": "随年龄从 2.75 m/s 逐级降至 1.0 m/s（每岁 -0.175 m/s，10 岁后 1.0 m/s）；无视线加速。",
+      "speedModifiers": "年龄 0 为 2.75 m/s，每 +1 岁减 0.175 m/s，年龄 7 为 1.525，10+ 为 1.0 m/s；严防过早猎杀。无视线加速。",
+      "lineOfSightAcceleration": "无视线加速；速度只随年龄下降。",
+      "uniqueBehaviors": "开局极强（阈值 75%、速度 2.75 m/s、活动 200%），随玩家靠近/时间“变老”逐渐变弱变慢，最终阈值 15%、速度 1.0 m/s；无视线加速。",
+      "investigationTips": "开局尽快定位并保持有人在它附近（注意安全），观察随时间/猎杀次数是否明显变慢变安静；结合“无视线加速”与 Obambo 区分。",
+      "noEvidenceTips": "看整局趋势而非单次猎杀：早期高理智猎杀且快、后期只在极低理智才猎杀且慢，且无持续视线加速，支持刹耶；与拟魂（会换能力）、奥班博（来回切换）区分。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "奥班博",
+        "界灵",
+        "恶魔",
+        "魔洛伊",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "奥班博有视线加速且平静/狂暴来回切换；界灵开局 3.0 按物件数减速；刹耶随年龄单向变慢、速度/阈值按年龄连续下降且无视线加速；恶魔恒定 70% 带能力猎杀；魔洛伊随理智而非时间变快。",
+      "cautions": "若没人靠近鬼，衰老重试间隔更长；年龄上限 10 后不再变弱；早期阈值 75% 高于恶魔，别把开局高理智猎杀误判为恶魔/拟魂。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Thaye",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://www.phasmopedia.com/en/ghosts/thaye/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 75,
+          "condition": "初始，每衰老一级下降6个百分点"
+        },
+        {
+          "percent": 15,
+          "condition": "衰老十级后"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "玩家在附近时可逐步衰老，年龄越大，速度和起猎阈值越低。",
+      "practicalTest": "比较调查早期和后期的无视线步速，若有通灵板可多次询问年龄。",
+      "zeroEvidenceTest": "长期陪房后步速持续走低且追击不靠视线加速。",
+      "similarGhostEn": "Deildegast",
+      "caution": "衰老进展取决于玩家位置，不能只按开局时长推算。",
+      "speedDescription": "初始2.75，每级减少0.175，最低1，无视线加速",
+      "cardZh": {
+        "name": "刹耶",
+        "evidence": [
+          "鬼魂笔迹",
+          "点阵投影仪",
+          "灵球"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "初始75%；衰老后最低15%",
+        "speed": "2.75起步，逐渐降至1.0；无视线加速",
+        "incense": "90秒",
+        "trait": "附近有玩家会衰老；越老越慢、越难起猎。",
+        "test": "比较早晚猎杀脚步；有通灵板可重复问年龄。",
+        "note": "每衰老一级速度减0.175、理智阈值降6个百分点。"
+      }
+    },
+    {
+      "id": "the_mimic",
+      "nameZh": "拟魂",
+      "nameEn": "The Mimic",
+      "aliases": [
+        "拟态",
+        "模仿者",
+        "拟魂"
+      ],
+      "evidence": [
+        "通灵盒",
+        "紫外线",
+        "刺骨寒温"
+      ],
+      "specialEvidence": [
+        "灵球"
+      ],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "会轮流模仿其他鬼魂的能力、阈值与速度；真实证据是通灵盒+紫外线+刺骨寒温，且永远额外出现灵球（即使 0 证据）；从不复制证据组合。",
+      "quickIdentification": "优先看证据：通灵盒+紫外线+刺骨寒温 + 灵球同时成立时，首先怀疑拟魂；若同一局中先后出现多种互不兼容的鬼魂能力/速度，也高度指向拟魂。",
+      "introduction": "神秘模仿者，能周期性复制其他鬼魂的能力与行为，让同一局里出现互相矛盾的线索。",
+      "behaviors": "开局约 1 分钟后开始模仿，每次持续约 30 秒–2 分钟，不能捕猎或鬼魂事件时切换；若以男性模型/男声出现则不能模仿女妖/达魇；可复制六指手印、雾影呼吸等与证据相关的表现，但不会获得对应证据；真实证据之外的灵球永远出现。",
+      "abilities": "复制任意鬼魂的能力、猎杀阈值与速度；额外持续产生虚假灵球（0 证据也存在）；部分被复制特性有例外（如女妖目标选择、魔洛伊诅咒保留、刹耶随机固定年龄、奥班博随机状态）。",
+      "strengths": "能力多变，能用其他鬼魂的行为混淆判断。",
+      "weaknesses": "证据固定为通灵盒、紫外线、刺骨寒温；额外的灵球会暴露它；灵球在 0 证据时仍存在。",
+      "huntThresholdText": "复制所模仿鬼魂的猎杀阈值与速度规则",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "不会固定使用某一阈值：每次模仿某鬼时继承其猎杀阈值、猎杀速度、能力与行为；开局为“空白（模仿自己）”，开门 1 分钟后首次尝试切换，之后每 30 秒–2 分钟切换一次（猎杀/鬼魂事件中不切换）。",
+      "minSpeed": null,
+      "standardSpeed": null,
+      "maxSpeed": null,
+      "baseSpeed": null,
+      "speedSummary": "随当前模仿的鬼魂变化（从 0.4 到 3.71 m/s 皆有可能）；开局空白期为标准 1.70→2.475 m/s。",
+      "speedModifiers": "继承当前模仿鬼魂的移速与猎杀规则（如雾影、亡魂、魔洛伊等）；模仿对象会周期变化，因此同一局可出现不同速度体系。",
+      "lineOfSightAcceleration": "取决于模仿对象（如模仿带视线加速的鬼魂则有，模仿亡魂/界灵/刹耶则无）。",
+      "uniqueBehaviors": "会轮流模仿其他鬼魂的能力、阈值与速度；真实证据是通灵盒+紫外线+刺骨寒温，且永远额外出现灵球（即使 0 证据）；从不复制证据组合。",
+      "investigationTips": "先按证据排除：同时有灵球 + 通灵盒 + 紫外线 + 刺骨寒温（四类表现）时优先拟魂；观察整局是否轮换出现不同鬼的能力；不要仅凭单次像某鬼就定论。",
+      "noEvidenceTips": "0 证据难度下只有拟魂仍会显现额外灵球，可据此识别；否则观察一局内是否出现互斥能力/速度切换（如先多投后传送），并注意它不会复制证据。",
+      "limitedEvidenceTips": "常规三项证据（通灵盒、紫外线、刺骨寒温）均可被隐藏；但灵球会作为额外虚假证据始终出现（即使证据数设为 0）。不要仅凭灵球判定拟魂。",
+      "confusableGhosts": [
+        "魂魄",
+        "幻妖",
+        "女妖",
+        "恶魔",
+        "雾影",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "拟魂的核心是“多能力轮换 + 额外假灵球”；幻妖变形但证据/指纹机制固定；其他任何鬼都不会同时出现第四种灵球证据。",
+      "cautions": "额外灵球不是“第四证据”而是固定特征；它不会复制目标的证据，所以证据组合仍按通灵盒/紫外线/刺骨寒温；能力可能只出现很短，未观察到不代表不是拟魂；女妖/达魇模仿受性别限制。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/The_Mimic",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/the-mimic/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [
+        "灵球"
+      ],
+      "huntThresholds": [
+        {
+          "percent": null,
+          "condition": "随模仿对象改变"
+        }
+      ],
+      "incensePreventionSeconds": null,
+      "summary": "会模仿不同鬼的行为、阈值和速度，另有不占常规证据数的灵球。",
+      "practicalTest": "发现灵球时保留拟魂候选，再检查紫外线、刺骨寒温和通灵盒。",
+      "zeroEvidenceTest": "零证据仍找灵球；多轮追踪互相冲突的典型行为。",
+      "similarGhostEn": "Obake",
+      "caution": "不复制对方的常规证据；同一轮猎杀不会中途换模仿对象。",
+      "speedDescription": "随模仿对象变化，不设固定值",
+      "cardZh": {
+        "name": "拟魂",
+        "evidence": [
+          "通灵盒",
+          "刺骨寒温",
+          "紫外线"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [
+          "灵球"
+        ],
+        "hunt": "随模仿对象变化",
+        "speed": "随模仿对象变化",
+        "incense": "随模仿对象变化",
+        "trait": "模仿其他鬼的能力；自带额外灵球。",
+        "test": "零证据也找灵球，复核紫外线、寒温、通灵盒。",
+        "note": "不复制对方常规证据；同一轮猎杀不换模仿对象。"
+      }
+    },
+    {
+      "id": "the_twins",
+      "nameZh": "孪魂",
+      "nameEn": "The Twins",
+      "aliases": [
+        "双子",
+        "孪魂"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "通灵盒",
+        "刺骨寒温"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "猎杀分慢/快两档（基础 1.5 或 1.9 m/s，各 50%）；经常在同一区域同时出现两处互动（实际只有一个鬼，另一处为能力表现）。",
+      "quickIdentification": "安全测速：同一局猎杀有时偏慢（1.5）、有时明显更快（1.9），且经常两处物品同时互动，倾向孪魂。",
+      "introduction": "被称为“双子”的鬼魂，实际只有一个鬼，但能同时在不同位置制造互动，并在猎杀时随机使用慢速或快速档。",
+      "behaviors": "可同时在两个位置产生互动/投掷（一个主鬼+一个分身互动点）；猎杀前随机决定本局慢速或快速档；快速档会传送到最近一次大范围互动附近开始猎杀；有常规视线加速。",
+      "abilities": "双点互动；每次猎杀 50% 选慢档（1.5 m/s）或快档（1.9 m/s），快档从上次大范围互动点附近起手；两档都有常规视线加速。",
+      "strengths": "能在两个位置同时制造动静，让玩家误以为鬼房转移；快档速度较高。",
+      "weaknesses": "慢档较慢；速度只有 1.5/1.9 两档固定节奏；互动虽有两处但本体仍只有一个。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；猎杀速度在慢/快两档间随机选择（各 50%）。",
+      "minSpeed": 1.5,
+      "standardSpeed": null,
+      "maxSpeed": 3.005,
+      "baseSpeed": 1.5,
+      "speedSummary": "慢档基础 1.5 m/s（视线满速约 2.605）；快档基础 1.9 m/s（视线满速约 3.005）。",
+      "speedModifiers": "每次猎杀随机选择慢（基础 1.5 m/s）或快（基础 1.9 m/s，约 50/50）；快档会在上次大范围互动点附近开始猎杀；两者都有常规视线加速。",
+      "lineOfSightAcceleration": "两档均有标准视线加速：慢档最高约 2.605 m/s，快档最高约 3.005 m/s。",
+      "uniqueBehaviors": "猎杀分慢/快两档（基础 1.5 或 1.9 m/s，各 50%）；经常在同一区域同时出现两处互动（实际只有一个鬼，另一处为能力表现）。",
+      "investigationTips": "多放运动传感器/听双点互动；测速看是否在 1.5 与 1.9 m/s 两档之间切换（含视线加速后的 2.605/3.005）；不要被两处互动骗去多个鬼房。",
+      "noEvidenceTips": "同时多点互动 + 两档速度切换（1.5/1.9 基础）是核心；两档均会正常受视线加速，不是渐进特殊机制。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "魔洛伊",
+        "界灵",
+        "巨灵",
+        "雷魂",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "孪魂是固定两档 1.5/1.9 且每次猎杀随机选档；魔洛伊随理智连续变化；界灵初始 3.0 减速；巨灵固定 2.5 需电闸；雷魂固定 2.5 需设备；孪魂能双点互动。",
+      "cautions": "两档是每次猎杀随机，可能连续多次同一档，短时间未切换不能排除；快档起手位置可能靠近上次互动点；分清“双点互动”不等于两个鬼。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/The_Twins",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/the-twins/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "可在不同距离连续互动，每轮猎杀可能选择不同初始速度。",
+      "practicalTest": "记录接连发生的远近互动，用两处EMF或音频确认。",
+      "zeroEvidenceTest": "连续多轮比较未见玩家时的脚步，寻找偏快与偏慢两档。",
+      "similarGhostEn": "Poltergeist",
+      "caution": "活动曲线拐点不能单独定性；并非两只鬼同时追人。",
+      "speedDescription": "每轮初速约1.5或1.9，之后可视线加速",
+      "cardZh": {
+        "name": "孪魂",
+        "evidence": [
+          "电磁场5级",
+          "刺骨寒温",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "每轮初速约1.5或1.9；可视线加速",
+        "incense": "90秒",
+        "trait": "远近互动接连发生；不同猎杀初速可能不同。",
+        "test": "比较多轮无视线脚步快慢，结合远近互动。",
+        "note": "每轮只有一只鬼追人。"
+      }
+    },
+    {
+      "id": "yurei",
+      "nameZh": "幽灵",
+      "nameEn": "Yurei",
+      "aliases": [
+        "残灵（社区为区分 Spirit 的称呼）",
+        "幽灵"
+      ],
+      "evidence": [
+        "灵球",
+        "刺骨寒温",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "会猛关出口门（可闻咔哒声并大幅扣理智）；猎杀时用门更活跃；会主动关门；被熏香定住约 90 秒不能离开鬼房。",
+      "quickIdentification": "在监控/门口听出口门是否被猛地关上并伴随大幅理智下降；或对鬼房使用熏香，测试它是否长时间（约 90 秒）无法离开鬼房。",
+      "introduction": "从死亡之地归来的复仇之灵，擅长控制门并让玩家理智急剧下降；对熏香有特殊反应。",
+      "behaviors": "可以主动关闭任何门（包括出口门）；猛关出口门会让附近玩家理智一次性大幅下降（约 20%+ 或按版本），并发出明显咔哒声；被熏香命中后约 90 秒内无法离开鬼房（除非强制现形/事件等）。",
+      "abilities": "双动门：先完全关闭一扇门，再随机触发一次咔哒声/额外动作；猛关出口门大量扣理智；熏香限制其 90 秒不得离开鬼房；猎杀中更常使用门。",
+      "strengths": "能瞬间大幅消耗附近玩家理智；猎杀时对门的使用更活跃，可干扰走位。",
+      "weaknesses": "被熏香命中后约 90 秒无法离开鬼房，利于定位；门的异常可作为识别线索。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "会猛关出口门（可闻咔哒声并大幅扣理智）；猎杀时用门更活跃；会主动关门；被熏香定住约 90 秒不能离开鬼房。",
+      "investigationTips": "优先用熏香测试鬼房：若它长时间离不开鬼房，倾向幽灵；同时监听出口门是否自己猛关并伴随理智急降。",
+      "noEvidenceTips": "在鬼房/出口门附近放运动传感器或监听：出口门自己猛关+理智骤降是强特征；熏香后它约 90 秒不出鬼房也很有力；普通关门声需排除其他鬼。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "梦魇",
+        "怨灵",
+        "魅影",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "梦魇只开关普通灯，超自然关灯；怨灵与火焰相关；魅影传送/不留足迹；幽灵专门猛关出口门+熏香 90 秒困房。",
+      "cautions": "幽灵仍可能有普通开关门动作；熏香位移限制有例外（如猎杀/特殊事件），需看实际；别把普通风吹门/其他鬼互动误认。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Yurei",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/yurei/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "特殊关门可使附近玩家掉理智，熏香可暂时限制游荡。",
+      "practicalTest": "把常活动区房门打开，观察完全合门、EMF与理智变化是否同步。",
+      "zeroEvidenceTest": "排除猎杀及灵异事件，关注入口门异常关闭。",
+      "similarGhostEn": "Mare",
+      "caution": "普通门互动不够定性；特殊关门可影响约7.5米内玩家约15点理智。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "幽灵",
+        "evidence": [
+          "刺骨寒温",
+          "点阵投影仪",
+          "灵球"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "特殊关门可扣约15点理智；熏香限制游荡。",
+        "test": "留意关门、理智突降及入口门异常关闭。",
+        "note": "普通关门或灵异事件不能确认。"
+      }
+    },
+    {
+      "id": "aswang",
+      "nameZh": "阿斯旺",
+      "nameEn": "Aswang",
+      "aliases": [
+        "吸血狼人（社区俗称）",
+        "阿斯旺"
+      ],
+      "evidence": [
+        "刺骨寒温",
+        "灵异书写",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "基础 1.53 m/s 但视线加速最快（约 8.67 秒到 2.53 m/s）；猎杀可 0 秒宽限；追到官方躲藏点内玩家会立刻结束猎杀，并在下次猎杀开局直奔该躲点。",
+      "quickIdentification": "观察持续视线追逐：起步略慢但很快加速到 2.53 m/s；若它发现你躲进官躲点后立刻结束猎杀，下一轮又直奔该躲点，倾向阿斯旺。",
+      "introduction": "兼具吸血怪物传说的鬼魂，基础速度略慢，却有全游戏最快的视线加速，并会针对玩家藏身点。",
+      "behaviors": "偏好直线追逐而非搜索躲藏点；猎杀可跳过宽限期；发现玩家躲在官方躲藏点时会结束猎杀并在下一次猎杀开局直接设置路径点前往该躲点。",
+      "abilities": "快速视线加速（约 +0.075×基础速度/秒，约 8.67 秒达到 2.53 m/s）；概率零宽限猎杀；官躲点内玩家会触发结束猎杀并留下下次猎杀路径点。",
+      "strengths": "全游戏最快视线加速；可零宽限直接开猎；躲藏点甩掉后下一轮会被优先针对。",
+      "weaknesses": "基础速度仅 1.53 m/s，低于普通鬼；无法杀死官方躲藏点内的玩家；不积极搜索躲藏点。",
+      "huntThresholdText": "50%（Wiki 未列出特殊阈值，按标准处理）",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "Wiki 猎杀段落未列出特殊阈值，按标准 50% 处理；特殊点在于可零宽限直接猎杀。",
+      "minSpeed": 1.53,
+      "standardSpeed": 1.53,
+      "maxSpeed": 2.53,
+      "baseSpeed": 1.53,
+      "speedSummary": "基础 1.53 m/s；视线加速约 8.67 秒达到最高 2.53 m/s。",
+      "speedModifiers": "基础 1.53 m/s；有全游戏最快的视线加速（每秒 +0.075×基础速度），约 8.67 秒达到 2.53 m/s 上限。",
+      "lineOfSightAcceleration": "最快视线加速：每秒 +0.075×基础速度（约0.115 m/s²），约 8.67 秒达到 2.53 m/s 上限。",
+      "uniqueBehaviors": "基础 1.53 m/s 但视线加速最快（约 8.67 秒到 2.53 m/s）；猎杀可 0 秒宽限；追到官方躲藏点内玩家会立刻结束猎杀，并在下次猎杀开局直奔该躲点。",
+      "investigationTips": "安全观察加速曲线：持续视线下快速到 2.53 m/s；若利用官躲点脱身，下一轮猎杀前要换位置；别把它的慢起步误判为慢鬼。",
+      "noEvidenceTips": "核心是加速曲线与官躲点反应：持续视线下比普通鬼更快到最高速；被官躲点打断后下轮直奔该点；0 秒宽限也是线索（概率）。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "界灵",
+        "加鲁",
+        "亡魂",
+        "雾影",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "界灵/寒魔/刹耶无视线加速；亡魂是 1.0↔3.0 两极；雾影越近越慢；加鲁 1.36/1.7/1.955；阿斯旺是 1.53 基础+最快加速并针对官躲点。",
+      "cautions": "官躲点必须是当前难度未被封锁的官方躲藏点；零宽限猎杀不是每轮必出；Wiki 当前页面未明确列出其猎杀阈值，按标准 50% 暂记（部分核实）。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Aswang",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmophobia.wattle.wiki/wiki/Aswang",
+        "https://www.phasmopedia.com/en/ghosts/aswang/"
+      ],
+      "verificationStatus": "部分核实",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "起步略慢，建立视线后加速很快；与正式藏身点有特殊互动。",
+      "practicalTest": "从重复路线的录像比较初始速度和持续追击约9秒后的速度。",
+      "zeroEvidenceTest": "若被发现在合规藏点后猎杀提前结束，下一轮不要复用原藏点。",
+      "similarGhostEn": "Revenant",
+      "caution": "普通家具背后不一定是正式藏点，不要主动送死测试。",
+      "speedDescription": "起步1.53，持续视线约8.7秒达到2.53",
+      "cardZh": {
+        "name": "阿斯旺",
+        "evidence": [
+          "鬼魂笔迹",
+          "点阵投影仪",
+          "刺骨寒温"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "初速1.53；持续视线约8.7秒达2.53",
+        "incense": "90秒",
+        "trait": "起步略慢，追击加速很快；藏身点有特殊互动。",
+        "test": "观察持续追击前后脚步节奏。",
+        "note": "若正式藏点被发现后猎杀提前结束，下轮换藏点。"
+      }
+    },
+    {
+      "id": "dayan",
+      "nameZh": "达魇",
+      "nameEn": "Dayan",
+      "aliases": [
+        "达彦（音译）",
+        "达扬（音译）",
+        "达彦",
+        "达魇"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "灵球",
+        "通灵盒"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "根据 10 米内最近玩家的状态改阈值与速度：静止→45%/1.2 m/s；行走→65%/2.25 m/s；只出女性名字与模型。",
+      "quickIdentification": "在安全前提下切换静止/行走：若你站着不动时它明显变慢（1.2）且更晚猎杀，而走动时更快（2.25）且更早猎杀，倾向达魇；男性名字/模型可直接排除。",
+      "introduction": "会因附近玩家动作而改变的鬼魂：靠近时对静止目标更迟缓、对行走目标更凶猛。",
+      "behaviors": "当 10 米内有玩家时按最近一名玩家的移动状态进入对应模式；只使用女性名字与模型；无人在 10 米内时恢复普通规则并保留后台视线加速。",
+      "abilities": "近距离静止/行走修正（阈值 45%/65%，固定速度 1.2/2.25 m/s）；10 米内无人时用标准规则；仅女性名字/模型。",
+      "strengths": "附近玩家行走时阈值升至 65%，速度 2.25 m/s，更具攻击性。",
+      "weaknesses": "附近玩家静止时阈值降至 45%、速度仅 1.2 m/s；只能出女性名字/模型。",
+      "huntThresholdText": "10 米内无人 50%；最近玩家静止 45%；最近玩家行走 65%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "当有玩家在 10 米内时按最近玩家状态修正：静止 → 阈值 45%、固定速度 1.2 m/s；行走 → 阈值 65%、固定速度 2.25 m/s；10 米内无人时恢复标准阈值 50% 与标准速度/视线加速规则。",
+      "minSpeed": 1.2,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "10 米内最近玩家静止：1.2 m/s 固定；行走：2.25 m/s 固定；无人靠近：标准 1.70→2.475 m/s。",
+      "speedModifiers": "按 10 米内最近玩家动作切换：静止固定 1.2 m/s（阈值 45%），行走固定 2.25 m/s（阈值 65%）；10 米内无人时按标准速度规则并结算后台累计的视线加速。",
+      "lineOfSightAcceleration": "10 米内有人时按静止/行走固定速度，视线加速在后台累积；离开 10 米范围后才补结算标准视线加速。",
+      "uniqueBehaviors": "根据 10 米内最近玩家的状态改阈值与速度：静止→45%/1.2 m/s；行走→65%/2.25 m/s；只出女性名字与模型。",
+      "investigationTips": "用“站立不动/缓慢走动”做对比测试（注意保持安全）：观察猎杀频率与速度是否在 1.2 与 2.25 m/s 间切换；再看性别排除。",
+      "noEvidenceTips": "在安全区域让最近玩家保持静止：若它明显慢且阈值低，你一起身走动它又变快/更早猎杀，支持达魇；男性名字/模型可直接排除。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "寒魔",
+        "梦魇",
+        "加鲁",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "寒魔按房间温度在 1.4–2.7 m/s；梦魇按灯光 60/40；加鲁按防御道具使用在 1.36/1.7/1.955 间切换；达魇按 10 米内最近玩家静止/行走在 1.2/2.25 间切换且女性限定。",
+      "cautions": "多人时只看 10 米内最近的一名玩家状态；10 米按游戏空间判定（同层为主）；阈值变化是动态的，不要用单一瞬间下结论；只出女性名字/模型。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Dayan",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/dayan/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "10米内无人"
+        },
+        {
+          "percent": 65,
+          "condition": "10米内最近玩家移动"
+        },
+        {
+          "percent": 45,
+          "condition": "10米内最近玩家静止"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "近距离由最近玩家的移动状态决定速度与起猎门槛。",
+      "practicalTest": "比较最近玩家走动与静止时的脚步变化，队友保持距离。",
+      "zeroEvidenceTest": "隔墙且没有视线时改变移动状态，听节奏是否同步切换。",
+      "similarGhostEn": "Kormos",
+      "caution": "附近队友或楼上楼下的玩家可能成为实际判定对象。",
+      "speedDescription": "10米内最近目标静止1.2，移动2.25；范围外恢复常规",
+      "cardZh": {
+        "name": "达彦",
+        "evidence": [
+          "电磁场5级",
+          "灵球",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "10米内移动65%、静止45%；无人50%",
+        "speed": "10米内最近玩家静止1.2、移动2.25；范围外常规",
+        "incense": "90秒",
+        "trait": "速度受最近玩家移动状态影响。",
+        "test": "无视线隔墙走停，听脚步是否同步变化。",
+        "note": "其他队友可能才是最近玩家。"
+      }
+    },
+    {
+      "id": "deildegast",
+      "nameZh": "界灵",
+      "nameEn": "Deildegast",
+      "aliases": [
+        "戴尔德加斯特（音译）",
+        "地界灵",
+        "界灵"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "灵异书写",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "初始 3.0 m/s 极快且无视线加速；物件被互动越多越慢（每种 -0.1 m/s，最低 0.4）；猎杀结束/十字架烧毁后重置。",
+      "quickIdentification": "猎杀前尽量与多种不同物件互动（开关灯、水龙头、可投物等），观察猎杀时速度是否从 3.0 明显降至易于绕行；猎杀后计数重置，下轮需重新互动。",
+      "introduction": "因生前挪动界石而受罚的鬼魂，开局极快，但会因场景物件被移动/互动而不断变慢。",
+      "behaviors": "与门/灯开关互动概率明显偏低（约 10% 而非 25%）；与普通道具互动有约 85% 成功率（失败则回鬼房状态）；开局“门初始开启数量”难度参数降低一档。",
+      "abilities": "物件计数减速：每种被玩家（含死亡玩家）互动或拾取的不同场景物件使固定速度 -0.1 m/s，下限 0.4 m/s；猎杀结束或十字架烧毁重置为 3.0 m/s；无视线加速。",
+      "strengths": "开局 3.0 m/s，远高于普通鬼，且不需要视线就能保持高速。",
+      "weaknesses": "与场景物件互动越多越慢，死亡玩家也能帮忙减速；不免疫十字架/熏香；门/开关互动少，较容易漏掉线索。",
+      "huntThresholdText": "50%（Wiki 猎杀段未列出特殊阈值，按标准处理）",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "Wiki 猎杀段落未列出特殊阈值，按标准 50% 处理；特殊机制为按物件互动次数固定减速。",
+      "minSpeed": 0.4,
+      "standardSpeed": 3.0,
+      "maxSpeed": 3.0,
+      "baseSpeed": 3.0,
+      "speedSummary": "初始固定 3.0 m/s；每有 1 个不同场景物件被玩家（含死亡玩家）互动/拾取，固定减速 0.1 m/s，最低 0.4 m/s；无视线加速。",
+      "speedModifiers": "猎杀外/互动或拾取不同的场景物件（投掷物、灯开关、电闸、水龙头等；不含诅咒道具、门、装备）时，每种首次互动物件令速度 -0.1 m/s，最低 0.4 m/s（约 26 件触底）；猎杀结束或十字架烧毁后恢复 3.0 m/s；死亡玩家互动也计数。",
+      "lineOfSightAcceleration": "无视线加速；速度只由被互动过的不同物件数量决定。",
+      "uniqueBehaviors": "初始 3.0 m/s 极快且无视线加速；物件被互动越多越慢（每种 -0.1 m/s，最低 0.4）；猎杀结束/十字架烧毁后重置。",
+      "investigationTips": "主动“喂”物件：猎杀前让活人/死人触碰约 15 种不同物件（目标把速度降到 2.1 m/s 以下），再测速；注意避免用诅咒道具/门/装备凑数，它们不计。",
+      "noEvidenceTips": "本局无法直接清空计数，但可在猎杀前大量互动不同物件并测速：若从 3.0 降至明显更慢且每轮猎杀后重置，倾向界灵；门/开关互动异常少是辅助。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "刹耶",
+        "奥班博",
+        "雾影",
+        "阿斯旺",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "刹耶随年龄变慢且阈值/速度连续变化但无 3.0 开局；奥班博两态来回切换且有视线加速；雾影按距离 3.0↔0.4；界灵是固定 3.0 起、按互动物件数单调减速、猎杀后重置、无视线加速。",
+      "cautions": "诅咒道具、门、装备不计入减速；不同物件只算第一次；猎杀结束或十字架烧毁会重置；Wiki 当前页面未明确列出猎杀阈值，按 50% 暂记（部分核实）。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Deildegast",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmophobia.wattle.wiki/wiki/Deildegast",
+        "https://www.phasmopedia.com/en/ghosts/deildegast/"
+      ],
+      "verificationStatus": "部分核实",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "每个不同的有效场景物件可使下一次猎杀减速，同一物件重复操作不累计。",
+      "practicalTest": "在两次普通猎杀间操作多件不同物品、灯开关或水龙头，比较起步速度。",
+      "zeroEvidenceTest": "记录交互件数与定速脚步，猎杀结束或十字架消耗后重新累计。",
+      "similarGhostEn": "Thaye",
+      "caution": "门、调查装备及诅咒物不计；与刹耶不同，减速可被重置。",
+      "speedDescription": "起步3，每件不同有效物品减0.1，最低0.4，猎杀中定速",
+      "cardZh": {
+        "name": "界灵",
+        "evidence": [
+          "电磁场5级",
+          "鬼魂笔迹",
+          "点阵投影仪"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "3.0起步；每件不同有效物件减0.1；最低0.4",
+        "incense": "90秒",
+        "trait": "操作不同有效物件可使下次猎杀变慢，猎杀中定速。",
+        "test": "猎杀间操作不同灯开关、水龙头等，比较初速。",
+        "note": "同一物件不重复计数；猎杀结束或十字架消耗后重计。"
+      }
+    },
+    {
+      "id": "gallu",
+      "nameZh": "加鲁",
+      "nameEn": "Gallu",
+      "aliases": [
+        "伽卢（音译）",
+        "加鲁"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "紫外线",
+        "通灵盒"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "使用十字架/熏香/盐等防御道具会激怒成狂暴（阈值 60%、更快、十字架范围变小、熏香时间短、盐无效）；狂暴猎杀结束后虚弱（阈值 40%、更慢、持续更久、熏香/盐更有效）。",
+      "quickIdentification": "在安全时用防御道具（最好盐或十字架）：若之后更容易猎杀/变快（狂暴），且下一轮猎杀结束后明显变慢/容易被熏香拖住（虚弱），倾向加鲁。",
+      "introduction": "会因玩家使用防御装备而愤怒变强的鬼魂；狂暴猎杀后又会虚弱，形成普通/狂暴/虚弱三态循环。",
+      "behaviors": "普通→狂暴/虚弱→普通：十字架烧毁后立刻切换；猎杀中被熏香致盲结束时立刻切；猎杀外被熏香影响后约 2–6 秒切换（无历史时 2 秒）；踩盐后普通约 2 秒/虚弱约 3 秒后切换；狂暴中不扰动盐堆，虚弱中踩盐可留最多 6 个足迹（3 秒）。",
+      "abilities": "三态切换（普通/狂暴/虚弱）及对应阈值、速度、十字架范围、熏香持续时间与盐抗性差异；防御装备会催化其进入狂暴。",
+      "strengths": "狂暴状态阈值 60%、基础速度 1.955 m/s；虚弱状态获得更强防御抗性。",
+      "weaknesses": "狂暴猎杀后强制进入虚弱（阈值 40%、基础 1.36 m/s、熏香 6 秒、盐更有效）；状态切换可被玩家利用。",
+      "huntThresholdText": "普通 50%；狂暴 60%；虚弱 40%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "三态切换：普通（50%）、狂暴（60%，基础 1.955 m/s，熏香致盲 4 秒，十字架有效范围 -2 米，踩盐不减速）、虚弱（40%，基础 1.36 m/s，熏香 6 秒，十字架 +1 米，三级盐减速 3 秒）。",
+      "minSpeed": 1.36,
+      "standardSpeed": 1.7,
+      "maxSpeed": null,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础速度：普通 1.70 m/s、狂暴 1.955 m/s、虚弱 1.36 m/s；Wiki 未列额外视线加速规则（按常规基础速度机制，待实机复核）。",
+      "speedModifiers": "使用防御装备触发普通→狂暴；狂暴中猎杀结束立刻进入虚弱；虚弱/狂暴后回到普通（时间依十字架/熏香/盐触发，详见行为）。",
+      "lineOfSightAcceleration": "Wiki 未单独说明特殊视线加速；按常规基础速度机制处理（待实机复核）。",
+      "uniqueBehaviors": "使用十字架/熏香/盐等防御道具会激怒成狂暴（阈值 60%、更快、十字架范围变小、熏香时间短、盐无效）；狂暴猎杀结束后虚弱（阈值 40%、更慢、持续更久、熏香/盐更有效）。",
+      "investigationTips": "用低风险防御道具（盐/十字架）触发并观察状态变化；记录阈值/速度：狂暴明显更快且 60% 即猎杀，猎杀结束后变慢易拖；别在狂暴时硬遛。",
+      "noEvidenceTips": "利用盐/十字架/熏香测试状态循环：防御道具使用后更早猎杀/更快（狂暴），狂暴猎杀结束后又变慢且熏香/盐控制时间变长（虚弱）。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "恶魔",
+        "梦魇",
+        "巨灵",
+        "达魇",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "恶魔恒定 70% 不随防御道具变；梦魇按灯；巨灵/达魇按环境；加鲁由防御道具使用触发三态循环，阈值/速度/十字架范围/熏香/盐效果同步变化。",
+      "cautions": "状态切换由十字架烧毁、熏香/盐结束触发，并非永久狂暴；狂暴时踩盐不减速，虚弱时盐更有效；Wiki 未列独立视线加速规则，相关速度上限暂不填（部分核实）。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Gallu",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/gallu/"
+      ],
+      "verificationStatus": "部分核实",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常态"
+        },
+        {
+          "percent": 60,
+          "condition": "愤怒"
+        },
+        {
+          "percent": 40,
+          "condition": "虚弱"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "防护道具会影响状态，愤怒时更快且可能忽略盐，猎杀后可能转虚弱。",
+      "practicalTest": "记录十字架消耗、熏香和踩盐前后的速度，关注防护范围变化。",
+      "zeroEvidenceTest": "对比激怒后与下一轮的步速，结合盐和十字架反应。",
+      "similarGhostEn": "Wraith",
+      "caution": "单次不踩盐不能直接判魅影，先查是否刚使用防护物品。",
+      "speedDescription": "常态1.7，愤怒1.955，虚弱1.36，均为起步速度",
+      "cardZh": {
+        "name": "加鲁",
+        "evidence": [
+          "电磁场5级",
+          "紫外线",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "常态50%；愤怒60%；虚弱40%",
+        "speed": "常态1.7；愤怒1.955；虚弱1.36（初速）",
+        "incense": "90秒",
+        "trait": "防护道具影响状态；愤怒时更快且可能不踩盐。",
+        "test": "记录熏香、十字架、盐后的起猎与速度变化。",
+        "note": "不踩盐不能直接判定魅影。"
+      }
+    },
+    {
+      "id": "kormos",
+      "nameZh": "盲灵",
+      "nameEn": "Kormos",
+      "aliases": [
+        "科尔莫斯（音译）",
+        "盲灵"
+      ],
+      "evidence": [
+        "灵球",
+        "通灵盒",
+        "紫外线"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "几乎看不见，靠听觉/脚步探测玩家；无视线追点时速度 ×1.3，冲刺靠近会使它阈值升到 70%；可见范围极短（约 5 米内无遮挡），贴脸击杀距离更短。",
+      "quickIdentification": "猎杀时蹲行/静步并避免在它同房冲刺：若它常找不到你、只有你冲刺或靠近时才被追，倾向盲灵；同房内冲刺后观察它是否更容易猎杀（70%）。",
+      "introduction": "“看不见的那一位”：视觉极差，但靠异常灵敏的脚步声与近距离感知追踪玩家，冲刺会激怒它。",
+      "behaviors": "不会远距离看见玩家，基本只靠声音、电子设备与 5 米内无遮挡的近距离视觉；每 5–10 秒重新更新探测路径点（无视线时 ×1.3 移速）；击杀范围略近（0.5 米内立即、0.6 米内约 1 秒延迟）；不会做雾化/追逐类鬼魂事件。",
+      "abilities": "增强听觉：能探测 10 米内（按脚步/冲刺等）的玩家脚步声；玩家同房冲刺使阈值 50%→70%；无视线移动至探测点时速度 ×1.3；常规视觉仅约 5 米内有效。",
+      "strengths": "无视线时移速 ×1.3，冲刺可提高其猎杀阈值；靠声音追踪，冲刺/跑动容易暴露自己。",
+      "weaknesses": "几乎看不见静止或远处的玩家；近战击杀距离略短；蹲行/静步可减少被探测；雾化与追逐类事件不会出现。",
+      "huntThresholdText": "50%；有玩家在附近冲刺时 70%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "默认 50%；若玩家在鬼同房内冲刺（猎杀外），阈值临时提高到 70%。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 3.65,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；无视线加速；无视线前往探测路径点时速度 ×1.3，叠加近距离视线累积可极高（约 3.65 m/s）。",
+      "speedModifiers": "默认没有视线感知（除非玩家在 5 米内无遮挡移动）；前往探测路径点且无视线时当前速度 ×1.3；仍有常规基础速度与近距视线加速的叠加。",
+      "lineOfSightAcceleration": "平时无远距离视线（仅玩家在 5 米内且无遮挡才可建立视线）；无视线且前往探测点时 ×1.3；叠加近距视线可到约 3.65 m/s。",
+      "uniqueBehaviors": "几乎看不见，靠听觉/脚步探测玩家；无视线追点时速度 ×1.3，冲刺靠近会使它阈值升到 70%；可见范围极短（约 5 米内无遮挡），贴脸击杀距离更短。",
+      "investigationTips": "猎杀时尽量蹲行、少在同房冲刺；若鬼经常从你发声/移动位置才找来、且贴脸后不如普通鬼致命，倾向盲灵；同房冲刺测试阈值 70%。",
+      "noEvidenceTips": "与它保持距离并静步：若它明显盲目、需要靠近/听声音才追到，支持盲灵；也可在它同房时冲刺，观察阈值是否升到 70%；它不会做雾化/追逐事件。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。另：盲灵无强制保留证据。",
+      "confusableGhosts": [
+        "鬼婴",
+        "妖灵",
+        "暗影",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "鬼婴是声音可闻范围变短但视觉正常；盲灵是视觉极弱、靠声音/脚步并冲刺激怒；暗影有人同房就完全压制；拟魂可复制盲灵行为但会切换。",
+      "cautions": "冲刺提升阈值是指玩家在猎杀外同房冲刺时；它仍可能靠碰撞/近距离追上；别在它附近冲刺；无证据模式下难度高，适合用静步和距离控制。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Kormos",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/kormos/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "普通"
+        },
+        {
+          "percent": 70,
+          "condition": "玩家同房冲刺"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "通过声音和近距离移动锁定玩家；同房冲刺提高猎杀风险。",
+      "practicalTest": "比较同层脚步与未移动目标引发的追踪差异。",
+      "zeroEvidenceTest": "观察冲刺、步行或蹲走的引导效果，近距离无遮挡移动可能被锁定。",
+      "similarGhostEn": "Yokai",
+      "caution": "安静不代表免死；贴身碰撞和已锁定追逐仍危险。",
+      "speedDescription": "起步1.7，循声未锁定时约乘1.3，近距离锁定后可加速",
+      "cardZh": {
+        "name": "盲灵",
+        "evidence": [
+          "灵球",
+          "通灵盒",
+          "紫外线"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "常规50%；同房冲刺70%",
+        "speed": "初速1.7；循声未锁定时约2.21；锁定后可加速",
+        "incense": "90秒",
+        "trait": "依靠声音及近距离移动锁定玩家。",
+        "test": "比较同层走、跑、蹲和静止时的追踪差异。",
+        "note": "安静静止也不保证安全。"
+      }
+    },
+    {
+      "id": "demon",
+      "nameZh": "恶魔",
+      "nameEn": "Demon",
+      "aliases": [
+        "恶魔（Demon）",
+        "恶魔"
+      ],
+      "evidence": [
+        "刺骨寒温",
+        "紫外线",
+        "灵异书写"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "70% 常规猎杀阈值 + 极低概率无视理智直接猎杀；熏香压制时间更短；十字架有效范围比显示大 50%。",
+      "quickIdentification": "平均理智在 50%–70% 以上仍常规猎杀，或熏香后约 60 秒就再次猎杀，优先考虑恶魔；再测试十字架是否提前烧毁（范围 +50%）。",
+      "introduction": "极具攻击性的鬼魂，常规猎杀门槛远高于其他鬼，并且有极小概率无视理智直接开猎。",
+      "behaviors": "常规猎杀阈值 70%；十字架有效范围比放置指示大 50%；熏香阻止猎杀的持续时间更短（约 60 秒）；‘能力猎杀’触发频率低，需与常规猎杀区分。",
+      "abilities": "能力猎杀：约每 300 秒判定一次，成功率随平均理智降低而上升，在 100% 理智时也有小概率触发；熏香阻止时间约 60 秒；十字架范围 +50%。",
+      "strengths": "70% 常规阈值；能力猎杀可在任意理智触发；熏香效果减弱。",
+      "weaknesses": "十字架有效范围比显示大 50%，更容易被十字架阻挡；能力猎杀触发率不高。",
+      "huntThresholdText": "常规 70%；特殊能力可在任意理智极低概率触发",
+      "huntSanityThreshold": 70,
+      "specialHuntConditions": "常规猎杀阈值 70%（高于普通 50%）；另有独立的“能力猎杀”，可在任意平均理智（包括 0% 附近）以低概率触发，不受常规阈值/冷却完全限制；熏香阻止时间更短。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "70% 常规猎杀阈值 + 极低概率无视理智直接猎杀；熏香压制时间更短；十字架有效范围比显示大 50%。",
+      "investigationTips": "先看理智：>50% 甚至 >70% 仍常规猎杀是强线索（排除拟魂/其他高阈值鬼）；在安全处放十字架，若比指示范围更早烧毁支持恶魔；熏香后约 1 分钟就恢复猎杀也支持。",
+      "noEvidenceTips": "优先观察高理智猎杀（>70% 极强）；其次用十字架测范围（显示外约 +50% 即烧毁）；熏香压制约 60 秒就失效也是特征。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。",
+      "confusableGhosts": [
+        "拟魂",
+        "梦魇",
+        "妖怪",
+        "刹耶",
+        "怨灵",
+        "加鲁"
+      ],
+      "differencesFromSimilar": "恶魔常规 70% 恒定且有任意理智能力猎杀；梦魇按灯最高 60%；妖怪同房说话 80%；刹耶开局 75% 但会快速变弱；加鲁狂暴 60%；怨灵 60/40；拟魂可模仿恶魔但会切换能力。",
+      "cautions": "能力猎杀概率低，1–2 次高理智猎杀不能排除拟魂/其他鬼；熏香仍能阻止常规猎杀（但时间短）；测试十字架范围时注意安全。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Demon",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/demon/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 70,
+          "condition": "普通"
+        },
+        {
+          "percent": 100,
+          "condition": "特殊能力可无视理智"
+        }
+      ],
+      "incensePreventionSeconds": 60,
+      "summary": "特殊能力可绕过常规理智门槛，十字架作用半径扩大50%。",
+      "practicalTest": "成功熏香后计时，60至90秒内的正常猎杀值得重点排查。",
+      "zeroEvidenceTest": "记录相邻普通猎杀的间隔，常规冷却约20秒，通常鬼种约25秒。",
+      "similarGhostEn": "Thaye",
+      "caution": "诅咒猎杀不适用；高理智起猎也要考虑其他触发条件。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "恶魔",
+        "evidence": [
+          "紫外线",
+          "鬼魂笔迹",
+          "刺骨寒温"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "常规70%；特殊可无视理智",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "60秒",
+        "trait": "早猎；十字架作用半径增大50%。",
+        "test": "成功熏香后计时，60～90秒再起常规猎杀是强线索。",
+        "note": "诅咒猎杀不适用；勿仅凭早猎确认。"
+      }
+    },
+    {
+      "id": "deogen",
+      "nameZh": "雾影",
+      "nameEn": "Deogen",
+      "aliases": [
+        "雾影（Deogen）",
+        "雾影"
+      ],
+      "evidence": [
+        "通灵盒",
+        "灵异书写",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [
+        "通灵盒"
+      ],
+      "coreTraits": "全图追踪玩家；远处极快（最高 3.0 m/s）、贴脸极慢（0.4 m/s）；呼吸声沉重；通灵盒强制保留。",
+      "quickIdentification": "让它追近：若它从远处径直冲来（无视躲藏处），贴近后突然变得极慢、几乎杀不到人，基本可定雾影；听沉重呼吸辅助。",
+      "introduction": "永远知道玩家在哪里的鬼魂，远距离冲刺极快，但一旦贴近就骤降到几乎最慢。",
+      "behaviors": "猎杀时始终朝玩家位置寻路，不受常规视线丢失影响；会直奔躲藏处找到玩家；呼吸声比其他鬼更明显；贴近后速度骤降到 0.4 m/s，容易被绕圈。",
+      "abilities": "按路径距离变速（最高 3.0 m/s、最低 0.4 m/s，无视线加速）；始终感知玩家位置；被熏香致盲时按 0.4 m/s（特定难度 1.6 m/s）移动。",
+      "strengths": "永远知道玩家位置；远距离冲刺可达 3.0 m/s，躲在远处也会被直奔。",
+      "weaknesses": "贴近后仅 0.4 m/s，几乎无法杀死绕行的玩家；可引诱它靠近再绕圈或保持距离。",
+      "huntThresholdText": "40%",
+      "huntSanityThreshold": 40,
+      "specialHuntConditions": "常规猎杀阈值 40%（低于普通 50%）；无其他阈值条件。",
+      "minSpeed": 0.4,
+      "standardSpeed": null,
+      "maxSpeed": 3.0,
+      "baseSpeed": 0.4,
+      "speedSummary": "按到目标玩家的路径距离：>5.32 米 3.0 m/s；<2.42 米 0.4 m/s；中间按 0.15×2^(距离-1) 连续变化；无视线加速。",
+      "speedModifiers": "猎杀速度由路径距离决定：0.15×2^(路径距离-1)，上限 3.0 m/s（>5.32 m）、下限 0.4 m/s（<2.42 m）；被熏香致盲时 0.4 m/s（125%/150% 鬼速难度为 1.6 m/s）。",
+      "lineOfSightAcceleration": "无视线加速；始终知道玩家位置并直接沿路径追踪。",
+      "uniqueBehaviors": "全图追踪玩家；远处极快（最高 3.0 m/s）、贴脸极慢（0.4 m/s）；呼吸声沉重；通灵盒强制保留。",
+      "investigationTips": "听到沉重呼吸且鬼直奔你时不要往远处直线跑；找开阔处绕它，等它靠近后速度降到 0.4 m/s 即可确认并安全周旋。",
+      "noEvidenceTips": "最安全的是在可绕行区域主动让它接近：观察 3.0 m/s 远程冲刺与贴脸 0.4 m/s 的极端落差；它始终知道你在哪（不会在躲藏处外迷路）。",
+      "limitedEvidenceTips": "强制保留：通灵盒。噩梦（2 证据）/疯狂（1 证据）及自定义 1–2 证据时该证据不会被隐藏；其余证据仍可能被隐藏。",
+      "confusableGhosts": [
+        "亡魂",
+        "界灵",
+        "魔洛伊",
+        "孪魂",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "亡魂是未发现 1.0、发现后 3.0；界灵初始 3.0 按物件减速；雾影是距离越近越慢、贴脸 0.4，且无视线加速；魔洛伊按理智；孪魂固定两档。",
+      "cautions": "贴脸 0.4 m/s 仍可能堵住你造成击杀，不要贴墙；熏香致盲时速度按难度固定；通灵盒在噩梦/疯狂强制保留。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Deogen",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/deogen/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 40,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "知道玩家所在位置，远处高速，接近玩家后大幅减速。",
+      "practicalTest": "近距离通灵盒可能出现特殊喘息声，未听见不能排除。",
+      "zeroEvidenceTest": "预留可绕行路线，观察贴近时是否极慢，不能依赖封闭躲点。",
+      "similarGhostEn": "Revenant",
+      "caution": "不要为了测试主动逼入死角；近距离仍有致死风险。",
+      "speedDescription": "按追踪路径距离变化，超过5.3米约3，近于2.4米约0.4",
+      "cardZh": {
+        "name": "雾影",
+        "evidence": [
+          "鬼魂笔迹",
+          "点阵投影仪",
+          "通灵盒"
+        ],
+        "forcedEvidence": [
+          "通灵盒"
+        ],
+        "additionalEvidence": [],
+        "hunt": "40%",
+        "speed": "路径距离大于5.3米约3.0；小于2.4米约0.4",
+        "incense": "90秒",
+        "trait": "知道玩家位置；远处极快，近身极慢。",
+        "test": "留好绕行路线；近距离通灵盒可能有特殊喘息。",
+        "note": "躲藏无效，不能被逼进死角。"
+      }
+    },
+    {
+      "id": "goryo",
+      "nameZh": "御灵",
+      "nameEn": "Goryo",
+      "aliases": [
+        "御灵"
+      ],
+      "evidence": [
+        "EMF 5级",
+        "紫外线",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [
+        "D.O.T.S.投影仪"
+      ],
+      "coreTraits": "D.O.T.S. 投影只在房间无人时出现，且只能通过摄像机/监控看到；不会远离鬼房或更换鬼房；DOTS 必出。",
+      "quickIdentification": "在鬼房放 D.O.T.S. 并用摄像机在房外/监控观察：若只有在没人时才在镜头里看到投影，且鬼长期不离开鬼房，倾向御灵。",
+      "introduction": "不会远离自己房间的御灵，只有通过摄像机才能看到它在 D.O.T.S. 中的身影。",
+      "behaviors": "几乎只在鬼房附近活动，不能进行远距离游荡或更换鬼房；D.O.T.S. 状态仅在房间内没有玩家时出现，并且必须通过摄像机/监控画面才能看到；有标准速度。",
+      "abilities": "玩家同房时无法进入 D.O.T.S. 状态；D.O.T.S. 影像只能通过摄像机或监控看到（肉眼/夜视仪不可见）；不会换鬼房/远游。",
+      "strengths": "通常集中在鬼房附近，便于通过 D.O.T.S. 确认；没有特殊速度/攻击强化。",
+      "weaknesses": "D.O.T.S. 只能由摄像机在无人房间拍到，现场肉眼看不到；不会离开鬼房，可据此缩小范围。",
+      "huntThresholdText": "50%",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；平均理智不超过 50% 且满足常规冷却/条件时即可尝试猎杀。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "D.O.T.S. 投影只在房间无人时出现，且只能通过摄像机/监控看到；不会远离鬼房或更换鬼房；DOTS 必出。",
+      "investigationTips": "把 D.O.T.S. 放在鬼房并连监控/摄像机，所有人离开房间后在镜头里观察；如果投影只出现在摄像机且它长期不换房，基本可定。",
+      "noEvidenceTips": "D.O.T.S. 摄像机测试：必须房间无人且通过摄像机/监控才出现投影；与拟魂区分（拟魂只在模仿御灵时如此且会换能力）。无 DOTS 证据时只能靠不离房等弱特征。",
+      "limitedEvidenceTips": "强制保留：D.O.T.S.投影仪。噩梦（2 证据）/疯狂（1 证据）及自定义 1–2 证据时该证据不会被隐藏；其余证据仍可能被隐藏。",
+      "confusableGhosts": [
+        "拟魂",
+        "幻影",
+        "幽灵",
+        "魂魄"
+      ],
+      "differencesFromSimilar": "普通鬼（包括拟魂模仿时）可在有人房间内显示 DOTS；御灵只在无人时经摄像机可见且不换鬼房；DOTS 为强制保留证据。",
+      "cautions": "必须确认房间内没有其他玩家且你是通过摄像机/监控观察，否则会误判；拟魂可短暂模仿御灵；D.O.T.S. 为强制保留证据。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Goryo",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/goryo/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "点阵形态需摄像机观察，触发时鬼所在房间不能有玩家；通常不更换偏好房间。",
+      "practicalTest": "人员清空房间，隔门同时看现场和摄像机画面。",
+      "zeroEvidenceTest": "长期定位偏好房间，真正换房是重要反证，短途游荡不算。",
+      "similarGhostEn": "Shade",
+      "caution": "零证据没有常规点阵；一直没换房不足以确认。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "御灵",
+        "evidence": [
+          "电磁场5级",
+          "紫外线",
+          "点阵投影仪"
+        ],
+        "forcedEvidence": [
+          "点阵投影仪"
+        ],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "房内无人时点阵才可触发，且仅摄像机可见；通常不换鬼房。",
+        "test": "清空鬼房，隔门比较肉眼和摄像画面。",
+        "note": "一直没换房不能单独确认。"
+      }
+    },
+    {
+      "id": "hantu",
+      "nameZh": "寒魔",
+      "nameEn": "Hantu",
+      "aliases": [
+        "寒魔（Hantu）",
+        "寒魔"
+      ],
+      "evidence": [
+        "灵球",
+        "刺骨寒温",
+        "紫外线"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [
+        "刺骨寒温"
+      ],
+      "coreTraits": "房间越冷越快（1.4→2.7 m/s），无视线加速；猎杀时若电闸关闭会呼出可见白气（不是证据）；不会开电闸；刺骨寒温必出。",
+      "quickIdentification": "关闭电闸并观察猎杀中的白气，同时用温度计/房间控温测速：冷房明显更快；或开暖气/电闸看它是否减速变慢。",
+      "introduction": "依赖低温的鬼魂，房间越冷猎杀速度越快；断电时猎杀会呼出白气。",
+      "behaviors": "在猎杀中每经过不同温度房间按表变速；不会开电闸；电闸关闭时猎杀中每约 3 秒从头部呼出白气（活人可见、死亡玩家不可见，任何难度都可能看到，不是证据）。",
+      "abilities": "温度速度表（>15°C 1.4 → <0°C 2.7 m/s）；无视线加速；关闭的电闸使其猎杀时可见白气；不会开电闸。",
+      "strengths": "低温房间可达 2.7 m/s，且无视线加速也能保持高速；可能关闭电闸制造低温。",
+      "weaknesses": "温暖房间仅 1.4 m/s 且无视线加速；玩家可开电闸/火源升温拖慢它。",
+      "huntThresholdText": "50%（无特殊阈值）；速度随房间温度变化",
+      "huntSanityThreshold": 50,
+      "specialHuntConditions": "无特殊猎杀阈值；猎杀中移速由所经过房间的温度决定（越冷越快）。",
+      "minSpeed": 1.4,
+      "standardSpeed": null,
+      "maxSpeed": 2.7,
+      "baseSpeed": 1.4,
+      "speedSummary": "按房间温度：>15°C 1.4 m/s；12–15°C 1.75；9–12°C 2.1；6–9°C 2.3；3–6°C 2.4；0–3°C 2.5；<0°C 2.7 m/s；无视线加速。",
+      "speedModifiers": "猎杀时按当前所在房间温度查表决定速度（1.4–2.7 m/s）；无视线加速；电闸关闭时猎杀中会呼出白气（普通玩家可见，死亡玩家不可见）；不会开电闸，可能关电闸？页面写 'Will never turn the fuse box on'，可相反会关。",
+      "lineOfSightAcceleration": "无视线加速；速度只取决于所经房间温度。",
+      "uniqueBehaviors": "房间越冷越快（1.4→2.7 m/s），无视线加速；猎杀时若电闸关闭会呼出可见白气（不是证据）；不会开电闸；刺骨寒温必出。",
+      "investigationTips": "测速时记录所在房间温度；关闭电闸时看白气（仅活人可见）；与巨灵/雷魂/亡魂区分：寒魔完全无视线加速且随温度阶梯变化。",
+      "noEvidenceTips": "核心是温度-速度关系：同一猎杀经过冷热不同房间时速度阶梯变化（1.4–2.7），且不随视线累积加速；断电猎杀白气可辅助；刺骨寒温为强制证据。",
+      "limitedEvidenceTips": "强制保留：刺骨寒温。噩梦（2 证据）/疯狂（1 证据）及自定义 1–2 证据时该证据不会被隐藏；其余证据仍可能被隐藏。",
+      "confusableGhosts": [
+        "巨灵",
+        "雷魂",
+        "孪魂",
+        "亡魂",
+        "界灵",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "寒魔按室温 1.4–2.7 连续档变化且无视线加速；巨灵/雷魂固定 2.5 m/s（电闸/电子设备条件）；孪魂两档 1.5/1.9；亡魂 1.0/3.0；界灵 3.0 递减；寒魔还能产生可见白气。",
+      "cautions": "白气只有电闸关闭且猎杀时由活人可见，不是 Freezing 证据；火焰/电闸可升温；别把白气或冷房间直接当作刺骨寒温证据；刺骨寒温为强制保留证据。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Hantu",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/hantu/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "常规"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "步速取决于当前温度，低温快，高温慢；断电猎杀可能看到头部白气。",
+      "practicalTest": "对比冰冷鬼房与已升温走廊的脚步变化。",
+      "zeroEvidenceTest": "在断电猎杀录像中看鬼头部是否周期性冒白气，配合分区速度。",
+      "similarGhostEn": "Raiju",
+      "caution": "不要把玩家自己的呼气算进去；电闸开启后升温需要时间。",
+      "speedDescription": "无视线加速，按房间温度变化，超过15°C约1.4，低于0°C约2.7",
+      "cardZh": {
+        "name": "寒魔",
+        "evidence": [
+          "紫外线",
+          "刺骨寒温",
+          "灵球"
+        ],
+        "forcedEvidence": [
+          "刺骨寒温"
+        ],
+        "additionalEvidence": [],
+        "hunt": "50%",
+        "speed": "超过15度约1.4；低于0度约2.7；无视线加速",
+        "incense": "90秒",
+        "trait": "越冷越快；断电猎杀时鬼头可能冒白气。",
+        "test": "听冷房、暖房脚步差异，观察鬼头白气。",
+        "note": "断电后白气更有辨识度，勿误认玩家呼气。"
+      }
+    },
+    {
+      "id": "yokai",
+      "nameZh": "妖怪",
+      "nameEn": "Yokai",
+      "aliases": [
+        "妖灵（旧译）",
+        "妖怪"
+      ],
+      "evidence": [
+        "灵球",
+        "通灵盒",
+        "D.O.T.S.投影仪"
+      ],
+      "specialEvidence": [],
+      "nightmareForcedEvidence": [],
+      "coreTraits": "同房有人说话时猎杀阈值飙到 80%；平时几乎不受远处语音/电子设备吸引（约 2.5 米外无效）；标准速度。",
+      "quickIdentification": "在鬼房附近测试语音：若同房说话后它在较高理智（50%–80%）就猎杀，而安静时阈值正常，倾向妖怪；同时靠近它时电子/语音吸引范围变小。",
+      "introduction": "对声音敏感的鬼魂，同房内的语音会大幅提高它的猎杀阈值，但它在远距离对声音/设备的感知较差。",
+      "behaviors": "同房玩家语音使猎杀阈值临时升到 80%；在距离大于约 2.5 米时，语音与开启的电子设备不会吸引它；没有其他速度/传送能力。",
+      "abilities": "同房语音使阈值 50%→80%；2.5 米外语音/电子设备不吸引它；标准猎杀速度/视线加速。",
+      "strengths": "同房说话时能在较高理智（80%）就猎杀；多人语音频繁时更危险。",
+      "weaknesses": "超过约 2.5 米时语音与电子设备无法吸引它；保持安静、用按键而非语音可降低风险。",
+      "huntThresholdText": "50%；同房有人说话时 80%",
+      "huntSanityThreshold": null,
+      "specialHuntConditions": "默认猎杀阈值 50%；当至少有玩家与鬼同房并使用语音（近距离语音/全局语音按游戏内判定）时，阈值临时提高到 80%。",
+      "minSpeed": 1.7,
+      "standardSpeed": 1.7,
+      "maxSpeed": 2.475,
+      "baseSpeed": 1.7,
+      "speedSummary": "基础 1.70 m/s；标准视线加速最高约 2.475 m/s。",
+      "speedModifiers": "无特殊移速能力，按常规猎杀移速与视线加速结算。",
+      "lineOfSightAcceleration": "有标准视线加速：约每秒 +0.05×基础速度，持续看见玩家时最高约 2.475 m/s（约 13 秒）。",
+      "uniqueBehaviors": "同房有人说话时猎杀阈值飙到 80%；平时几乎不受远处语音/电子设备吸引（约 2.5 米外无效）；标准速度。",
+      "investigationTips": "在鬼房附近安静观察基准，然后安排一人在同房短说一句，观察随后是否在 50%–80% 区间猎杀；也可在远处开设备/说话，看它是否不理会。",
+      "noEvidenceTips": "同房说话测试最直接：安静时通常 50% 才猎杀，同房有人说话后可升至 80%；另一特征是 2.5 米外设备/语音不吸引它（与普通鬼不同）。",
+      "limitedEvidenceTips": "无强制保留证据；噩梦/疯狂或自定义 1–2 证据时三项证据中任意一项都可能被隐藏，需结合行为特征排除。另：妖怪无强制保留证据。",
+      "confusableGhosts": [
+        "梦魇",
+        "恶魔",
+        "怨灵",
+        "拟魂"
+      ],
+      "differencesFromSimilar": "恶魔恒定 70% 可无视理智能力猎杀；梦魇按灯 60/40；怨灵按火焰 60/40；妖怪只受同房语音影响在 50/80 间切换，并且 2.5 米外语音/设备不吸引它。",
+      "cautions": "必须是同房语音；远处语音/全局语音是否计入需以当前版本为准；80% 是临时阈值，停止说话后恢复 50%；拟魂可模仿；无强制保留证据。",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmophobia.wattle.wiki/wiki/Yokai",
+        "https://phasmophobia.wattle.wiki/wiki/Evidence",
+        "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+        "https://phasmopedia.com/en/ghosts/yokai/"
+      ],
+      "verificationStatus": "已交叉核对",
+      "additionalEvidence": [],
+      "huntThresholds": [
+        {
+          "percent": 50,
+          "condition": "普通"
+        },
+        {
+          "percent": 80,
+          "condition": "附近玩家说话"
+        }
+      ],
+      "incensePreventionSeconds": 90,
+      "summary": "附近语音可抬高猎杀阈值，猎杀时侦听玩家及电子设备的范围很短。",
+      "practicalTest": "结合起猎前是否有人在附近说话判断。",
+      "zeroEvidenceTest": "隔墙无视线时比较它对语音或开启设备的反应，约2米内仍危险。",
+      "similarGhostEn": "Myling",
+      "caution": "鬼婴是玩家听见鬼较晚；妖怪是鬼听见玩家较晚。勿根据一次无反应定性。",
+      "speedDescription": "常规起步1.7，持续看见玩家时逐渐加速至约2.8",
+      "cardZh": {
+        "name": "妖怪",
+        "evidence": [
+          "点阵投影仪",
+          "灵球",
+          "通灵盒"
+        ],
+        "forcedEvidence": [],
+        "additionalEvidence": [],
+        "hunt": "常规50%；附近说话80%",
+        "speed": "1.7；持续看见玩家最高约2.8",
+        "incense": "90秒",
+        "trait": "说话易激怒；猎杀时对声音、电子设备感应距离短。",
+        "test": "无视线时观察鬼对声音或设备的反应。",
+        "note": "约2米内仍有危险；鬼婴则是脚步声较小。"
+      }
+    }
+  ]
+}

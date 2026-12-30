@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.21.0.1",
+  "source": "https://phasmophobia.wattle.wiki/wiki/Evidence ; 中文名按官方简中术语库/社区常用译名整理",
+  "evidence": [
+    {
+      "id": "emf5",
+      "nameZh": "EMF 5级",
+      "nameEn": "EMF Level 5",
+      "aliases": [
+        "EMF 5",
+        "5级EMF"
+      ],
+      "description": "EMF 读取仪出现 5 级读数。",
+      "detection": "使用 EMF 读取仪在鬼互动/现形后读数；只有 5 级才算证据。"
+    },
+    {
+      "id": "orb",
+      "nameZh": "灵球",
+      "nameEn": "Ghost Orb",
+      "aliases": [
+        "鬼魂宝珠",
+        "Orbs"
+      ],
+      "description": "通过摄像机/监控看到的漂浮光点。",
+      "detection": "用摄像机、监控或头戴设备观察鬼房；肉眼不可见。拟魂会额外产生虚假灵球。"
+    },
+    {
+      "id": "box",
+      "nameZh": "通灵盒",
+      "nameEn": "Spirit Box",
+      "aliases": [
+        "Spirit Box"
+      ],
+      "description": "通灵盒对提问做出可听见的回应。",
+      "detection": "在鬼附近用通灵盒提问，听到回应（需确认不是环境音/其他玩家）。"
+    },
+    {
+      "id": "freezing",
+      "nameZh": "刺骨寒温",
+      "nameEn": "Freezing Temperatures",
+      "aliases": [
+        "Freezing"
+      ],
+      "description": "温度计读数低于 0°C/32°F。",
+      "detection": "在鬼房用温度计读数低于 0°C；寒气/呼气白气不算证据。"
+    },
+    {
+      "id": "uv",
+      "nameZh": "紫外线",
+      "nameEn": "Ultraviolet",
+      "aliases": [
+        "指纹",
+        "Fingerprints",
+        "UV"
+      ],
+      "description": "紫外线灯下看到指纹/手印/足迹。",
+      "detection": "用紫外线灯照射门、窗、灯开关、把手等互动处。"
+    },
+    {
+      "id": "writing",
+      "nameZh": "灵异书写",
+      "nameEn": "Ghost Writing",
+      "aliases": [
+        "鬼魂笔记",
+        "Ghost Writing",
+        "鬼魂笔迹"
+      ],
+      "description": "鬼魂在灵异书写本中写下文字/涂鸦。",
+      "detection": "放下书写本并用摄像机/监控观察，出现笔迹即算。"
+    },
+    {
+      "id": "dots",
+      "nameZh": "D.O.T.S.投影仪",
+      "nameEn": "D.O.T.S. Projector",
+      "aliases": [
+        "DOTS",
+        "点阵投影仪"
+      ],
+      "description": "投影仪灯光中出现鬼魂轮廓。",
+      "detection": "放置 D.O.T.S. 投影仪并用肉眼/摄像机观察轮廓；御灵仅在无人房间且经摄像机/监控可见。"
+    }
+  ]
+}

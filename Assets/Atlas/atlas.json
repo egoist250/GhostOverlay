@@ -1,0 +1,7690 @@
+{
+  "schema": "GhostOverlay.Atlas/2",
+  "targetGameVersion": "0.21.0.1",
+  "compiledOn": "2026-12-18",
+  "verification": "简体中文寻物示意图。图钉与本包底图配套，未实机复测。限制区域高中须先选入口。",
+  "versionSource": "https://www.kineticgames.co.uk/news/phasmophobia-hotfix-v0.21.0.1",
+  "merge": "按受限标志和英文名匹配，保留原主键。高中受限版按 layoutId 取一套 floors 与 spawns，未选路线不显示默认点。",
+  "scope": "13张普通图与4张受限图。分区寻物图，非建筑测绘，房间比例及室内位置有示意偏移。大图 F1 为局部放大，L1 为一楼总览。",
+  "layoutReference": "https://kgznmsl.icu/maps.html",
+  "maps": [
+    {
+      "key": "6_tanglewood_drive",
+      "nameEn": "6 Tanglewood Drive",
+      "nameZh": "坦格伍德街6号",
+      "aliases": [],
+      "variant": "重制 0.16",
+      "sources": [
+        "https://phasmopedia.com/en/maps/6-tanglewood-drive/",
+        "https://www.destructoid.com/all-phasmophobia-6-tanglewood-drive-rework-cursed-possession-locations/",
+        "https://www.xiaoheihe.cn/app/bbs/link/176533586",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/newtanglewumap.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "主卧外走廊",
+          "detail": "主卧门外墙面，靠儿童房一侧",
+          "locationZh": "一楼 · 主卧外走廊｜主卧门外墙面，靠儿童房一侧",
+          "x": 0.315,
+          "y": 0.4875,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 378,
+          "pixelY": 585,
+          "zone": "主卧外",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.315,
+          "displayY": 0.4875
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "主卧衣帽间",
+          "detail": "里侧斗柜边缘，黑色保险箱旁",
+          "locationZh": "一楼 · 主卧衣帽间｜里侧斗柜边缘，黑色保险箱旁",
+          "x": 0.3383333,
+          "y": 0.1333333,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 406,
+          "pixelY": 160,
+          "zone": "衣帽间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3383333,
+          "displayY": 0.1333333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "地下室",
+          "roomZh": "地下室",
+          "detail": "下楼右转过模型火车，到尽头蹲下看桌下低架",
+          "locationZh": "地下室 · 地下室｜下楼右转过模型火车，到尽头蹲下看桌下低架",
+          "x": 0.5341667,
+          "y": 0.6441667,
+          "floorId": "B1",
+          "pin": 3,
+          "pixelX": 641,
+          "pixelY": 773,
+          "zone": "地下室南侧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5341667,
+          "displayY": 0.6441667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "地下室",
+          "roomZh": "地下室",
+          "detail": "过模型火车，深处右角地面",
+          "locationZh": "地下室 · 地下室｜过模型火车，深处右角地面",
+          "x": 0.44,
+          "y": 0.76,
+          "floorId": "B1",
+          "pin": 4,
+          "pixelX": 528,
+          "pixelY": 912,
+          "zone": "地下室南侧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.44,
+          "displayY": 0.76
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "沙发附近的小边桌上",
+          "locationZh": "一楼 · 客厅｜沙发附近的小边桌上",
+          "x": 0.5358333,
+          "y": 0.2158333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 643,
+          "pixelY": 259,
+          "zone": "客厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5358333,
+          "displayY": 0.2158333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "南希的房间",
+          "detail": "右角大棕熊玩偶前方低处",
+          "locationZh": "一楼 · 南希的房间｜右角大棕熊玩偶前方低处",
+          "x": 0.255,
+          "y": 0.4716667,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 306,
+          "pixelY": 566,
+          "zone": "南希房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2308333,
+          "displayY": 0.465
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "车库",
+          "detail": "经洗衣房入车库，左边白椅旁的黄绿园艺土袋上",
+          "locationZh": "一楼 · 车库｜经洗衣房入车库，左边白椅旁的黄绿园艺土袋上",
+          "x": 0.8158333,
+          "y": 0.77,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 979,
+          "pixelY": 924,
+          "zone": "车库",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.8158333,
+          "displayY": 0.77
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/6_tanglewood_drive/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "1f9ab344e3fdafb2a9209711324e1953b587b6ea23d801b08c0da1cfe1f45bfd",
+          "zones": [
+            {
+              "label": "主卫",
+              "boundsPx": [
+                171,
+                69,
+                337,
+                251
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                171,
+                130,
+                450,
+                532
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                450,
+                185,
+                670,
+                532
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                670,
+                185,
+                1029,
+                532
+              ]
+            },
+            {
+              "label": "南希房",
+              "boundsPx": [
+                171,
+                532,
+                350,
+                778
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                350,
+                532,
+                610,
+                949
+              ]
+            },
+            {
+              "label": "洗衣房",
+              "boundsPx": [
+                634,
+                532,
+                800,
+                703
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                800,
+                532,
+                1029,
+                703
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                171,
+                778,
+                350,
+                949
+              ]
+            },
+            {
+              "label": "娱乐室",
+              "boundsPx": [
+                171,
+                949,
+                447,
+                1131
+              ]
+            },
+            {
+              "label": "车库",
+              "boundsPx": [
+                610,
+                703,
+                1029,
+                1131
+              ]
+            },
+            {
+              "label": "主卧外",
+              "boundsPx": [
+                350,
+                557,
+                406,
+                613
+              ]
+            },
+            {
+              "label": "衣帽间",
+              "boundsPx": [
+                378,
+                132,
+                434,
+                188
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                615,
+                231,
+                671,
+                287
+              ]
+            },
+            {
+              "label": "南希房",
+              "boundsPx": [
+                278,
+                538,
+                334,
+                594
+              ]
+            },
+            {
+              "label": "车库",
+              "boundsPx": [
+                951,
+                896,
+                1007,
+                952
+              ]
+            }
+          ],
+          "pointCount": 5
+        },
+        {
+          "id": "B1",
+          "label": "地下室",
+          "image": "base/6_tanglewood_drive/B1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "85440975e99395b29d49c6dc23a9bd3538bef2a898d6df501b17f211270ad53a",
+          "zones": [
+            {
+              "label": "地下室",
+              "boundsPx": [
+                281,
+                130,
+                919,
+                1093
+              ]
+            },
+            {
+              "label": "地下室南侧",
+              "boundsPx": [
+                613,
+                745,
+                669,
+                801
+              ]
+            },
+            {
+              "label": "地下室南侧",
+              "boundsPx": [
+                500,
+                884,
+                556,
+                940
+              ]
+            }
+          ],
+          "pointCount": 2
+        }
+      ]
+    },
+    {
+      "key": "42_edgefield_road",
+      "nameEn": "42 Edgefield Road",
+      "nameZh": "埃奇菲尔德路42号",
+      "aliases": [],
+      "variant": "重制 0.21，旧图禁用",
+      "sources": [
+        "https://phasmopedia.com/en/maps/42-edgefield-road/",
+        "https://www.destructoid.com/all-phasmophobia-42-edgefield-road-rework-cursed-possession-locations/",
+        "https://www.xiaoheihe.cn/app/bbs/link/199053082"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "二楼",
+          "roomZh": "粉色卧室",
+          "detail": "梳妆柜上",
+          "locationZh": "二楼 · 粉色卧室｜梳妆柜上",
+          "x": 0.1166667,
+          "y": 0.39,
+          "floorId": "F2",
+          "pin": 1,
+          "pixelX": 140,
+          "pixelY": 468,
+          "zone": "粉色卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.1166667,
+          "displayY": 0.39
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "二楼",
+          "roomZh": "办公室",
+          "detail": "堆满杂物的书桌上",
+          "locationZh": "二楼 · 办公室｜堆满杂物的书桌上",
+          "x": 0.7333333,
+          "y": 0.4858333,
+          "floorId": "F2",
+          "pin": 2,
+          "pixelX": 880,
+          "pixelY": 583,
+          "zone": "办公室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7333333,
+          "displayY": 0.4858333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "厨房",
+          "detail": "中央岛台台面",
+          "locationZh": "一楼 · 厨房｜中央岛台台面",
+          "x": 0.2175,
+          "y": 0.3491667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 261,
+          "pixelY": 419,
+          "zone": "厨房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2175,
+          "displayY": 0.3491667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "地下室",
+          "roomZh": "地下室锁门房",
+          "detail": "锁门内地面，先解决门锁",
+          "locationZh": "地下室 · 地下室锁门房｜锁门内地面，先解决门锁",
+          "x": 0.2708333,
+          "y": 0.75,
+          "floorId": "B1",
+          "pin": 4,
+          "pixelX": 325,
+          "pixelY": 900,
+          "zone": "锁门房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2708333,
+          "displayY": 0.75
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "壁炉上沿置物台",
+          "locationZh": "一楼 · 客厅｜壁炉上沿置物台",
+          "x": 0.1016667,
+          "y": 0.7066667,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 122,
+          "pixelY": 848,
+          "zone": "客厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.1016667,
+          "displayY": 0.7066667
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "二楼",
+          "roomZh": "婴儿房",
+          "detail": "角落小长凳上",
+          "locationZh": "二楼 · 婴儿房｜角落小长凳上",
+          "x": 0.7608333,
+          "y": 0.3258333,
+          "floorId": "F2",
+          "pin": 6,
+          "pixelX": 913,
+          "pixelY": 391,
+          "zone": "婴儿房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7608333,
+          "displayY": 0.3258333
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "二楼",
+          "roomZh": "玩家卧室",
+          "detail": "杂乱房间里的披萨盒内",
+          "locationZh": "二楼 · 玩家卧室｜杂乱房间里的披萨盒内",
+          "x": 0.1141667,
+          "y": 0.7416667,
+          "floorId": "F2",
+          "pin": 7,
+          "pixelX": 137,
+          "pixelY": 890,
+          "zone": "玩家卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.1141667,
+          "displayY": 0.7416667
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/42_edgefield_road/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "e4eac230a19848b454d54cd8e766d272af0879436d6efced0737f1a1565a4f2b",
+          "zones": [
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                697,
+                122,
+                979,
+                596
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                90,
+                257,
+                506,
+                596
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                90,
+                122,
+                280,
+                312
+              ]
+            },
+            {
+              "label": "车库",
+              "boundsPx": [
+                709,
+                596,
+                1110,
+                1015
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                548,
+                122,
+                697,
+                312
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                90,
+                596,
+                506,
+                1014
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                506,
+                312,
+                709,
+                919
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                233,
+                391,
+                289,
+                447
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                94,
+                820,
+                150,
+                876
+              ]
+            }
+          ],
+          "pointCount": 2
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/42_edgefield_road/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "01a2e642b7e3001b2f39d2123c548e8776a266723cc1054f6c47d8bcee5434ad",
+          "zones": [
+            {
+              "label": "太空卧室",
+              "boundsPx": [
+                80,
+                147,
+                394,
+                436
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                696,
+                626,
+                1120,
+                1053
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                394,
+                312,
+                696,
+                1053
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                394,
+                147,
+                696,
+                312
+              ]
+            },
+            {
+              "label": "办公室",
+              "boundsPx": [
+                696,
+                422,
+                983,
+                626
+              ]
+            },
+            {
+              "label": "玩家卧室",
+              "boundsPx": [
+                80,
+                736,
+                483,
+                1053
+              ]
+            },
+            {
+              "label": "婴儿房",
+              "boundsPx": [
+                696,
+                147,
+                983,
+                422
+              ]
+            },
+            {
+              "label": "粉色卧室",
+              "boundsPx": [
+                80,
+                436,
+                394,
+                736
+              ]
+            },
+            {
+              "label": "粉色卧室",
+              "boundsPx": [
+                112,
+                440,
+                168,
+                496
+              ]
+            },
+            {
+              "label": "办公室",
+              "boundsPx": [
+                852,
+                555,
+                908,
+                611
+              ]
+            },
+            {
+              "label": "婴儿房",
+              "boundsPx": [
+                885,
+                363,
+                941,
+                419
+              ]
+            },
+            {
+              "label": "玩家卧室",
+              "boundsPx": [
+                109,
+                862,
+                165,
+                918
+              ]
+            }
+          ],
+          "pointCount": 4
+        },
+        {
+          "id": "B1",
+          "label": "地下室",
+          "image": "base/42_edgefield_road/B1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "0f2f384f6fa11034180cf6c4bf2d8ca58ed1d7555bc10803a70205d92c0dc435",
+          "zones": [
+            {
+              "label": "锁门办公室",
+              "boundsPx": [
+                153,
+                714,
+                533,
+                1058
+              ]
+            },
+            {
+              "label": "地下室",
+              "boundsPx": [
+                153,
+                111,
+                1046,
+                1058
+              ]
+            },
+            {
+              "label": "锁门房",
+              "boundsPx": [
+                297,
+                872,
+                353,
+                928
+              ]
+            }
+          ],
+          "pointCount": 1
+        }
+      ]
+    },
+    {
+      "key": "10_ridgeview_court",
+      "nameEn": "10 Ridgeview Court",
+      "nameZh": "里奇维尤阁10号",
+      "aliases": [],
+      "variant": "标准",
+      "sources": [
+        "https://phasmopedia.com/en/maps/10-ridgeview-court/",
+        "https://www.phasmopedia.com/en/maps/10-ridgeview-court/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/10hao.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "餐厅旁楼梯口",
+          "detail": "楼梯旁灯具上方墙面",
+          "locationZh": "一楼 · 餐厅旁楼梯口｜楼梯旁灯具上方墙面",
+          "x": 0.31,
+          "y": 0.5575,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 372,
+          "pixelY": 669,
+          "zone": "餐厅旁楼梯口",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.31,
+          "displayY": 0.5575
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "二楼",
+          "roomZh": "女孩卧室",
+          "detail": "桌面",
+          "locationZh": "二楼 · 女孩卧室｜桌面",
+          "x": 0.3258333,
+          "y": 0.7316667,
+          "floorId": "F2",
+          "pin": 2,
+          "pixelX": 391,
+          "pixelY": 878,
+          "zone": "女孩卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3258333,
+          "displayY": 0.7316667
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "杂物间",
+          "detail": "置物架上",
+          "locationZh": "一楼 · 杂物间｜置物架上",
+          "x": 0.275,
+          "y": 0.68,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 330,
+          "pixelY": 816,
+          "zone": "杂物间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.275,
+          "displayY": 0.68
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "地下室",
+          "roomZh": "地下室",
+          "detail": "楼梯正前方地面",
+          "locationZh": "地下室 · 地下室｜楼梯正前方地面",
+          "x": 0.6483333,
+          "y": 0.4858333,
+          "floorId": "B1",
+          "pin": 4,
+          "pixelX": 778,
+          "pixelY": 583,
+          "zone": "楼梯前",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6483333,
+          "displayY": 0.4858333
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "入口旁小桌上",
+          "locationZh": "一楼 · 门厅｜入口旁小桌上",
+          "x": 0.56,
+          "y": 0.7358333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 672,
+          "pixelY": 883,
+          "zone": "门厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.56,
+          "displayY": 0.7358333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "走廊",
+          "detail": "长凳上",
+          "locationZh": "一楼 · 走廊｜长凳上",
+          "x": 0.1675,
+          "y": 0.6666667,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 201,
+          "pixelY": 800,
+          "zone": "过道",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.1675,
+          "displayY": 0.6666667
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "二楼",
+          "roomZh": "男孩卧室",
+          "detail": "桌面",
+          "locationZh": "二楼 · 男孩卧室｜桌面",
+          "x": 0.4433333,
+          "y": 0.3558333,
+          "floorId": "F2",
+          "pin": 7,
+          "pixelX": 532,
+          "pixelY": 427,
+          "zone": "男孩卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4433333,
+          "displayY": 0.3558333
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/10_ridgeview_court/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "8da8861e9b5f771de6555f6ba869337b8b97292b2965ea9c5397dfda76a1006d",
+          "zones": [
+            {
+              "label": "车库",
+              "boundsPx": [
+                60,
+                130,
+                354,
+                699
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                205,
+                616,
+                349,
+                699
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                60,
+                699,
+                349,
+                920
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                234,
+                770,
+                358,
+                850
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                340,
+                628,
+                554,
+                913
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                340,
+                913,
+                562,
+                1060
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                554,
+                628,
+                690,
+                921
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                690,
+                628,
+                1000,
+                921
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                915,
+                549,
+                1140,
+                1070
+              ]
+            },
+            {
+              "label": "餐厅旁楼梯口",
+              "boundsPx": [
+                344,
+                641,
+                400,
+                697
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                302,
+                788,
+                358,
+                844
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                644,
+                855,
+                700,
+                911
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                173,
+                772,
+                229,
+                828
+              ]
+            }
+          ],
+          "pointCount": 4
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/10_ridgeview_court/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "eca8347ffb1ec395c730194f76f08d88c58d8792438f5128f947b83ff34df29e",
+          "zones": [
+            {
+              "label": "浴室",
+              "boundsPx": [
+                72,
+                262,
+                269,
+                556
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                269,
+                184,
+                930,
+                890
+              ]
+            },
+            {
+              "label": "男孩房",
+              "boundsPx": [
+                375,
+                184,
+                576,
+                562
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                930,
+                647,
+                1128,
+                850
+              ]
+            },
+            {
+              "label": "女孩房",
+              "boundsPx": [
+                269,
+                846,
+                556,
+                1016
+              ]
+            },
+            {
+              "label": "少年房",
+              "boundsPx": [
+                644,
+                846,
+                930,
+                1016
+              ]
+            },
+            {
+              "label": "女孩卧室",
+              "boundsPx": [
+                363,
+                850,
+                419,
+                906
+              ]
+            },
+            {
+              "label": "男孩卧室",
+              "boundsPx": [
+                504,
+                399,
+                560,
+                455
+              ]
+            }
+          ],
+          "pointCount": 2
+        },
+        {
+          "id": "B1",
+          "label": "地下室",
+          "image": "base/10_ridgeview_court/B1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "0429f7f2713102492c75f5e6d9f41f88349df133ff270f6397291fe2be784c83",
+          "zones": [
+            {
+              "label": "地下室",
+              "boundsPx": [
+                206,
+                83,
+                994,
+                1117
+              ]
+            },
+            {
+              "label": "楼梯前",
+              "boundsPx": [
+                750,
+                555,
+                806,
+                611
+              ]
+            }
+          ],
+          "pointCount": 1
+        }
+      ]
+    },
+    {
+      "key": "13_willow_street",
+      "nameEn": "13 Willow Street",
+      "nameZh": "柳树街13号",
+      "aliases": [],
+      "variant": "重制 0.18",
+      "sources": [
+        "https://phasmopedia.com/en/maps/13-willow-street/",
+        "https://www.destructoid.com/all-phasmophobia-13-willow-street-rework-cursed-possession-locations/",
+        "https://www.xiaoheihe.cn/app/bbs/link/186368439",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/Rooms_Willow.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "健身房",
+          "detail": "靠卫生间一侧桌子上方墙面",
+          "locationZh": "一楼 · 健身房｜靠卫生间一侧桌子上方墙面",
+          "x": 0.17,
+          "y": 0.6291667,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 204,
+          "pixelY": 755,
+          "zone": "健身房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.17,
+          "displayY": 0.6291667
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "书架上",
+          "locationZh": "一楼 · 客厅｜书架上",
+          "x": 0.6041667,
+          "y": 0.7016667,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 725,
+          "pixelY": 842,
+          "zone": "客厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6041667,
+          "displayY": 0.7016667
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "地下室",
+          "roomZh": "地下室起居区",
+          "detail": "洗衣杂物间门旁柜子上",
+          "locationZh": "地下室 · 地下室起居区｜洗衣杂物间门旁柜子上",
+          "x": 0.1891667,
+          "y": 0.1,
+          "floorId": "B1",
+          "pin": 3,
+          "pixelX": 227,
+          "pixelY": 120,
+          "zone": "起居区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.1891667,
+          "displayY": 0.1
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "厨房",
+          "detail": "靠用餐区地面",
+          "locationZh": "一楼 · 厨房｜靠用餐区地面",
+          "x": 0.4975,
+          "y": 0.6175,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 597,
+          "pixelY": 741,
+          "zone": "厨房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4975,
+          "displayY": 0.6175
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "地下室",
+          "roomZh": "地下室酒吧",
+          "detail": "两把扶手椅之间的小桌",
+          "locationZh": "地下室 · 地下室酒吧｜两把扶手椅之间的小桌",
+          "x": 0.8291667,
+          "y": 0.6208333,
+          "floorId": "B1",
+          "pin": 5,
+          "pixelX": 995,
+          "pixelY": 745,
+          "zone": "酒吧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.8291667,
+          "displayY": 0.6208333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "主卧",
+          "detail": "角落猫窝上",
+          "locationZh": "一楼 · 主卧｜角落猫窝上",
+          "x": 0.3125,
+          "y": 0.0775,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 375,
+          "pixelY": 93,
+          "zone": "主卧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3125,
+          "displayY": 0.0775
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "画室",
+          "detail": "书架上",
+          "locationZh": "一楼 · 画室｜书架上",
+          "x": 0.7891667,
+          "y": 0.285,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 947,
+          "pixelY": 342,
+          "zone": "画室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7891667,
+          "displayY": 0.285
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/13_willow_street/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "3c91898ae3b8808777148939f0635d7dc670e49b58f3125f3f32df859d30c47c",
+          "zones": [
+            {
+              "label": "主卧",
+              "boundsPx": [
+                350,
+                60,
+                584,
+                367
+              ]
+            },
+            {
+              "label": "画室",
+              "boundsPx": [
+                804,
+                60,
+                1031,
+                367
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                584,
+                234,
+                804,
+                367
+              ]
+            },
+            {
+              "label": "楼梯",
+              "boundsPx": [
+                407,
+                367,
+                584,
+                557
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                584,
+                367,
+                744,
+                557
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                744,
+                367,
+                852,
+                557
+              ]
+            },
+            {
+              "label": "健身房",
+              "boundsPx": [
+                169,
+                633,
+                505,
+                1091
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                505,
+                557,
+                852,
+                817
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                505,
+                817,
+                852,
+                1091
+              ]
+            },
+            {
+              "label": "入口",
+              "boundsPx": [
+                616,
+                1091,
+                700,
+                1140
+              ]
+            }
+          ],
+          "pointCount": 5
+        },
+        {
+          "id": "B1",
+          "label": "地下室",
+          "image": "base/13_willow_street/B1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "0c7a808fe6dfb98ed93614971b90603942bcd30e6544f3ff3f2b221f096f3410",
+          "zones": [
+            {
+              "label": "起居区",
+              "boundsPx": [
+                156,
+                60,
+                348,
+                526
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                348,
+                60,
+                1044,
+                285
+              ]
+            },
+            {
+              "label": "楼梯",
+              "boundsPx": [
+                392,
+                285,
+                688,
+                493
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                688,
+                285,
+                1044,
+                493
+              ]
+            },
+            {
+              "label": "地下起居区",
+              "boundsPx": [
+                156,
+                526,
+                556,
+                1140
+              ]
+            },
+            {
+              "label": "酒吧",
+              "boundsPx": [
+                589,
+                493,
+                1044,
+                1140
+              ]
+            }
+          ],
+          "pointCount": 2
+        }
+      ]
+    },
+    {
+      "key": "nells_diner",
+      "nameEn": "Nell's Diner",
+      "nameZh": "内尔餐厅",
+      "aliases": [
+        "Nell’s Diner"
+      ],
+      "variant": "标准",
+      "sources": [
+        "https://phasmopedia.com/en/maps/nells-diner/",
+        "https://www.phasmopedia.com/en/maps/nells-diner/",
+        "https://www.gamespot.com/articles/all-phasmophobia-cursed-object-locations-and-how-to-use-them/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/Rooms_Nells_Diner.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "员工休息室",
+          "detail": "自动售货机旁叠放的椅子上",
+          "locationZh": "一楼 · 员工休息室｜自动售货机旁叠放的椅子上",
+          "x": 0.6166667,
+          "y": 0.1091667,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 740,
+          "pixelY": 131,
+          "zone": "员工休息室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6166667,
+          "displayY": 0.1091667
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "经理办公室",
+          "detail": "门后桌面，仙人掌和咖啡机旁",
+          "locationZh": "一楼 · 经理办公室｜门后桌面，仙人掌和咖啡机旁",
+          "x": 0.7316667,
+          "y": 0.185,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 878,
+          "pixelY": 222,
+          "zone": "经理室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7316667,
+          "displayY": 0.185
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "保洁间",
+          "detail": "金属架旁的空纸箱上",
+          "locationZh": "一楼 · 保洁间｜金属架旁的空纸箱上",
+          "x": 0.4425,
+          "y": 0.3641667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 531,
+          "pixelY": 437,
+          "zone": "保洁间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4425,
+          "displayY": 0.3641667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "男卫生间",
+          "detail": "地面",
+          "locationZh": "一楼 · 男卫生间｜地面",
+          "x": 0.2541667,
+          "y": 0.17,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 305,
+          "pixelY": 204,
+          "zone": "男卫生间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2541667,
+          "displayY": 0.17
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "柜台区",
+          "detail": "绕到柜台后看收银机旁",
+          "locationZh": "一楼 · 柜台区｜绕到柜台后看收银机旁",
+          "x": 0.55,
+          "y": 0.6391667,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 660,
+          "pixelY": 767,
+          "zone": "柜台",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.55,
+          "displayY": 0.6391667
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "用餐区",
+          "detail": "进门左侧第五个卡座，找有煎饼和手袋的座位",
+          "locationZh": "一楼 · 用餐区｜进门左侧第五个卡座，找有煎饼和手袋的座位",
+          "x": 0.1683333,
+          "y": 0.5483333,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 202,
+          "pixelY": 658,
+          "zone": "用餐区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.1683333,
+          "displayY": 0.5483333
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "厨房",
+          "detail": "中岛靠员工区门一侧，菜刀旁的砧板",
+          "locationZh": "一楼 · 厨房｜中岛靠员工区门一侧，菜刀旁的砧板",
+          "x": 0.6733333,
+          "y": 0.5183333,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 808,
+          "pixelY": 622,
+          "zone": "厨房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6733333,
+          "displayY": 0.5183333
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/nells_diner/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ce338c556cd0d41b41f44e4bc189082575fb58b6630f230abe542f791ebe32be",
+          "zones": [
+            {
+              "label": "男厕",
+              "boundsPx": [
+                165,
+                57,
+                358,
+                246
+              ]
+            },
+            {
+              "label": "女厕",
+              "boundsPx": [
+                165,
+                246,
+                358,
+                444
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                165,
+                57,
+                460,
+                546
+              ]
+            },
+            {
+              "label": "员工卫生间",
+              "boundsPx": [
+                460,
+                144,
+                563,
+                246
+              ]
+            },
+            {
+              "label": "休息室",
+              "boundsPx": [
+                460,
+                57,
+                760,
+                246
+              ]
+            },
+            {
+              "label": "经理室",
+              "boundsPx": [
+                760,
+                57,
+                958,
+                246
+              ]
+            },
+            {
+              "label": "员工走廊",
+              "boundsPx": [
+                460,
+                246,
+                958,
+                444
+              ]
+            },
+            {
+              "label": "保洁间",
+              "boundsPx": [
+                460,
+                346,
+                563,
+                546
+              ]
+            },
+            {
+              "label": "仓库",
+              "boundsPx": [
+                563,
+                346,
+                752,
+                542
+              ]
+            },
+            {
+              "label": "冷藏室",
+              "boundsPx": [
+                752,
+                346,
+                854,
+                542
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                563,
+                444,
+                958,
+                736
+              ]
+            },
+            {
+              "label": "用餐区",
+              "boundsPx": [
+                165,
+                546,
+                563,
+                1033
+              ]
+            },
+            {
+              "label": "柜台",
+              "boundsPx": [
+                559,
+                736,
+                958,
+                1033
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                397,
+                1033,
+                505,
+                1143
+              ]
+            },
+            {
+              "label": "员工休息室",
+              "boundsPx": [
+                712,
+                103,
+                768,
+                159
+              ]
+            },
+            {
+              "label": "经理室",
+              "boundsPx": [
+                850,
+                194,
+                906,
+                250
+              ]
+            },
+            {
+              "label": "保洁间",
+              "boundsPx": [
+                503,
+                409,
+                559,
+                465
+              ]
+            },
+            {
+              "label": "男卫生间",
+              "boundsPx": [
+                277,
+                176,
+                333,
+                232
+              ]
+            },
+            {
+              "label": "柜台",
+              "boundsPx": [
+                632,
+                739,
+                688,
+                795
+              ]
+            },
+            {
+              "label": "用餐区",
+              "boundsPx": [
+                174,
+                630,
+                230,
+                686
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                780,
+                594,
+                836,
+                650
+              ]
+            }
+          ],
+          "pointCount": 7
+        }
+      ]
+    },
+    {
+      "key": "camp_woodwind",
+      "nameEn": "Camp Woodwind",
+      "nameZh": "木风营地",
+      "aliases": [],
+      "variant": "标准",
+      "sources": [
+        "https://phasmopedia.com/en/maps/camp-woodwind/",
+        "https://www.phasmopedia.com/en/maps/camp-woodwind/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/xiaoyingdi.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "室外",
+          "roomZh": "儿童区与篝火区之间",
+          "detail": "靠在挂有灯串的树干下",
+          "locationZh": "室外 · 儿童区与篝火区之间｜靠在挂有灯串的树干下",
+          "x": 0.4991667,
+          "y": 0.4808333,
+          "floorId": "G",
+          "pin": 1,
+          "pixelX": 599,
+          "pixelY": 577,
+          "zone": "儿童区与篝火区之间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4991667,
+          "displayY": 0.4808333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "室外",
+          "roomZh": "黄色帐篷",
+          "detail": "进入黄色帐篷查看",
+          "locationZh": "室外 · 黄色帐篷｜进入黄色帐篷查看",
+          "x": 0.2725,
+          "y": 0.1775,
+          "floorId": "G",
+          "pin": 2,
+          "pixelX": 327,
+          "pixelY": 213,
+          "zone": "黄帐篷",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2725,
+          "displayY": 0.1775
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "室外",
+          "roomZh": "游戏帐篷",
+          "detail": "帐篷内",
+          "locationZh": "室外 · 游戏帐篷｜帐篷内",
+          "x": 0.4575,
+          "y": 0.9166667,
+          "floorId": "G",
+          "pin": 3,
+          "pixelX": 549,
+          "pixelY": 1100,
+          "zone": "游戏帐篷",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4575,
+          "displayY": 0.9166667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "室外",
+          "roomZh": "食物帐篷",
+          "detail": "帐篷内地面",
+          "locationZh": "室外 · 食物帐篷｜帐篷内地面",
+          "x": 0.6683333,
+          "y": 0.7633333,
+          "floorId": "G",
+          "pin": 4,
+          "pixelX": 802,
+          "pixelY": 916,
+          "zone": "食物帐篷",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6683333,
+          "displayY": 0.7633333
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "室外",
+          "roomZh": "野餐区",
+          "detail": "野餐桌上",
+          "locationZh": "室外 · 野餐区｜野餐桌上",
+          "x": 0.18,
+          "y": 0.4725,
+          "floorId": "G",
+          "pin": 5,
+          "pixelX": 216,
+          "pixelY": 567,
+          "zone": "野餐区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.18,
+          "displayY": 0.4725
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "室外",
+          "roomZh": "儿童区",
+          "detail": "红帐篷旁的小青色帐篷前",
+          "locationZh": "室外 · 儿童区｜红帐篷旁的小青色帐篷前",
+          "x": 0.74,
+          "y": 0.4091667,
+          "floorId": "G",
+          "pin": 6,
+          "pixelX": 888,
+          "pixelY": 491,
+          "zone": "儿童区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.74,
+          "displayY": 0.4091667
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "室外",
+          "roomZh": "情侣长椅",
+          "detail": "长椅左端，两根烤棉花糖棒旁",
+          "locationZh": "室外 · 情侣长椅｜长椅左端，两根烤棉花糖棒旁",
+          "x": 0.6441667,
+          "y": 0.2716667,
+          "floorId": "G",
+          "pin": 7,
+          "pixelX": 773,
+          "pixelY": 326,
+          "zone": "情侣长椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6441667,
+          "displayY": 0.2716667
+        }
+      ],
+      "floors": [
+        {
+          "id": "G",
+          "label": "营地",
+          "image": "base/camp_woodwind/G.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "61e130918d448b08278713c5eb50658eb8e213da87aa82dadf0b04354251b157",
+          "zones": [
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                63,
+                240,
+                637,
+                736
+              ]
+            },
+            {
+              "label": "情侣长椅",
+              "boundsPx": [
+                369,
+                58,
+                923,
+                456
+              ]
+            },
+            {
+              "label": "儿童区",
+              "boundsPx": [
+                580,
+                374,
+                971,
+                858
+              ]
+            },
+            {
+              "label": "篝火区",
+              "boundsPx": [
+                181,
+                581,
+                779,
+                1079
+              ]
+            },
+            {
+              "label": "黄帐篷",
+              "boundsPx": [
+                186,
+                65,
+                377,
+                286
+              ]
+            },
+            {
+              "label": "白帐篷",
+              "boundsPx": [
+                63,
+                330,
+                258,
+                479
+              ]
+            },
+            {
+              "label": "蓝帐篷",
+              "boundsPx": [
+                419,
+                260,
+                647,
+                473
+              ]
+            },
+            {
+              "label": "红帐篷",
+              "boundsPx": [
+                912,
+                454,
+                1137,
+                645
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                904,
+                693,
+                1128,
+                905
+              ]
+            },
+            {
+              "label": "食物帐",
+              "boundsPx": [
+                671,
+                802,
+                895,
+                1082
+              ]
+            },
+            {
+              "label": "游戏帐",
+              "boundsPx": [
+                399,
+                959,
+                671,
+                1142
+              ]
+            },
+            {
+              "label": "儿童区与篝火区之间",
+              "boundsPx": [
+                571,
+                549,
+                627,
+                605
+              ]
+            },
+            {
+              "label": "黄帐篷",
+              "boundsPx": [
+                299,
+                185,
+                355,
+                241
+              ]
+            },
+            {
+              "label": "游戏帐篷",
+              "boundsPx": [
+                521,
+                1072,
+                577,
+                1128
+              ]
+            },
+            {
+              "label": "食物帐篷",
+              "boundsPx": [
+                774,
+                888,
+                830,
+                944
+              ]
+            },
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                188,
+                539,
+                244,
+                595
+              ]
+            },
+            {
+              "label": "儿童区",
+              "boundsPx": [
+                860,
+                463,
+                916,
+                519
+              ]
+            },
+            {
+              "label": "情侣长椅",
+              "boundsPx": [
+                745,
+                298,
+                801,
+                354
+              ]
+            }
+          ],
+          "pointCount": 7
+        }
+      ]
+    },
+    {
+      "key": "maple_lodge_campsite",
+      "nameEn": "Maple Lodge Campsite",
+      "nameZh": "枫林营地",
+      "aliases": [],
+      "variant": "标准",
+      "sources": [
+        "https://phasmopedia.com/en/maps/maple-lodge-campsite/",
+        "https://www.phasmopedia.com/en/maps/maple-lodge-campsite/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/dayingdi.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "接待处",
+          "detail": "入口附近接待小屋内",
+          "locationZh": "一楼 · 接待处｜入口附近接待小屋内",
+          "x": 0.3316667,
+          "y": 0.3733333,
+          "floorId": "G",
+          "pin": 1,
+          "pixelX": 398,
+          "pixelY": 448,
+          "zone": "接待处",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3316667,
+          "displayY": 0.3733333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "室外",
+          "roomZh": "北侧篝火区",
+          "detail": "截断的木桩上",
+          "locationZh": "室外 · 北侧篝火区｜截断的木桩上",
+          "x": 0.3583333,
+          "y": 0.1258333,
+          "floorId": "G",
+          "pin": 2,
+          "pixelX": 430,
+          "pixelY": 151,
+          "zone": "北篝火",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3583333,
+          "displayY": 0.1258333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "清洁间",
+          "detail": "男女卫生间之间清洁间的架子上",
+          "locationZh": "一楼 · 清洁间｜男女卫生间之间清洁间的架子上",
+          "x": 0.15,
+          "y": 0.2041667,
+          "floorId": "G",
+          "pin": 3,
+          "pixelX": 180,
+          "pixelY": 245,
+          "zone": "清洁间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.15,
+          "displayY": 0.2041667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "木屋一楼厨房区",
+          "detail": "进入湖边木屋看底层厨房地面",
+          "locationZh": "一楼 · 木屋一楼厨房区｜进入湖边木屋看底层厨房地面",
+          "x": 0.79,
+          "y": 0.8575,
+          "floorId": "G",
+          "pin": 4,
+          "pixelX": 948,
+          "pixelY": 1029,
+          "zone": "木屋一楼厨房区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.79,
+          "displayY": 0.8575
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "室外",
+          "roomZh": "野餐区",
+          "detail": "散落扑克牌的桌面",
+          "locationZh": "室外 · 野餐区｜散落扑克牌的桌面",
+          "x": 0.6466667,
+          "y": 0.0783333,
+          "floorId": "G",
+          "pin": 5,
+          "pixelX": 776,
+          "pixelY": 94,
+          "zone": "野餐区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6466667,
+          "displayY": 0.0783333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "室外",
+          "roomZh": "南侧篝火区",
+          "detail": "靠在原木旁",
+          "locationZh": "室外 · 南侧篝火区｜靠在原木旁",
+          "x": 0.18,
+          "y": 0.3641667,
+          "floorId": "G",
+          "pin": 6,
+          "pixelX": 216,
+          "pixelY": 437,
+          "zone": "南篝火",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.18,
+          "displayY": 0.3641667
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "室外",
+          "roomZh": "员工储物区",
+          "detail": "桶上",
+          "locationZh": "室外 · 员工储物区｜桶上",
+          "x": 0.4975,
+          "y": 0.2958333,
+          "floorId": "G",
+          "pin": 7,
+          "pixelX": 597,
+          "pixelY": 355,
+          "zone": "员工储物区",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4975,
+          "displayY": 0.2958333
+        }
+      ],
+      "floors": [
+        {
+          "id": "G",
+          "label": "营地及木屋一层",
+          "image": "base/maple_lodge_campsite/G.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "694cc80745ae9ead13a566ea908527af8a672082e092847411fa9156925f95ec",
+          "zones": [
+            {
+              "label": "女厕",
+              "boundsPx": [
+                33,
+                228,
+                168,
+                340
+              ]
+            },
+            {
+              "label": "清洁间",
+              "boundsPx": [
+                168,
+                230,
+                189,
+                340
+              ]
+            },
+            {
+              "label": "男厕",
+              "boundsPx": [
+                189,
+                228,
+                296,
+                340
+              ]
+            },
+            {
+              "label": "黑帐篷",
+              "boundsPx": [
+                213,
+                137,
+                280,
+                218
+              ]
+            },
+            {
+              "label": "红帐篷",
+              "boundsPx": [
+                318,
+                41,
+                385,
+                115
+              ]
+            },
+            {
+              "label": "北篝火",
+              "boundsPx": [
+                371,
+                86,
+                452,
+                161
+              ]
+            },
+            {
+              "label": "蓝帐篷",
+              "boundsPx": [
+                442,
+                49,
+                508,
+                131
+              ]
+            },
+            {
+              "label": "黄帐篷",
+              "boundsPx": [
+                558,
+                93,
+                650,
+                177
+              ]
+            },
+            {
+              "label": "白帐篷",
+              "boundsPx": [
+                305,
+                202,
+                389,
+                291
+              ]
+            },
+            {
+              "label": "北营地",
+              "boundsPx": [
+                58,
+                58,
+                658,
+                340
+              ]
+            },
+            {
+              "label": "灰帐篷",
+              "boundsPx": [
+                501,
+                230,
+                584,
+                319
+              ]
+            },
+            {
+              "label": "东北小径",
+              "boundsPx": [
+                658,
+                189,
+                713,
+                340
+              ]
+            },
+            {
+              "label": "游戏帐",
+              "boundsPx": [
+                140,
+                344,
+                246,
+                414
+              ]
+            },
+            {
+              "label": "绿帐篷",
+              "boundsPx": [
+                283,
+                345,
+                372,
+                429
+              ]
+            },
+            {
+              "label": "南篝火",
+              "boundsPx": [
+                179,
+                428,
+                280,
+                528
+              ]
+            },
+            {
+              "label": "南营地",
+              "boundsPx": [
+                117,
+                340,
+                379,
+                612
+              ]
+            },
+            {
+              "label": "食物帐",
+              "boundsPx": [
+                320,
+                424,
+                371,
+                522
+              ]
+            },
+            {
+              "label": "接待处",
+              "boundsPx": [
+                389,
+                340,
+                508,
+                462
+              ]
+            },
+            {
+              "label": "入口",
+              "boundsPx": [
+                379,
+                462,
+                518,
+                612
+              ]
+            },
+            {
+              "label": "储物二帐",
+              "boundsPx": [
+                525,
+                348,
+                575,
+                447
+              ]
+            },
+            {
+              "label": "员工储物区",
+              "boundsPx": [
+                518,
+                340,
+                713,
+                612
+              ]
+            },
+            {
+              "label": "储物一帐",
+              "boundsPx": [
+                658,
+                511,
+                710,
+                609
+              ]
+            },
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                658,
+                53,
+                963,
+                234
+              ]
+            },
+            {
+              "label": "码头",
+              "boundsPx": [
+                946,
+                77,
+                1167,
+                307
+              ]
+            },
+            {
+              "label": "木屋起居区",
+              "boundsPx": [
+                741,
+                848,
+                950,
+                1153
+              ]
+            },
+            {
+              "label": "木屋厨房",
+              "boundsPx": [
+                936,
+                843,
+                1048,
+                1143
+              ]
+            },
+            {
+              "label": "接待处",
+              "boundsPx": [
+                370,
+                420,
+                426,
+                476
+              ]
+            },
+            {
+              "label": "北篝火",
+              "boundsPx": [
+                402,
+                123,
+                458,
+                179
+              ]
+            },
+            {
+              "label": "清洁间",
+              "boundsPx": [
+                152,
+                217,
+                208,
+                273
+              ]
+            },
+            {
+              "label": "木屋一楼厨房区",
+              "boundsPx": [
+                920,
+                1001,
+                976,
+                1057
+              ]
+            },
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                748,
+                66,
+                804,
+                122
+              ]
+            },
+            {
+              "label": "南篝火",
+              "boundsPx": [
+                188,
+                409,
+                244,
+                465
+              ]
+            },
+            {
+              "label": "员工储物区",
+              "boundsPx": [
+                569,
+                327,
+                625,
+                383
+              ]
+            }
+          ],
+          "pointCount": 7
+        },
+        {
+          "id": "F2",
+          "label": "木屋二楼",
+          "image": "base/maple_lodge_campsite/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "a3772ec4f1988d13716dce7a4b6a4f972244835e5117fb8f1d44129c031fed9a",
+          "zones": [
+            {
+              "label": "木屋卧室",
+              "boundsPx": [
+                200,
+                94,
+                1000,
+                1088
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                220,
+                696,
+                586,
+                1106
+              ]
+            }
+          ],
+          "pointCount": 0
+        }
+      ]
+    },
+    {
+      "key": "grafton_farmhouse",
+      "nameEn": "Grafton Farmhouse",
+      "nameZh": "格拉夫顿农舍",
+      "aliases": [],
+      "variant": "重制",
+      "sources": [
+        "https://phasmopedia.com/en/maps/grafton-farmhouse/",
+        "https://www.destructoid.com/all-phasmophobia-grafton-farmhouse-rework-cursed-possession-locations/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/Rooms_Grafton.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "二楼",
+          "roomZh": "主卧",
+          "detail": "桌面",
+          "locationZh": "二楼 · 主卧｜桌面",
+          "x": 0.0858333,
+          "y": 0.5183333,
+          "floorId": "F2",
+          "pin": 1,
+          "pixelX": 103,
+          "pixelY": 622,
+          "zone": "主卧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.0858333,
+          "displayY": 0.5183333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "二楼",
+          "roomZh": "双床卧室",
+          "detail": "小卧室床边桌上",
+          "locationZh": "二楼 · 双床卧室｜小卧室床边桌上",
+          "x": 0.6633333,
+          "y": 0.2575,
+          "floorId": "F2",
+          "pin": 2,
+          "pixelX": 796,
+          "pixelY": 309,
+          "zone": "双床卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6633333,
+          "displayY": 0.2575
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "阁楼",
+          "roomZh": "阁楼",
+          "detail": "阁楼地面",
+          "locationZh": "阁楼 · 阁楼｜阁楼地面",
+          "x": 0.3325,
+          "y": 0.53,
+          "floorId": "A",
+          "pin": 3,
+          "pixelX": 399,
+          "pixelY": 636,
+          "zone": "阁楼西侧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3325,
+          "displayY": 0.53
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "二楼",
+          "roomZh": "儿童卧室",
+          "detail": "布娃娃房地面",
+          "locationZh": "二楼 · 儿童卧室｜布娃娃房地面",
+          "x": 0.8708333,
+          "y": 0.7675,
+          "floorId": "F2",
+          "pin": 4,
+          "pixelX": 1045,
+          "pixelY": 921,
+          "zone": "儿童卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.8708333,
+          "displayY": 0.7675
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "图书室",
+          "detail": "图书室的书桌上",
+          "locationZh": "一楼 · 图书室｜图书室的书桌上",
+          "x": 0.6883333,
+          "y": 0.2183333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 826,
+          "pixelY": 262,
+          "zone": "图书室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6883333,
+          "displayY": 0.2183333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "工作间",
+          "detail": "裁缝工作台上",
+          "locationZh": "一楼 · 工作间｜裁缝工作台上",
+          "x": 0.6541667,
+          "y": 0.6775,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 785,
+          "pixelY": 813,
+          "zone": "工作间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6541667,
+          "displayY": 0.6775
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "餐厅",
+          "detail": "餐桌上",
+          "locationZh": "一楼 · 餐厅｜餐桌上",
+          "x": 0.4075,
+          "y": 0.2941667,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 489,
+          "pixelY": 353,
+          "zone": "餐厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4075,
+          "displayY": 0.2941667
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/grafton_farmhouse/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "b00b1c46f90305571a27094b42e1e51bd993a3951d17794373e298f4f84c2e06",
+          "zones": [
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                61,
+                98,
+                460,
+                295
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                61,
+                295,
+                460,
+                649
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                460,
+                98,
+                955,
+                649
+              ]
+            },
+            {
+              "label": "图书室",
+              "boundsPx": [
+                794,
+                98,
+                1139,
+                478
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                955,
+                478,
+                1139,
+                649
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                61,
+                649,
+                460,
+                1102
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                460,
+                649,
+                701,
+                1008
+              ]
+            },
+            {
+              "label": "工作间",
+              "boundsPx": [
+                701,
+                649,
+                1139,
+                1008
+              ]
+            },
+            {
+              "label": "图书室",
+              "boundsPx": [
+                798,
+                234,
+                854,
+                290
+              ]
+            },
+            {
+              "label": "工作间",
+              "boundsPx": [
+                757,
+                785,
+                813,
+                841
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                461,
+                325,
+                517,
+                381
+              ]
+            }
+          ],
+          "pointCount": 3
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/grafton_farmhouse/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "f86dd09f59a40eee1a088ce6017908a00da65a008d095f14c656f8d7e4b63aad",
+          "zones": [
+            {
+              "label": "主卫",
+              "boundsPx": [
+                521,
+                97,
+                752,
+                542
+              ]
+            },
+            {
+              "label": "双床房",
+              "boundsPx": [
+                752,
+                223,
+                1138,
+                542
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                62,
+                542,
+                371,
+                1103
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                371,
+                542,
+                946,
+                1009
+              ]
+            },
+            {
+              "label": "儿童房",
+              "boundsPx": [
+                795,
+                702,
+                1138,
+                1009
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                75,
+                594,
+                131,
+                650
+              ]
+            },
+            {
+              "label": "双床卧室",
+              "boundsPx": [
+                768,
+                281,
+                824,
+                337
+              ]
+            },
+            {
+              "label": "儿童卧室",
+              "boundsPx": [
+                1017,
+                893,
+                1073,
+                949
+              ]
+            }
+          ],
+          "pointCount": 3
+        },
+        {
+          "id": "A",
+          "label": "阁楼",
+          "image": "base/grafton_farmhouse/A.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "dde9223c23f54b48dac8f09dc62e6e78bca1934c91a3678fcf72d7034d12cbc9",
+          "zones": [
+            {
+              "label": "阁楼",
+              "boundsPx": [
+                255,
+                233,
+                1086,
+                859
+              ]
+            },
+            {
+              "label": "阁楼西侧",
+              "boundsPx": [
+                371,
+                608,
+                427,
+                664
+              ]
+            }
+          ],
+          "pointCount": 1
+        }
+      ]
+    },
+    {
+      "key": "bleasdale_farmhouse",
+      "nameEn": "Bleasdale Farmhouse",
+      "nameZh": "布莱斯代尔农舍",
+      "aliases": [],
+      "variant": "重制",
+      "sources": [
+        "https://phasmopedia.com/en/maps/bleasdale-farmhouse/",
+        "https://www.destructoid.com/all-cursed-item-locations-in-bleasdale-farmhouse-in-phasmophobia-rework-update/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/3ceng.png"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "二楼",
+          "roomZh": "战利品陈列室",
+          "detail": "展品房内，靠展示柜的墙面",
+          "locationZh": "二楼 · 战利品陈列室｜展品房内，靠展示柜的墙面",
+          "x": 0.6016667,
+          "y": 0.7708333,
+          "floorId": "F2",
+          "pin": 1,
+          "pixelX": 722,
+          "pixelY": 925,
+          "zone": "战利品室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6016667,
+          "displayY": 0.7708333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "茶室",
+          "detail": "北墙置物架上",
+          "locationZh": "一楼 · 茶室｜北墙置物架上",
+          "x": 0.5616667,
+          "y": 0.6583333,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 674,
+          "pixelY": 790,
+          "zone": "茶室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5616667,
+          "displayY": 0.6583333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "沙发旁桌子上",
+          "locationZh": "一楼 · 客厅｜沙发旁桌子上",
+          "x": 0.8766667,
+          "y": 0.3941667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 1052,
+          "pixelY": 473,
+          "zone": "客厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.8766667,
+          "displayY": 0.3941667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "杂物间",
+          "detail": "一楼西侧杂物间地面",
+          "locationZh": "一楼 · 杂物间｜一楼西侧杂物间地面",
+          "x": 0.2291667,
+          "y": 0.795,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 275,
+          "pixelY": 954,
+          "zone": "杂物间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2291667,
+          "displayY": 0.795
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "阁楼",
+          "roomZh": "阁楼卧室",
+          "detail": "穿过阁楼进入卧室，再看里侧小隔间",
+          "locationZh": "阁楼 · 阁楼卧室｜穿过阁楼进入卧室，再看里侧小隔间",
+          "x": 0.6633333,
+          "y": 0.6566667,
+          "floorId": "A",
+          "pin": 5,
+          "pixelX": 796,
+          "pixelY": 788,
+          "zone": "卧室隔间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6633333,
+          "displayY": 0.6566667
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "二楼",
+          "roomZh": "主卧",
+          "detail": "大卧室西侧分区桌面",
+          "locationZh": "二楼 · 主卧｜大卧室西侧分区桌面",
+          "x": 0.46,
+          "y": 0.3075,
+          "floorId": "F2",
+          "pin": 6,
+          "pixelX": 552,
+          "pixelY": 369,
+          "zone": "主卧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.46,
+          "displayY": 0.3075
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "二楼",
+          "roomZh": "书房",
+          "detail": "西墙置物架上",
+          "locationZh": "二楼 · 书房｜西墙置物架上",
+          "x": 0.0775,
+          "y": 0.4066667,
+          "floorId": "F2",
+          "pin": 7,
+          "pixelX": 93,
+          "pixelY": 488,
+          "zone": "书房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.0775,
+          "displayY": 0.4066667
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/bleasdale_farmhouse/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "221c679a5cd943f3a6fee5783e51322e8a8d176ecb15def4dba95add13915e63",
+          "zones": [
+            {
+              "label": "花园",
+              "boundsPx": [
+                57,
+                116,
+                832,
+                489
+              ]
+            },
+            {
+              "label": "后廊",
+              "boundsPx": [
+                811,
+                116,
+                1143,
+                338
+              ]
+            },
+            {
+              "label": "侧门",
+              "boundsPx": [
+                208,
+                489,
+                521,
+                803
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                208,
+                643,
+                369,
+                803
+              ]
+            },
+            {
+              "label": "侧道",
+              "boundsPx": [
+                57,
+                489,
+                208,
+                1017
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                208,
+                803,
+                521,
+                1021
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                521,
+                338,
+                832,
+                633
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                521,
+                633,
+                832,
+                765
+              ]
+            },
+            {
+              "label": "茶室",
+              "boundsPx": [
+                521,
+                765,
+                832,
+                1021
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                832,
+                338,
+                1143,
+                765
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                832,
+                765,
+                1143,
+                1021
+              ]
+            },
+            {
+              "label": "茶室",
+              "boundsPx": [
+                646,
+                762,
+                702,
+                818
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                1024,
+                445,
+                1080,
+                501
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                247,
+                926,
+                303,
+                982
+              ]
+            }
+          ],
+          "pointCount": 3
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/bleasdale_farmhouse/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "aff23c32f3a4264769fa5b149153977910f67e2c061e1f573571091c2e4a23de",
+          "zones": [
+            {
+              "label": "书房",
+              "boundsPx": [
+                62,
+                387,
+                422,
+                744
+              ]
+            },
+            {
+              "label": "阁楼过道",
+              "boundsPx": [
+                62,
+                681,
+                422,
+                821
+              ]
+            },
+            {
+              "label": "主卫",
+              "boundsPx": [
+                62,
+                821,
+                422,
+                994
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                422,
+                206,
+                933,
+                593
+              ]
+            },
+            {
+              "label": "套间浴室",
+              "boundsPx": [
+                933,
+                206,
+                1138,
+                407
+              ]
+            },
+            {
+              "label": "衣帽间",
+              "boundsPx": [
+                933,
+                407,
+                1138,
+                593
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                422,
+                593,
+                1138,
+                994
+              ]
+            },
+            {
+              "label": "战利品室",
+              "boundsPx": [
+                552,
+                724,
+                786,
+                994
+              ]
+            },
+            {
+              "label": "战利品室",
+              "boundsPx": [
+                694,
+                897,
+                750,
+                953
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                524,
+                341,
+                580,
+                397
+              ]
+            },
+            {
+              "label": "书房",
+              "boundsPx": [
+                65,
+                460,
+                121,
+                516
+              ]
+            }
+          ],
+          "pointCount": 3
+        },
+        {
+          "id": "A",
+          "label": "阁楼",
+          "image": "base/bleasdale_farmhouse/A.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "8d054756fe84860f24f3c158d0d8c48ef1406f948cd2914ea11ded79e5a6a32c",
+          "zones": [
+            {
+              "label": "阁楼",
+              "boundsPx": [
+                88,
+                340,
+                691,
+                755
+              ]
+            },
+            {
+              "label": "卧室",
+              "boundsPx": [
+                691,
+                340,
+                944,
+                932
+              ]
+            },
+            {
+              "label": "卧室隔间",
+              "boundsPx": [
+                768,
+                760,
+                824,
+                816
+              ]
+            }
+          ],
+          "pointCount": 1
+        }
+      ]
+    },
+    {
+      "key": "point_hope",
+      "nameEn": "Point Hope",
+      "nameZh": "希望角灯塔",
+      "aliases": [
+        "Point Hope Lighthouse"
+      ],
+      "variant": "完整十层，禁止套用受限版",
+      "sources": [
+        "https://phasmopedia.com/en/maps/point-hope/",
+        "https://www.phasmopedia.com/en/maps/point-hope/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/hope.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "三楼",
+          "roomZh": "餐厅",
+          "detail": "橱柜旁",
+          "locationZh": "三楼 · 餐厅｜橱柜旁",
+          "x": 0.645,
+          "y": 0.2075,
+          "floorId": "F3",
+          "pin": 1,
+          "pixelX": 774,
+          "pixelY": 249,
+          "zone": "餐厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.645,
+          "displayY": 0.2075
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "六楼",
+          "roomZh": "主卧",
+          "detail": "梳妆台上",
+          "locationZh": "六楼 · 主卧｜梳妆台上",
+          "x": 0.4416667,
+          "y": 0.3425,
+          "floorId": "F6",
+          "pin": 2,
+          "pixelX": 530,
+          "pixelY": 411,
+          "zone": "主卧",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4416667,
+          "displayY": 0.3425
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "四楼",
+          "roomZh": "游戏室",
+          "detail": "架子上",
+          "locationZh": "四楼 · 游戏室｜架子上",
+          "x": 0.5266667,
+          "y": 0.5358333,
+          "floorId": "F4",
+          "pin": 3,
+          "pixelX": 632,
+          "pixelY": 643,
+          "zone": "游戏室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5266667,
+          "displayY": 0.5358333
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "五楼",
+          "roomZh": "浴室",
+          "detail": "浴室地面",
+          "locationZh": "五楼 · 浴室｜浴室地面",
+          "x": 0.505,
+          "y": 0.5033333,
+          "floorId": "F5",
+          "pin": 4,
+          "pixelX": 606,
+          "pixelY": 604,
+          "zone": "浴室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.505,
+          "displayY": 0.5033333
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "两张沙发之间的桌上",
+          "locationZh": "一楼 · 客厅｜两张沙发之间的桌上",
+          "x": 0.7291667,
+          "y": 0.7083333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 875,
+          "pixelY": 850,
+          "zone": "客厅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7291667,
+          "displayY": 0.7083333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "七楼",
+          "roomZh": "儿童卧室",
+          "detail": "木制抽屉柜上",
+          "locationZh": "七楼 · 儿童卧室｜木制抽屉柜上",
+          "x": 0.7791667,
+          "y": 0.3083333,
+          "floorId": "F7",
+          "pin": 6,
+          "pixelX": 935,
+          "pixelY": 370,
+          "zone": "儿童卧室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7791667,
+          "displayY": 0.3083333
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "八楼",
+          "roomZh": "维修室",
+          "detail": "摆有木马的工作桌上",
+          "locationZh": "八楼 · 维修室｜摆有木马的工作桌上",
+          "x": 0.7408333,
+          "y": 0.2841667,
+          "floorId": "F8",
+          "pin": 7,
+          "pixelX": 889,
+          "pixelY": 341,
+          "zone": "维修室",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7408333,
+          "displayY": 0.2841667
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼",
+          "image": "base/point_hope/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ec7c3385ff25fd1d8ddfe4fa0d8bbb50357a27265d974d94e71831768eaf7542",
+          "zones": [
+            {
+              "label": "卫浴",
+              "boundsPx": [
+                69,
+                442,
+                242,
+                629
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                69,
+                442,
+                541,
+                757
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                371,
+                284,
+                1131,
+                916
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                847,
+                822,
+                903,
+                878
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/point_hope/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7b63b6a07a4f50911f10625ddd1340d05bf0b20443c317ef6df0c3925d84e2bd",
+          "zones": [
+            {
+              "label": "厨房",
+              "boundsPx": [
+                100,
+                100,
+                1100,
+                1100
+              ]
+            }
+          ],
+          "pointCount": 0
+        },
+        {
+          "id": "F3",
+          "label": "三楼",
+          "image": "base/point_hope/F3.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7f3eca5fbe71afdc158031dae6c450945dcde742cdcd57d384f40c74313283ee",
+          "zones": [
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                102,
+                102,
+                1098,
+                1098
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                746,
+                221,
+                802,
+                277
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F4",
+          "label": "四楼",
+          "image": "base/point_hope/F4.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "929f6f3b39283018fc0e94dfea55e314796bd8e33acf557cb12fb5c489bc6f34",
+          "zones": [
+            {
+              "label": "游戏室",
+              "boundsPx": [
+                107,
+                107,
+                1093,
+                1093
+              ]
+            },
+            {
+              "label": "游戏室",
+              "boundsPx": [
+                604,
+                615,
+                660,
+                671
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F5",
+          "label": "五楼",
+          "image": "base/point_hope/F5.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "5c951888720788a2c3a69e1123c554a931719c807d830a0900c61330a107ad61",
+          "zones": [
+            {
+              "label": "浴室",
+              "boundsPx": [
+                223,
+                109,
+                1084,
+                906
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                139,
+                519,
+                1091,
+                1091
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                578,
+                576,
+                634,
+                632
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F6",
+          "label": "六楼",
+          "image": "base/point_hope/F6.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9832c701ef98bc46d76a70e8a72f77f0c14cef2ecfc0d275ee7401ee2e75b338",
+          "zones": [
+            {
+              "label": "主卧",
+              "boundsPx": [
+                112,
+                306,
+                888,
+                1088
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                119,
+                112,
+                1088,
+                600
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                502,
+                383,
+                558,
+                439
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F7",
+          "label": "七楼",
+          "image": "base/point_hope/F7.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "61bdcac5ff6a2df6466db54fbf439c7a54323752855e9d7cba1e543d85e38f0e",
+          "zones": [
+            {
+              "label": "儿童卧室",
+              "boundsPx": [
+                323,
+                118,
+                1082,
+                883
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                118,
+                474,
+                1026,
+                1082
+              ]
+            },
+            {
+              "label": "儿童卧室",
+              "boundsPx": [
+                907,
+                342,
+                963,
+                398
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F8",
+          "label": "八楼",
+          "image": "base/point_hope/F8.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9f2627f5cc201038af69d25d2b4ca60385f71b8dd113ee9990c3a6d5d7f2caf4",
+          "zones": [
+            {
+              "label": "维修室",
+              "boundsPx": [
+                124,
+                125,
+                1076,
+                1075
+              ]
+            },
+            {
+              "label": "维修室",
+              "boundsPx": [
+                861,
+                313,
+                917,
+                369
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F9",
+          "label": "九楼",
+          "image": "base/point_hope/F9.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "817f0d707244133f8c699d0846597011bf30fc2c29beda7aa94ea5ae7faf1dc2",
+          "zones": [
+            {
+              "label": "灯室下层",
+              "boundsPx": [
+                127,
+                127,
+                1073,
+                1073
+              ]
+            }
+          ],
+          "pointCount": 0
+        },
+        {
+          "id": "F10",
+          "label": "十楼",
+          "image": "base/point_hope/F10.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "244dba83f2361e94bd01b4a8c8b04aad57b5751de38c2b5b71b69a5c00331389",
+          "zones": [
+            {
+              "label": "灯室顶部",
+              "boundsPx": [
+                266,
+                261,
+                934,
+                931
+              ]
+            },
+            {
+              "label": "阳台",
+              "boundsPx": [
+                97,
+                97,
+                1103,
+                1103
+              ]
+            }
+          ],
+          "pointCount": 0
+        }
+      ]
+    },
+    {
+      "key": "prison",
+      "nameEn": "Prison",
+      "nameZh": "监狱",
+      "aliases": [],
+      "variant": "标准",
+      "sources": [
+        "https://phasmopedia.com/en/maps/prison/",
+        "https://www.phasmopedia.com/en/maps/prison/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/prison.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "一排座椅下方",
+          "locationZh": "一楼 · 入口大厅｜一排座椅下方",
+          "x": 0.2866667,
+          "y": 0.3233333,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 344,
+          "pixelY": 388,
+          "zone": "入口走廊",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2866667,
+          "displayY": 0.3233333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "桌上的黑色周转箱内",
+          "locationZh": "一楼 · 入口大厅｜桌上的黑色周转箱内",
+          "x": 0.7208333,
+          "y": 0.7483333,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 865,
+          "pixelY": 898,
+          "zone": "黑箱",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7208333,
+          "displayY": 0.7483333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "摆放周转箱的桌子后方地面",
+          "locationZh": "一楼 · 入口大厅｜摆放周转箱的桌子后方地面",
+          "x": 0.595,
+          "y": 0.6491667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 714,
+          "pixelY": 779,
+          "zone": "检查桌后",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.595,
+          "displayY": 0.6491667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "入口走廊",
+          "detail": "沿入口走到尽头看地面",
+          "locationZh": "一楼 · 入口走廊｜沿入口走到尽头看地面",
+          "x": 0.2441667,
+          "y": 0.1266667,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 293,
+          "pixelY": 152,
+          "zone": "走廊末端",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2441667,
+          "displayY": 0.1266667
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "蓝色周转箱内",
+          "locationZh": "一楼 · 入口大厅｜蓝色周转箱内",
+          "x": 0.6791667,
+          "y": 0.5191667,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 815,
+          "pixelY": 623,
+          "zone": "蓝箱",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6791667,
+          "displayY": 0.5191667
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "两个箱子之间的桌面",
+          "locationZh": "一楼 · 入口大厅｜两个箱子之间的桌面",
+          "x": 0.78,
+          "y": 0.6333333,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 936,
+          "pixelY": 760,
+          "zone": "桌面",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.78,
+          "displayY": 0.6333333
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "蓝色周转箱旁的桌面",
+          "locationZh": "一楼 · 入口大厅｜蓝色周转箱旁的桌面",
+          "x": 0.7908333,
+          "y": 0.415,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 949,
+          "pixelY": 498,
+          "zone": "蓝箱旁",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7908333,
+          "displayY": 0.415
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·入口放大",
+          "image": "base/prison/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "c1b5163e69d240f038f810e12729e68046d9e86e67cab8e7f837ff4c67d71505",
+          "zones": [
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                32,
+                20,
+                523,
+                83
+              ]
+            },
+            {
+              "label": "探视安检",
+              "boundsPx": [
+                32,
+                83,
+                128,
+                230
+              ]
+            },
+            {
+              "label": "访客区",
+              "boundsPx": [
+                32,
+                230,
+                128,
+                723
+              ]
+            },
+            {
+              "label": "检查室",
+              "boundsPx": [
+                32,
+                723,
+                128,
+                1043
+              ]
+            },
+            {
+              "label": "入口大厅",
+              "boundsPx": [
+                128,
+                83,
+                440,
+                1043
+              ]
+            },
+            {
+              "label": "行政走廊",
+              "boundsPx": [
+                440,
+                83,
+                523,
+                1043
+              ]
+            },
+            {
+              "label": "接待室",
+              "boundsPx": [
+                440,
+                402,
+                523,
+                563
+              ]
+            },
+            {
+              "label": "入口走廊",
+              "boundsPx": [
+                316,
+                360,
+                372,
+                416
+              ]
+            },
+            {
+              "label": "黑箱",
+              "boundsPx": [
+                837,
+                870,
+                893,
+                926
+              ]
+            },
+            {
+              "label": "检查桌后",
+              "boundsPx": [
+                686,
+                751,
+                742,
+                807
+              ]
+            },
+            {
+              "label": "走廊末端",
+              "boundsPx": [
+                265,
+                124,
+                321,
+                180
+              ]
+            },
+            {
+              "label": "蓝箱",
+              "boundsPx": [
+                787,
+                595,
+                843,
+                651
+              ]
+            },
+            {
+              "label": "桌面",
+              "boundsPx": [
+                908,
+                732,
+                964,
+                788
+              ]
+            },
+            {
+              "label": "蓝箱旁",
+              "boundsPx": [
+                921,
+                470,
+                977,
+                526
+              ]
+            }
+          ],
+          "pointCount": 7
+        },
+        {
+          "id": "L1",
+          "label": "一楼·总览",
+          "image": "base/prison/L1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ff1b03b3d7f8cda3a62758d36425cd15a3a39524e3763c11aea6565954ffb271",
+          "zones": [
+            {
+              "label": "甲区下层左",
+              "boundsPx": [
+                37,
+                159,
+                87,
+                576
+              ]
+            },
+            {
+              "label": "甲区走廊",
+              "boundsPx": [
+                37,
+                58,
+                325,
+                689
+              ]
+            },
+            {
+              "label": "甲区下层右",
+              "boundsPx": [
+                239,
+                159,
+                318,
+                576
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                427,
+                268,
+                744,
+                587
+              ]
+            },
+            {
+              "label": "乙区下层左",
+              "boundsPx": [
+                880,
+                158,
+                928,
+                576
+              ]
+            },
+            {
+              "label": "乙区走廊",
+              "boundsPx": [
+                846,
+                58,
+                1163,
+                689
+              ]
+            },
+            {
+              "label": "乙区下层右",
+              "boundsPx": [
+                1079,
+                158,
+                1156,
+                576
+              ]
+            },
+            {
+              "label": "中控室",
+              "boundsPx": [
+                534,
+                587,
+                636,
+                689
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                636,
+                584,
+                846,
+                689
+              ]
+            },
+            {
+              "label": "乙区浴室",
+              "boundsPx": [
+                1059,
+                585,
+                1163,
+                796
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                111,
+                587,
+                1059,
+                1007
+              ]
+            },
+            {
+              "label": "甲区浴室",
+              "boundsPx": [
+                172,
+                796,
+                427,
+                902
+              ]
+            },
+            {
+              "label": "探视安检",
+              "boundsPx": [
+                532,
+                796,
+                639,
+                845
+              ]
+            },
+            {
+              "label": "囚犯会面区",
+              "boundsPx": [
+                481,
+                796,
+                585,
+                1007
+              ]
+            },
+            {
+              "label": "访客区",
+              "boundsPx": [
+                585,
+                845,
+                639,
+                1007
+              ]
+            },
+            {
+              "label": "检查室",
+              "boundsPx": [
+                531,
+                1007,
+                639,
+                1111
+              ]
+            },
+            {
+              "label": "入口大厅",
+              "boundsPx": [
+                639,
+                796,
+                742,
+                1111
+              ]
+            },
+            {
+              "label": "行政走廊",
+              "boundsPx": [
+                742,
+                796,
+                954,
+                1111
+              ]
+            },
+            {
+              "label": "接待室",
+              "boundsPx": [
+                742,
+                901,
+                798,
+                954
+              ]
+            }
+          ],
+          "pointCount": 0
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/prison/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "a64f935e13ec47d691c92b8caf94c4d60caf25f197ed061b9a7f1755ad68d57d",
+          "zones": [
+            {
+              "label": "甲区上层左",
+              "boundsPx": [
+                37,
+                170,
+                165,
+                589
+              ]
+            },
+            {
+              "label": "甲区上层右",
+              "boundsPx": [
+                164,
+                169,
+                288,
+                588
+              ]
+            },
+            {
+              "label": "乙区上层左",
+              "boundsPx": [
+                880,
+                171,
+                1005,
+                589
+              ]
+            },
+            {
+              "label": "乙区上层右",
+              "boundsPx": [
+                1005,
+                169,
+                1130,
+                588
+              ]
+            },
+            {
+              "label": "食堂监控室",
+              "boundsPx": [
+                598,
+                454,
+                744,
+                599
+              ]
+            },
+            {
+              "label": "监狱长室",
+              "boundsPx": [
+                322,
+                598,
+                426,
+                704
+              ]
+            },
+            {
+              "label": "医务走廊",
+              "boundsPx": [
+                426,
+                599,
+                692,
+                809
+              ]
+            },
+            {
+              "label": "医务室",
+              "boundsPx": [
+                535,
+                602,
+                849,
+                809
+              ]
+            },
+            {
+              "label": "办公走廊",
+              "boundsPx": [
+                426,
+                809,
+                849,
+                1124
+              ]
+            },
+            {
+              "label": "主办公室",
+              "boundsPx": [
+                744,
+                809,
+                850,
+                1019
+              ]
+            },
+            {
+              "label": "办公区卫生间",
+              "boundsPx": [
+                531,
+                914,
+                636,
+                1018
+              ]
+            },
+            {
+              "label": "安保主管室",
+              "boundsPx": [
+                531,
+                1018,
+                636,
+                1124
+              ]
+            }
+          ],
+          "pointCount": 0
+        }
+      ]
+    },
+    {
+      "key": "brownstone_high_school",
+      "nameEn": "Brownstone High School",
+      "nameZh": "褐石高中",
+      "aliases": [],
+      "variant": "完整校区，禁止套用受限版",
+      "sources": [
+        "https://phasmopedia.com/en/maps/brownstone-high-school/",
+        "https://www.phasmopedia.com/en/maps/brownstone-high-school/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/high%20school.webp",
+        "https://phasmophobia.wattle.wiki/wiki/Brownstone_High_School"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "从正门朝里看，绕到右柱背面",
+          "locationZh": "一楼 · 门厅｜从正门朝里看，绕到右柱背面",
+          "x": 0.6175,
+          "y": 0.3341667,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 741,
+          "pixelY": 401,
+          "zone": "右柱后",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6175,
+          "displayY": 0.3341667
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "进门右手边，靠右墙长椅上",
+          "locationZh": "一楼 · 门厅｜进门右手边，靠右墙长椅上",
+          "x": 0.6966667,
+          "y": 0.5458333,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 836,
+          "pixelY": 655,
+          "zone": "右椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6966667,
+          "displayY": 0.5458333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "从正门朝里看，绕到左柱背面",
+          "locationZh": "一楼 · 门厅｜从正门朝里看，绕到左柱背面",
+          "x": 0.4041667,
+          "y": 0.345,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 485,
+          "pixelY": 414,
+          "zone": "左柱后",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4041667,
+          "displayY": 0.345
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "门厅尽头",
+          "detail": "门厅与主走廊交界的地面，后墙长椅前",
+          "locationZh": "一楼 · 门厅尽头｜门厅与主走廊交界的地面，后墙长椅前",
+          "x": 0.505,
+          "y": 0.215,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 606,
+          "pixelY": 258,
+          "zone": "门厅尽头",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.505,
+          "displayY": 0.215
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "进门左手边，靠左墙长椅上",
+          "locationZh": "一楼 · 门厅｜进门左手边，靠左墙长椅上",
+          "x": 0.3158333,
+          "y": 0.5,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 379,
+          "pixelY": 600,
+          "zone": "左椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3158333,
+          "displayY": 0.5
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "主走廊后墙",
+          "detail": "直走穿过门厅，到主走廊对面的靠墙长椅",
+          "locationZh": "一楼 · 主走廊后墙｜直走穿过门厅，到主走廊对面的靠墙长椅",
+          "x": 0.5191667,
+          "y": 0.1125,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 623,
+          "pixelY": 135,
+          "zone": "后墙长椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5191667,
+          "displayY": 0.1125
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "右柱朝正门的一面，箱子上",
+          "locationZh": "一楼 · 门厅｜右柱朝正门的一面，箱子上",
+          "x": 0.6175,
+          "y": 0.4375,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 741,
+          "pixelY": 525,
+          "zone": "箱子",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6175,
+          "displayY": 0.4375
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·门厅放大",
+          "image": "base/brownstone_high_school/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "b95f35cbb6c38a1b141d9654400c12839b5a3dcf1f712bd3d5445ffeea2f209d",
+          "zones": [
+            {
+              "label": "男更衣室",
+              "boundsPx": [
+                119,
+                25,
+                146,
+                94
+              ]
+            },
+            {
+              "label": "体育馆",
+              "boundsPx": [
+                146,
+                25,
+                1060,
+                94
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                1060,
+                25,
+                1081,
+                94
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                119,
+                94,
+                1081,
+                276
+              ]
+            },
+            {
+              "label": "1教室",
+              "boundsPx": [
+                119,
+                276,
+                324,
+                656
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                317,
+                276,
+                897,
+                1022
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                889,
+                276,
+                1081,
+                656
+              ]
+            },
+            {
+              "label": "右柱后",
+              "boundsPx": [
+                713,
+                373,
+                769,
+                429
+              ]
+            },
+            {
+              "label": "右椅",
+              "boundsPx": [
+                808,
+                627,
+                864,
+                683
+              ]
+            },
+            {
+              "label": "左柱后",
+              "boundsPx": [
+                457,
+                386,
+                513,
+                442
+              ]
+            },
+            {
+              "label": "门厅尽头",
+              "boundsPx": [
+                578,
+                230,
+                634,
+                286
+              ]
+            },
+            {
+              "label": "左椅",
+              "boundsPx": [
+                351,
+                572,
+                407,
+                628
+              ]
+            },
+            {
+              "label": "后墙长椅",
+              "boundsPx": [
+                595,
+                107,
+                651,
+                163
+              ]
+            },
+            {
+              "label": "箱子",
+              "boundsPx": [
+                713,
+                497,
+                769,
+                553
+              ]
+            }
+          ],
+          "pointCount": 7
+        },
+        {
+          "id": "L1",
+          "label": "一楼·总览",
+          "image": "base/brownstone_high_school/L1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "59afec2a635b846de8e0ab297b5ffda4a7b8596a21009b4c5538143e4dc1f3ea",
+          "zones": [
+            {
+              "label": "17教室",
+              "boundsPx": [
+                36,
+                224,
+                144,
+                334
+              ]
+            },
+            {
+              "label": "16教室",
+              "boundsPx": [
+                36,
+                334,
+                144,
+                441
+              ]
+            },
+            {
+              "label": "15教室",
+              "boundsPx": [
+                36,
+                441,
+                144,
+                546
+              ]
+            },
+            {
+              "label": "14教室",
+              "boundsPx": [
+                36,
+                546,
+                144,
+                652
+              ]
+            },
+            {
+              "label": "13教室",
+              "boundsPx": [
+                36,
+                652,
+                144,
+                760
+              ]
+            },
+            {
+              "label": "12教室",
+              "boundsPx": [
+                36,
+                760,
+                144,
+                871
+              ]
+            },
+            {
+              "label": "左走廊",
+              "boundsPx": [
+                144,
+                224,
+                465,
+                871
+              ]
+            },
+            {
+              "label": "科学二室",
+              "boundsPx": [
+                203,
+                224,
+                521,
+                331
+              ]
+            },
+            {
+              "label": "19教室",
+              "boundsPx": [
+                197,
+                387,
+                305,
+                495
+              ]
+            },
+            {
+              "label": "男教工厕",
+              "boundsPx": [
+                197,
+                495,
+                305,
+                546
+              ]
+            },
+            {
+              "label": "男厕",
+              "boundsPx": [
+                197,
+                546,
+                305,
+                602
+              ]
+            },
+            {
+              "label": "女更衣室",
+              "boundsPx": [
+                305,
+                387,
+                465,
+                548
+              ]
+            },
+            {
+              "label": "男更衣室",
+              "boundsPx": [
+                305,
+                548,
+                465,
+                707
+              ]
+            },
+            {
+              "label": "体育馆",
+              "boundsPx": [
+                465,
+                224,
+                732,
+                707
+              ]
+            },
+            {
+              "label": "科学一室",
+              "boundsPx": [
+                679,
+                224,
+                999,
+                331
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                732,
+                387,
+                889,
+                707
+              ]
+            },
+            {
+              "label": "18教室",
+              "boundsPx": [
+                889,
+                387,
+                995,
+                495
+              ]
+            },
+            {
+              "label": "女教工厕",
+              "boundsPx": [
+                889,
+                495,
+                995,
+                544
+              ]
+            },
+            {
+              "label": "女厕",
+              "boundsPx": [
+                889,
+                544,
+                995,
+                602
+              ]
+            },
+            {
+              "label": "右走廊",
+              "boundsPx": [
+                732,
+                224,
+                1055,
+                871
+              ]
+            },
+            {
+              "label": "11教室",
+              "boundsPx": [
+                1055,
+                224,
+                1164,
+                337
+              ]
+            },
+            {
+              "label": "10教室",
+              "boundsPx": [
+                1055,
+                337,
+                1164,
+                443
+              ]
+            },
+            {
+              "label": "9教室",
+              "boundsPx": [
+                1055,
+                443,
+                1164,
+                550
+              ]
+            },
+            {
+              "label": "8教室",
+              "boundsPx": [
+                1055,
+                550,
+                1164,
+                655
+              ]
+            },
+            {
+              "label": "7教室",
+              "boundsPx": [
+                1055,
+                655,
+                1164,
+                762
+              ]
+            },
+            {
+              "label": "6教室",
+              "boundsPx": [
+                1055,
+                762,
+                1164,
+                871
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                144,
+                602,
+                1055,
+                761
+              ]
+            },
+            {
+              "label": "3教室",
+              "boundsPx": [
+                197,
+                761,
+                305,
+                871
+              ]
+            },
+            {
+              "label": "2教室",
+              "boundsPx": [
+                305,
+                761,
+                409,
+                871
+              ]
+            },
+            {
+              "label": "1教室",
+              "boundsPx": [
+                409,
+                761,
+                517,
+                871
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                515,
+                761,
+                684,
+                978
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                682,
+                761,
+                789,
+                871
+              ]
+            },
+            {
+              "label": "4教室",
+              "boundsPx": [
+                789,
+                761,
+                895,
+                871
+              ]
+            },
+            {
+              "label": "5教室",
+              "boundsPx": [
+                895,
+                761,
+                1002,
+                871
+              ]
+            }
+          ],
+          "pointCount": 0
+        },
+        {
+          "id": "F2",
+          "label": "二楼",
+          "image": "base/brownstone_high_school/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ff2df4c7d5367a44eda99139c14b1a8c211465bb64506bc532c2e9497df343e2",
+          "zones": [
+            {
+              "label": "37教室",
+              "boundsPx": [
+                36,
+                222,
+                143,
+                333
+              ]
+            },
+            {
+              "label": "36教室",
+              "boundsPx": [
+                36,
+                333,
+                143,
+                441
+              ]
+            },
+            {
+              "label": "35教室",
+              "boundsPx": [
+                36,
+                441,
+                143,
+                547
+              ]
+            },
+            {
+              "label": "34教室",
+              "boundsPx": [
+                36,
+                547,
+                143,
+                652
+              ]
+            },
+            {
+              "label": "33教室",
+              "boundsPx": [
+                36,
+                652,
+                143,
+                759
+              ]
+            },
+            {
+              "label": "32教室",
+              "boundsPx": [
+                36,
+                759,
+                143,
+                871
+              ]
+            },
+            {
+              "label": "左走廊",
+              "boundsPx": [
+                143,
+                222,
+                304,
+                871
+              ]
+            },
+            {
+              "label": "科学四室",
+              "boundsPx": [
+                202,
+                222,
+                521,
+                330
+              ]
+            },
+            {
+              "label": "储物一室",
+              "boundsPx": [
+                198,
+                387,
+                304,
+                494
+              ]
+            },
+            {
+              "label": "男教工厕",
+              "boundsPx": [
+                198,
+                494,
+                304,
+                545
+              ]
+            },
+            {
+              "label": "男厕",
+              "boundsPx": [
+                198,
+                545,
+                304,
+                602
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                143,
+                330,
+                1055,
+                760
+              ]
+            },
+            {
+              "label": "科学三室",
+              "boundsPx": [
+                678,
+                222,
+                999,
+                330
+              ]
+            },
+            {
+              "label": "储物二室",
+              "boundsPx": [
+                889,
+                387,
+                995,
+                494
+              ]
+            },
+            {
+              "label": "女教工厕",
+              "boundsPx": [
+                889,
+                494,
+                995,
+                544
+              ]
+            },
+            {
+              "label": "女厕",
+              "boundsPx": [
+                889,
+                544,
+                995,
+                601
+              ]
+            },
+            {
+              "label": "右走廊",
+              "boundsPx": [
+                889,
+                222,
+                1055,
+                871
+              ]
+            },
+            {
+              "label": "31教室",
+              "boundsPx": [
+                1055,
+                222,
+                1164,
+                335
+              ]
+            },
+            {
+              "label": "30教室",
+              "boundsPx": [
+                1055,
+                335,
+                1164,
+                442
+              ]
+            },
+            {
+              "label": "29教室",
+              "boundsPx": [
+                1055,
+                442,
+                1164,
+                549
+              ]
+            },
+            {
+              "label": "28教室",
+              "boundsPx": [
+                1055,
+                549,
+                1164,
+                654
+              ]
+            },
+            {
+              "label": "27教室",
+              "boundsPx": [
+                1055,
+                654,
+                1164,
+                760
+              ]
+            },
+            {
+              "label": "26教室",
+              "boundsPx": [
+                1055,
+                760,
+                1164,
+                871
+              ]
+            },
+            {
+              "label": "22教室",
+              "boundsPx": [
+                195,
+                760,
+                304,
+                871
+              ]
+            },
+            {
+              "label": "21教室",
+              "boundsPx": [
+                304,
+                760,
+                409,
+                871
+              ]
+            },
+            {
+              "label": "20教室",
+              "boundsPx": [
+                409,
+                760,
+                518,
+                871
+              ]
+            },
+            {
+              "label": "阶梯教室",
+              "boundsPx": [
+                515,
+                760,
+                684,
+                978
+              ]
+            },
+            {
+              "label": "23教室",
+              "boundsPx": [
+                682,
+                760,
+                788,
+                871
+              ]
+            },
+            {
+              "label": "24教室",
+              "boundsPx": [
+                788,
+                760,
+                895,
+                871
+              ]
+            },
+            {
+              "label": "25教室",
+              "boundsPx": [
+                895,
+                760,
+                1002,
+                871
+              ]
+            }
+          ],
+          "pointCount": 0
+        }
+      ]
+    },
+    {
+      "key": "sunny_meadows_mental_institution",
+      "nameEn": "Sunny Meadows Mental Institution",
+      "nameZh": "阳光牧场精神病院",
+      "aliases": [
+        "Sunny Meadows"
+      ],
+      "variant": "完整院区",
+      "sources": [
+        "https://phasmopedia.com/en/maps/sunny-meadows/",
+        "https://www.phasmopedia.com/en/maps/sunny-meadows/",
+        "https://en.number13.de/phasmophobia-cursed-posessions-in-sunny-meadows-with-map/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/yangguang22.webp"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵右侧地面",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵右侧地面",
+          "x": 0.5708333,
+          "y": 0.6408333,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 685,
+          "pixelY": 769,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5708333,
+          "displayY": 0.6408333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵左侧",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵左侧",
+          "x": 0.61,
+          "y": 0.38,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 732,
+          "pixelY": 456,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.61,
+          "displayY": 0.38
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵左下方靠台阶",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵左下方靠台阶",
+          "x": 0.3966667,
+          "y": 0.4041667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 476,
+          "pixelY": 485,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3966667,
+          "displayY": 0.4041667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "大十字架前方平台中央地面",
+          "locationZh": "一楼 · 礼拜堂｜大十字架前方平台中央地面",
+          "x": 0.5058333,
+          "y": 0.505,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 607,
+          "pixelY": 606,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5058333,
+          "displayY": 0.505
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵右下方靠台阶",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵右下方靠台阶",
+          "x": 0.4016667,
+          "y": 0.5958333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 482,
+          "pixelY": 715,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4016667,
+          "displayY": 0.5958333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "红阵上方靠近大十字架",
+          "locationZh": "一楼 · 礼拜堂｜红阵上方靠近大十字架",
+          "x": 0.6483333,
+          "y": 0.5241667,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 778,
+          "pixelY": 629,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6483333,
+          "displayY": 0.5241667
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "大十字架正下方，靠着底座",
+          "locationZh": "一楼 · 礼拜堂｜大十字架正下方，靠着底座",
+          "x": 0.77,
+          "y": 0.505,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 924,
+          "pixelY": 606,
+          "zone": "十字架",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.77,
+          "displayY": 0.505
+        }
+      ],
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·礼拜堂放大",
+          "image": "base/sunny_meadows_mental_institution/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9c1753325ea506ca5a4b30117c235c4b39c4ee7465e8091d84409a8de9d8f871",
+          "zones": [
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                657,
+                741,
+                713,
+                797
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                704,
+                428,
+                760,
+                484
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                448,
+                457,
+                504,
+                513
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                579,
+                578,
+                635,
+                634
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                454,
+                687,
+                510,
+                743
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                750,
+                601,
+                806,
+                657
+              ]
+            },
+            {
+              "label": "十字架",
+              "boundsPx": [
+                896,
+                578,
+                952,
+                634
+              ]
+            }
+          ],
+          "pointCount": 7
+        },
+        {
+          "id": "L1",
+          "label": "一楼·总览",
+          "image": "base/sunny_meadows_mental_institution/L1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "89ce9d322c02c07e8f51a6bc72bfc6169e91b99940424b1c5b93e476003e0e1b",
+          "zones": [],
+          "pointCount": 0
+        },
+        {
+          "id": "B1",
+          "label": "地下室",
+          "image": "base/sunny_meadows_mental_institution/B1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "aeba89264266732041e493f8bc750b46f27839cdef1bea952030cf576b6d8ce4",
+          "zones": [],
+          "pointCount": 0
+        }
+      ]
+    },
+    {
+      "key": "point_hope_restricted",
+      "nameEn": "Point Hope Restricted",
+      "nameZh": "希望角灯塔（限制区域）",
+      "aliases": [
+        "Point Hope - Restricted",
+        "Point Hope (Restricted)",
+        "Point Hope Lighthouse Restricted"
+      ],
+      "variant": "受限版",
+      "sources": [
+        "https://phasmopedia.com/en/maps/point-hope/",
+        "https://www.destructoid.com/all-phasmophobia-point-hope-restricted-cursed-possession-locations/",
+        "https://phasmophobia.wattle.wiki/wiki/Point_Hope"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "三楼",
+          "roomZh": "餐厅",
+          "detail": "靠在餐桌右侧的蓝色橱柜底部",
+          "locationZh": "三楼 · 餐厅｜靠在餐桌右侧的蓝色橱柜底部",
+          "x": 0.645,
+          "y": 0.2075,
+          "floorId": "F3",
+          "pin": 1,
+          "pixelX": 774,
+          "pixelY": 249,
+          "zone": "蓝色橱柜",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.645,
+          "displayY": 0.2075
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "三楼",
+          "roomZh": "餐厅",
+          "detail": "到达三楼后看左手边，楼梯旁的深棕长桌上",
+          "locationZh": "三楼 · 餐厅｜到达三楼后看左手边，楼梯旁的深棕长桌上",
+          "x": 0.3008333,
+          "y": 0.6583333,
+          "floorId": "F3",
+          "pin": 2,
+          "pixelX": 361,
+          "pixelY": 790,
+          "zone": "长桌",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3008333,
+          "displayY": 0.6583333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "三楼",
+          "roomZh": "餐厅",
+          "detail": "后墙白蓝餐盘架下，深蓝座椅下方地面",
+          "locationZh": "三楼 · 餐厅｜后墙白蓝餐盘架下，深蓝座椅下方地面",
+          "x": 0.4533333,
+          "y": 0.2533333,
+          "floorId": "F3",
+          "pin": 3,
+          "pixelX": 544,
+          "pixelY": 304,
+          "zone": "蓝椅下",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4533333,
+          "displayY": 0.2533333
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "二楼",
+          "roomZh": "厨房",
+          "detail": "厨房水槽旁地面",
+          "locationZh": "二楼 · 厨房｜厨房水槽旁地面",
+          "x": 0.6216667,
+          "y": 0.29,
+          "floorId": "F2",
+          "pin": 4,
+          "pixelX": 746,
+          "pixelY": 348,
+          "zone": "厨房",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6216667,
+          "displayY": 0.29
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "两张深绿色沙发之间的小边桌，与猴爪同桌",
+          "locationZh": "一楼 · 客厅｜两张深绿色沙发之间的小边桌，与猴爪同桌",
+          "x": 0.7291667,
+          "y": 0.7083333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 875,
+          "pixelY": 850,
+          "zone": "共用边桌",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7291667,
+          "displayY": 0.7083333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "楼梯旁的棕色藤篮上",
+          "locationZh": "一楼 · 客厅｜楼梯旁的棕色藤篮上",
+          "x": 0.8208333,
+          "y": 0.4566667,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 985,
+          "pixelY": 548,
+          "zone": "藤篮",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.8208333,
+          "displayY": 0.4566667
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "客厅",
+          "detail": "两张深绿色沙发之间的小边桌，与塔罗牌同桌",
+          "locationZh": "一楼 · 客厅｜两张深绿色沙发之间的小边桌，与塔罗牌同桌",
+          "x": 0.7291667,
+          "y": 0.7083333,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 875,
+          "pixelY": 850,
+          "zone": "共用边桌",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7941667,
+          "displayY": 0.7733333
+        }
+      ],
+      "notes": "仅开放前三层。猴爪与塔罗牌共用一张边桌，图标分开显示。",
+      "parentKey": "point_hope",
+      "restricted": true,
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·客厅",
+          "image": "base/point_hope_restricted/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "1d29f0db849332844314cb788f9eb6063eab6c1b9f233492223ae0b3a1678753",
+          "zones": [
+            {
+              "label": "卫浴",
+              "boundsPx": [
+                69,
+                442,
+                242,
+                629
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                69,
+                442,
+                541,
+                757
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                371,
+                284,
+                1131,
+                916
+              ]
+            },
+            {
+              "label": "共用边桌",
+              "boundsPx": [
+                847,
+                822,
+                903,
+                878
+              ]
+            },
+            {
+              "label": "藤篮",
+              "boundsPx": [
+                957,
+                520,
+                1013,
+                576
+              ]
+            },
+            {
+              "label": "共用边桌",
+              "boundsPx": [
+                847,
+                822,
+                903,
+                878
+              ]
+            }
+          ],
+          "pointCount": 3
+        },
+        {
+          "id": "F2",
+          "label": "二楼·厨房",
+          "image": "base/point_hope_restricted/F2.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7b63b6a07a4f50911f10625ddd1340d05bf0b20443c317ef6df0c3925d84e2bd",
+          "zones": [
+            {
+              "label": "厨房",
+              "boundsPx": [
+                100,
+                100,
+                1100,
+                1100
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                718,
+                320,
+                774,
+                376
+              ]
+            }
+          ],
+          "pointCount": 1
+        },
+        {
+          "id": "F3",
+          "label": "三楼·餐厅",
+          "image": "base/point_hope_restricted/F3.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7f3eca5fbe71afdc158031dae6c450945dcde742cdcd57d384f40c74313283ee",
+          "zones": [
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                102,
+                102,
+                1098,
+                1098
+              ]
+            },
+            {
+              "label": "蓝色橱柜",
+              "boundsPx": [
+                746,
+                221,
+                802,
+                277
+              ]
+            },
+            {
+              "label": "长桌",
+              "boundsPx": [
+                333,
+                762,
+                389,
+                818
+              ]
+            },
+            {
+              "label": "蓝椅下",
+              "boundsPx": [
+                516,
+                276,
+                572,
+                332
+              ]
+            }
+          ],
+          "pointCount": 3
+        }
+      ]
+    },
+    {
+      "key": "prison_restricted",
+      "nameEn": "Prison Restricted",
+      "nameZh": "监狱（限制区域）",
+      "aliases": [
+        "Prison - Restricted",
+        "Prison (Restricted)"
+      ],
+      "variant": "受限版",
+      "sources": [
+        "https://phasmopedia.com/en/maps/prison/",
+        "https://www.destructoid.com/all-phasmophobia-prison-restricted-cursed-possession-locations/",
+        "https://phasmophobia.wattle.wiki/wiki/Prison"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "大厅中央座椅区，靠后偏右的椅子下",
+          "locationZh": "一楼 · 入口大厅｜大厅中央座椅区，靠后偏右的椅子下",
+          "x": 0.2866667,
+          "y": 0.3233333,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 344,
+          "pixelY": 388,
+          "zone": "后排座椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2866667,
+          "displayY": 0.3233333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "入口检查桌",
+          "detail": "进门左转，找桌面黑黄配色的箱子内部",
+          "locationZh": "一楼 · 入口检查桌｜进门左转，找桌面黑黄配色的箱子内部",
+          "x": 0.7208333,
+          "y": 0.7483333,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 865,
+          "pixelY": 898,
+          "zone": "黑黄箱",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7208333,
+          "displayY": 0.7483333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "入口检查桌",
+          "detail": "绕到左边检查桌背后，低头看地面",
+          "locationZh": "一楼 · 入口检查桌｜绕到左边检查桌背后，低头看地面",
+          "x": 0.595,
+          "y": 0.6491667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 714,
+          "pixelY": 779,
+          "zone": "检查桌后方",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.595,
+          "displayY": 0.6491667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "入口大厅",
+          "detail": "向北走到大厅最深处，靠后墙地面",
+          "locationZh": "一楼 · 入口大厅｜向北走到大厅最深处，靠后墙地面",
+          "x": 0.2441667,
+          "y": 0.1266667,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 293,
+          "pixelY": 152,
+          "zone": "大厅尽头",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.2441667,
+          "displayY": 0.1266667
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "入口检查桌",
+          "detail": "进门左手桌上的蓝灰色周转箱内",
+          "locationZh": "一楼 · 入口检查桌｜进门左手桌上的蓝灰色周转箱内",
+          "x": 0.6791667,
+          "y": 0.5191667,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 815,
+          "pixelY": 623,
+          "zone": "蓝灰箱",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6791667,
+          "displayY": 0.5191667
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "入口检查桌",
+          "detail": "左手桌两个箱子之间的棕色桌面",
+          "locationZh": "一楼 · 入口检查桌｜左手桌两个箱子之间的棕色桌面",
+          "x": 0.78,
+          "y": 0.6333333,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 936,
+          "pixelY": 760,
+          "zone": "两箱之间",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.78,
+          "displayY": 0.6333333
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "入口检查桌",
+          "detail": "装塔罗牌的蓝灰箱旁边，找桌面而非箱内",
+          "locationZh": "一楼 · 入口检查桌｜装塔罗牌的蓝灰箱旁边，找桌面而非箱内",
+          "x": 0.7908333,
+          "y": 0.415,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 949,
+          "pixelY": 498,
+          "zone": "箱旁桌面",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.7908333,
+          "displayY": 0.415
+        }
+      ],
+      "notes": "各分区共用入口大厅。进门左侧五件集中在同一张桌子周围，图中已展开。",
+      "parentKey": "prison",
+      "restricted": true,
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·入口放大",
+          "image": "base/prison_restricted/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "c1b5163e69d240f038f810e12729e68046d9e86e67cab8e7f837ff4c67d71505",
+          "zones": [
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                32,
+                20,
+                523,
+                83
+              ]
+            },
+            {
+              "label": "探视安检",
+              "boundsPx": [
+                32,
+                83,
+                128,
+                230
+              ]
+            },
+            {
+              "label": "访客区",
+              "boundsPx": [
+                32,
+                230,
+                128,
+                723
+              ]
+            },
+            {
+              "label": "检查室",
+              "boundsPx": [
+                32,
+                723,
+                128,
+                1043
+              ]
+            },
+            {
+              "label": "入口大厅",
+              "boundsPx": [
+                128,
+                83,
+                440,
+                1043
+              ]
+            },
+            {
+              "label": "行政走廊",
+              "boundsPx": [
+                440,
+                83,
+                523,
+                1043
+              ]
+            },
+            {
+              "label": "接待室",
+              "boundsPx": [
+                440,
+                402,
+                523,
+                563
+              ]
+            },
+            {
+              "label": "后排座椅",
+              "boundsPx": [
+                316,
+                360,
+                372,
+                416
+              ]
+            },
+            {
+              "label": "黑黄箱",
+              "boundsPx": [
+                837,
+                870,
+                893,
+                926
+              ]
+            },
+            {
+              "label": "检查桌后方",
+              "boundsPx": [
+                686,
+                751,
+                742,
+                807
+              ]
+            },
+            {
+              "label": "大厅尽头",
+              "boundsPx": [
+                265,
+                124,
+                321,
+                180
+              ]
+            },
+            {
+              "label": "蓝灰箱",
+              "boundsPx": [
+                787,
+                595,
+                843,
+                651
+              ]
+            },
+            {
+              "label": "两箱之间",
+              "boundsPx": [
+                908,
+                732,
+                964,
+                788
+              ]
+            },
+            {
+              "label": "箱旁桌面",
+              "boundsPx": [
+                921,
+                470,
+                977,
+                526
+              ]
+            }
+          ],
+          "pointCount": 7
+        }
+      ]
+    },
+    {
+      "key": "brownstone_high_school_restricted",
+      "nameEn": "Brownstone High School Restricted",
+      "nameZh": "褐石高中（限制区域）",
+      "aliases": [
+        "Brownstone High School - Restricted",
+        "Brownstone High School (Restricted)"
+      ],
+      "variant": "受限版",
+      "sources": [
+        "https://phasmopedia.com/en/maps/brownstone-high-school/",
+        "https://www.destructoid.com/all-phasmophobia-brownstone-high-school-restricted-cursed-possession-locations/",
+        "https://phasmophobia.wattle.wiki/wiki/High_School",
+        "https://phasmophobia.wattle.wiki/wiki/Brownstone_High_School"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "从正门朝里看，绕到右柱背面",
+          "locationZh": "一楼 · 门厅｜从正门朝里看，绕到右柱背面",
+          "x": 0.6175,
+          "y": 0.3341667,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 741,
+          "pixelY": 401,
+          "zone": "右柱后",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6175,
+          "displayY": 0.3341667
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "进门右手边，靠右墙长椅上",
+          "locationZh": "一楼 · 门厅｜进门右手边，靠右墙长椅上",
+          "x": 0.6966667,
+          "y": 0.5458333,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 836,
+          "pixelY": 655,
+          "zone": "右椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6966667,
+          "displayY": 0.5458333
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "从正门朝里看，绕到左柱背面",
+          "locationZh": "一楼 · 门厅｜从正门朝里看，绕到左柱背面",
+          "x": 0.4041667,
+          "y": 0.345,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 485,
+          "pixelY": 414,
+          "zone": "左柱后",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4041667,
+          "displayY": 0.345
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "门厅尽头",
+          "detail": "门厅与主走廊交界的地面，后墙长椅前",
+          "locationZh": "一楼 · 门厅尽头｜门厅与主走廊交界的地面，后墙长椅前",
+          "x": 0.505,
+          "y": 0.215,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 606,
+          "pixelY": 258,
+          "zone": "门厅尽头",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.505,
+          "displayY": 0.215
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "进门左手边，靠左墙长椅上",
+          "locationZh": "一楼 · 门厅｜进门左手边，靠左墙长椅上",
+          "x": 0.3158333,
+          "y": 0.5,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 379,
+          "pixelY": 600,
+          "zone": "左椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3158333,
+          "displayY": 0.5
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "主走廊后墙",
+          "detail": "直走穿过门厅，到主走廊对面的靠墙长椅",
+          "locationZh": "一楼 · 主走廊后墙｜直走穿过门厅，到主走廊对面的靠墙长椅",
+          "x": 0.5191667,
+          "y": 0.1125,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 623,
+          "pixelY": 135,
+          "zone": "后墙长椅",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5191667,
+          "displayY": 0.1125
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "门厅",
+          "detail": "右柱朝正门的一面，箱子上",
+          "locationZh": "一楼 · 门厅｜右柱朝正门的一面，箱子上",
+          "x": 0.6175,
+          "y": 0.4375,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 741,
+          "pixelY": 525,
+          "zone": "箱子",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6175,
+          "displayY": 0.4375
+        }
+      ],
+      "notes": "正门能进时选择门厅。正门封闭时依可进入的侧门切换左楼梯或右楼梯。",
+      "parentKey": "brownstone_high_school",
+      "restricted": true,
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·正门门厅",
+          "image": "base/brownstone_high_school_restricted/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "b95f35cbb6c38a1b141d9654400c12839b5a3dcf1f712bd3d5445ffeea2f209d",
+          "zones": [
+            {
+              "label": "男更衣室",
+              "boundsPx": [
+                119,
+                25,
+                146,
+                94
+              ]
+            },
+            {
+              "label": "体育馆",
+              "boundsPx": [
+                146,
+                25,
+                1060,
+                94
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                1060,
+                25,
+                1081,
+                94
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                119,
+                94,
+                1081,
+                276
+              ]
+            },
+            {
+              "label": "1教室",
+              "boundsPx": [
+                119,
+                276,
+                324,
+                656
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                317,
+                276,
+                897,
+                1022
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                889,
+                276,
+                1081,
+                656
+              ]
+            },
+            {
+              "label": "右柱后",
+              "boundsPx": [
+                713,
+                373,
+                769,
+                429
+              ]
+            },
+            {
+              "label": "右椅",
+              "boundsPx": [
+                808,
+                627,
+                864,
+                683
+              ]
+            },
+            {
+              "label": "左柱后",
+              "boundsPx": [
+                457,
+                386,
+                513,
+                442
+              ]
+            },
+            {
+              "label": "门厅尽头",
+              "boundsPx": [
+                578,
+                230,
+                634,
+                286
+              ]
+            },
+            {
+              "label": "左椅",
+              "boundsPx": [
+                351,
+                572,
+                407,
+                628
+              ]
+            },
+            {
+              "label": "后墙长椅",
+              "boundsPx": [
+                595,
+                107,
+                651,
+                163
+              ]
+            },
+            {
+              "label": "箱子",
+              "boundsPx": [
+                713,
+                497,
+                769,
+                553
+              ]
+            }
+          ],
+          "pointCount": 7
+        }
+      ],
+      "layoutId": "lobby",
+      "layoutLabel": "正门开放",
+      "requiresLayoutChoice": true,
+      "alternateLayouts": [
+        {
+          "layoutId": "left",
+          "layoutLabel": "左侧楼梯",
+          "floors": [
+            {
+              "id": "F1",
+              "label": "一楼·左楼梯",
+              "image": "base/school_21/F1.png",
+              "width": 1200,
+              "height": 1200,
+              "sha256": "afd74b6d83ba056ab67313ce07a1fc8249fe60eb9bcbe77000a2473029c9a6b6",
+              "zones": [
+                {
+                  "label": "14教室",
+                  "boundsPx": [
+                    240,
+                    0,
+                    394,
+                    55
+                  ]
+                },
+                {
+                  "label": "13教室",
+                  "boundsPx": [
+                    240,
+                    55,
+                    394,
+                    329
+                  ]
+                },
+                {
+                  "label": "12教室",
+                  "boundsPx": [
+                    240,
+                    329,
+                    394,
+                    616
+                  ]
+                },
+                {
+                  "label": "左走廊",
+                  "boundsPx": [
+                    394,
+                    0,
+                    530,
+                    616
+                  ]
+                },
+                {
+                  "label": "男更衣室",
+                  "boundsPx": [
+                    807,
+                    0,
+                    960,
+                    196
+                  ]
+                },
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    394,
+                    0,
+                    960,
+                    332
+                  ]
+                },
+                {
+                  "label": "3教室",
+                  "boundsPx": [
+                    530,
+                    332,
+                    807,
+                    616
+                  ]
+                },
+                {
+                  "label": "2教室",
+                  "boundsPx": [
+                    807,
+                    332,
+                    960,
+                    616
+                  ]
+                },
+                {
+                  "label": "椅旁",
+                  "boundsPx": [
+                    1028,
+                    992,
+                    1084,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    880,
+                    937,
+                    936,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅下",
+                  "boundsPx": [
+                    432,
+                    992,
+                    488,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    735,
+                    937,
+                    791,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅中",
+                  "boundsPx": [
+                    572,
+                    937,
+                    628,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅左",
+                  "boundsPx": [
+                    262,
+                    937,
+                    318,
+                    993
+                  ]
+                }
+              ],
+              "pointCount": 6
+            },
+            {
+              "id": "F2",
+              "label": "二楼·左翼",
+              "image": "base/school_21/F2.png",
+              "width": 1200,
+              "height": 1200,
+              "sha256": "43efad8ead383f2fdbed1a69df6ff7874bc7db447aae08f9d148ae26df53311a",
+              "zones": [
+                {
+                  "label": "34教室",
+                  "boundsPx": [
+                    25,
+                    51,
+                    109,
+                    342
+                  ]
+                },
+                {
+                  "label": "33教室",
+                  "boundsPx": [
+                    25,
+                    342,
+                    109,
+                    740
+                  ]
+                },
+                {
+                  "label": "32教室",
+                  "boundsPx": [
+                    25,
+                    740,
+                    109,
+                    1149
+                  ]
+                },
+                {
+                  "label": "左走廊",
+                  "boundsPx": [
+                    109,
+                    51,
+                    706,
+                    1149
+                  ]
+                },
+                {
+                  "label": "男厕",
+                  "boundsPx": [
+                    313,
+                    51,
+                    706,
+                    155
+                  ]
+                },
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    109,
+                    51,
+                    1175,
+                    745
+                  ]
+                },
+                {
+                  "label": "22教室",
+                  "boundsPx": [
+                    304,
+                    745,
+                    707,
+                    1149
+                  ]
+                },
+                {
+                  "label": "21教室",
+                  "boundsPx": [
+                    707,
+                    745,
+                    1098,
+                    1149
+                  ]
+                },
+                {
+                  "label": "20教室",
+                  "boundsPx": [
+                    1098,
+                    745,
+                    1175,
+                    1149
+                  ]
+                },
+                {
+                  "label": "二楼主走廊",
+                  "boundsPx": [
+                    974,
+                    635,
+                    1030,
+                    691
+                  ]
+                }
+              ],
+              "pointCount": 1
+            }
+          ],
+          "spawns": [
+            {
+              "itemKey": "haunted_mirror",
+              "itemZh": "魔镜",
+              "floor": "一楼",
+              "roomZh": "左侧楼梯前长椅",
+              "detail": "长椅右侧的地面",
+              "locationZh": "一楼 · 左侧楼梯前长椅｜长椅右侧的地面",
+              "x": 0.88,
+              "y": 0.85,
+              "floorId": "F1",
+              "pin": 1,
+              "pixelX": 1056,
+              "pixelY": 1020,
+              "zone": "椅旁",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.88,
+              "displayY": 0.85
+            },
+            {
+              "itemKey": "music_box",
+              "itemZh": "音乐盒",
+              "floor": "一楼",
+              "roomZh": "左侧楼梯前长椅",
+              "detail": "长椅右端",
+              "locationZh": "一楼 · 左侧楼梯前长椅｜长椅右端",
+              "x": 0.7566667,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 2,
+              "pixelX": 908,
+              "pixelY": 965,
+              "zone": "椅右",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.7566667,
+              "displayY": 0.8041667
+            },
+            {
+              "itemKey": "ouija_board",
+              "itemZh": "通灵板",
+              "floor": "一楼",
+              "roomZh": "左侧楼梯前长椅",
+              "detail": "长椅正下方地面",
+              "locationZh": "一楼 · 左侧楼梯前长椅｜长椅正下方地面",
+              "x": 0.3833333,
+              "y": 0.85,
+              "floorId": "F1",
+              "pin": 3,
+              "pixelX": 460,
+              "pixelY": 1020,
+              "zone": "椅下",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.3833333,
+              "displayY": 0.85
+            },
+            {
+              "itemKey": "summoning_circle",
+              "itemZh": "召唤阵",
+              "floor": "二楼",
+              "roomZh": "左侧楼梯上方",
+              "detail": "楼梯上方主走廊，教室21门外地面",
+              "locationZh": "二楼 · 左侧楼梯上方｜楼梯上方主走廊，教室21门外地面",
+              "x": 0.835,
+              "y": 0.5525,
+              "floorId": "F2",
+              "pin": 4,
+              "pixelX": 1002,
+              "pixelY": 663,
+              "zone": "二楼主走廊",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.835,
+              "displayY": 0.5525
+            },
+            {
+              "itemKey": "tarot_cards",
+              "itemZh": "塔罗牌",
+              "floor": "一楼",
+              "roomZh": "左侧楼梯前长椅",
+              "detail": "长椅上，紧邻音乐盒",
+              "locationZh": "一楼 · 左侧楼梯前长椅｜长椅上，紧邻音乐盒",
+              "x": 0.6358333,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 5,
+              "pixelX": 763,
+              "pixelY": 965,
+              "zone": "椅右",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.6358333,
+              "displayY": 0.8041667
+            },
+            {
+              "itemKey": "voodoo_doll",
+              "itemZh": "巫毒娃娃",
+              "floor": "一楼",
+              "roomZh": "左侧楼梯前长椅",
+              "detail": "长椅正中",
+              "locationZh": "一楼 · 左侧楼梯前长椅｜长椅正中",
+              "x": 0.5,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 6,
+              "pixelX": 600,
+              "pixelY": 965,
+              "zone": "椅中",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.5,
+              "displayY": 0.8041667
+            },
+            {
+              "itemKey": "monkey_paw",
+              "itemZh": "猴爪",
+              "floor": "一楼",
+              "roomZh": "左侧楼梯前长椅",
+              "detail": "长椅左端",
+              "locationZh": "一楼 · 左侧楼梯前长椅｜长椅左端",
+              "x": 0.2416667,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 7,
+              "pixelX": 290,
+              "pixelY": 965,
+              "zone": "椅左",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.2416667,
+              "displayY": 0.8041667
+            }
+          ]
+        },
+        {
+          "layoutId": "right",
+          "layoutLabel": "右侧楼梯",
+          "floors": [
+            {
+              "id": "F1",
+              "label": "一楼·右楼梯",
+              "image": "base/school_24/F1.png",
+              "width": 1200,
+              "height": 1200,
+              "sha256": "68071679d4ebdcb0fecad20a9126c9fb30e44f23e57049e73aec4530fe137fee",
+              "zones": [
+                {
+                  "label": "食堂",
+                  "boundsPx": [
+                    240,
+                    0,
+                    533,
+                    196
+                  ]
+                },
+                {
+                  "label": "右走廊",
+                  "boundsPx": [
+                    806,
+                    0,
+                    959,
+                    616
+                  ]
+                },
+                {
+                  "label": "8教室",
+                  "boundsPx": [
+                    959,
+                    0,
+                    960,
+                    60
+                  ]
+                },
+                {
+                  "label": "7教室",
+                  "boundsPx": [
+                    959,
+                    60,
+                    960,
+                    335
+                  ]
+                },
+                {
+                  "label": "6教室",
+                  "boundsPx": [
+                    959,
+                    335,
+                    960,
+                    616
+                  ]
+                },
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    240,
+                    0,
+                    959,
+                    332
+                  ]
+                },
+                {
+                  "label": "图书馆",
+                  "boundsPx": [
+                    240,
+                    332,
+                    277,
+                    616
+                  ]
+                },
+                {
+                  "label": "4教室",
+                  "boundsPx": [
+                    277,
+                    332,
+                    550,
+                    616
+                  ]
+                },
+                {
+                  "label": "5教室",
+                  "boundsPx": [
+                    550,
+                    332,
+                    824,
+                    616
+                  ]
+                },
+                {
+                  "label": "椅旁",
+                  "boundsPx": [
+                    1028,
+                    992,
+                    1084,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    880,
+                    937,
+                    936,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅下",
+                  "boundsPx": [
+                    432,
+                    992,
+                    488,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    735,
+                    937,
+                    791,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅中",
+                  "boundsPx": [
+                    572,
+                    937,
+                    628,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅左",
+                  "boundsPx": [
+                    262,
+                    937,
+                    318,
+                    993
+                  ]
+                }
+              ],
+              "pointCount": 6
+            },
+            {
+              "id": "F2",
+              "label": "二楼·右翼",
+              "image": "base/school_24/F2.png",
+              "width": 1200,
+              "height": 1200,
+              "sha256": "2330b3ef7d7fbe277739a081cfce5aae0ed951cc2031d3683ff8f3eb3b298a57",
+              "zones": [
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    25,
+                    51,
+                    1097,
+                    745
+                  ]
+                },
+                {
+                  "label": "女厕",
+                  "boundsPx": [
+                    480,
+                    51,
+                    874,
+                    152
+                  ]
+                },
+                {
+                  "label": "右走廊",
+                  "boundsPx": [
+                    480,
+                    51,
+                    1097,
+                    1149
+                  ]
+                },
+                {
+                  "label": "28教室",
+                  "boundsPx": [
+                    1097,
+                    51,
+                    1175,
+                    349
+                  ]
+                },
+                {
+                  "label": "27教室",
+                  "boundsPx": [
+                    1097,
+                    349,
+                    1175,
+                    745
+                  ]
+                },
+                {
+                  "label": "26教室",
+                  "boundsPx": [
+                    1097,
+                    745,
+                    1175,
+                    1149
+                  ]
+                },
+                {
+                  "label": "23教室",
+                  "boundsPx": [
+                    25,
+                    745,
+                    106,
+                    1149
+                  ]
+                },
+                {
+                  "label": "24教室",
+                  "boundsPx": [
+                    106,
+                    745,
+                    500,
+                    1149
+                  ]
+                },
+                {
+                  "label": "25教室",
+                  "boundsPx": [
+                    500,
+                    745,
+                    902,
+                    1149
+                  ]
+                },
+                {
+                  "label": "二楼主走廊",
+                  "boundsPx": [
+                    179,
+                    635,
+                    235,
+                    691
+                  ]
+                }
+              ],
+              "pointCount": 1
+            }
+          ],
+          "spawns": [
+            {
+              "itemKey": "haunted_mirror",
+              "itemZh": "魔镜",
+              "floor": "一楼",
+              "roomZh": "右侧楼梯前长椅",
+              "detail": "长椅右侧的地面",
+              "locationZh": "一楼 · 右侧楼梯前长椅｜长椅右侧的地面",
+              "x": 0.88,
+              "y": 0.85,
+              "floorId": "F1",
+              "pin": 1,
+              "pixelX": 1056,
+              "pixelY": 1020,
+              "zone": "椅旁",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.88,
+              "displayY": 0.85
+            },
+            {
+              "itemKey": "music_box",
+              "itemZh": "音乐盒",
+              "floor": "一楼",
+              "roomZh": "右侧楼梯前长椅",
+              "detail": "长椅右端",
+              "locationZh": "一楼 · 右侧楼梯前长椅｜长椅右端",
+              "x": 0.7566667,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 2,
+              "pixelX": 908,
+              "pixelY": 965,
+              "zone": "椅右",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.7566667,
+              "displayY": 0.8041667
+            },
+            {
+              "itemKey": "ouija_board",
+              "itemZh": "通灵板",
+              "floor": "一楼",
+              "roomZh": "右侧楼梯前长椅",
+              "detail": "长椅正下方地面",
+              "locationZh": "一楼 · 右侧楼梯前长椅｜长椅正下方地面",
+              "x": 0.3833333,
+              "y": 0.85,
+              "floorId": "F1",
+              "pin": 3,
+              "pixelX": 460,
+              "pixelY": 1020,
+              "zone": "椅下",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.3833333,
+              "displayY": 0.85
+            },
+            {
+              "itemKey": "summoning_circle",
+              "itemZh": "召唤阵",
+              "floor": "二楼",
+              "roomZh": "右侧楼梯上方",
+              "detail": "楼梯上方主走廊，教室24门外地面",
+              "locationZh": "二楼 · 右侧楼梯上方｜楼梯上方主走廊，教室24门外地面",
+              "x": 0.1725,
+              "y": 0.5525,
+              "floorId": "F2",
+              "pin": 4,
+              "pixelX": 207,
+              "pixelY": 663,
+              "zone": "二楼主走廊",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.1725,
+              "displayY": 0.5525
+            },
+            {
+              "itemKey": "tarot_cards",
+              "itemZh": "塔罗牌",
+              "floor": "一楼",
+              "roomZh": "右侧楼梯前长椅",
+              "detail": "长椅上，紧邻音乐盒",
+              "locationZh": "一楼 · 右侧楼梯前长椅｜长椅上，紧邻音乐盒",
+              "x": 0.6358333,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 5,
+              "pixelX": 763,
+              "pixelY": 965,
+              "zone": "椅右",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.6358333,
+              "displayY": 0.8041667
+            },
+            {
+              "itemKey": "voodoo_doll",
+              "itemZh": "巫毒娃娃",
+              "floor": "一楼",
+              "roomZh": "右侧楼梯前长椅",
+              "detail": "长椅正中",
+              "locationZh": "一楼 · 右侧楼梯前长椅｜长椅正中",
+              "x": 0.5,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 6,
+              "pixelX": 600,
+              "pixelY": 965,
+              "zone": "椅中",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.5,
+              "displayY": 0.8041667
+            },
+            {
+              "itemKey": "monkey_paw",
+              "itemZh": "猴爪",
+              "floor": "一楼",
+              "roomZh": "右侧楼梯前长椅",
+              "detail": "长椅左端",
+              "locationZh": "一楼 · 右侧楼梯前长椅｜长椅左端",
+              "x": 0.2416667,
+              "y": 0.8041667,
+              "floorId": "F1",
+              "pin": 7,
+              "pixelX": 290,
+              "pixelY": 965,
+              "zone": "椅左",
+              "accuracy": "schematic",
+              "gameVerified": false,
+              "displayX": 0.2416667,
+              "displayY": 0.8041667
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "sunny_meadows_mental_institution_restricted",
+      "nameEn": "Sunny Meadows Restricted",
+      "nameZh": "阳光牧场精神病院（限制区域）",
+      "aliases": [
+        "Sunny Meadows - Restricted",
+        "Sunny Meadows (Restricted)",
+        "Sunny Meadows Mental Institution Restricted",
+        "Sunny Meadows Mental Institution - Restricted"
+      ],
+      "variant": "受限版",
+      "sources": [
+        "https://phasmopedia.com/en/maps/sunny-meadows/",
+        "https://phasmophobia.wattle.wiki/wiki/Sunny_Meadows",
+        "https://www.dotesports.com/phasmophobia/guides/all-medium-maps-in-phasmophobia",
+        "https://www.phasmopedia.com/en/maps/sunny-meadows/",
+        "https://en.number13.de/phasmophobia-cursed-posessions-in-sunny-meadows-with-map/"
+      ],
+      "spawns": [
+        {
+          "itemKey": "haunted_mirror",
+          "itemZh": "魔镜",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵右侧地面",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵右侧地面",
+          "x": 0.5708333,
+          "y": 0.6408333,
+          "floorId": "F1",
+          "pin": 1,
+          "pixelX": 685,
+          "pixelY": 769,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5708333,
+          "displayY": 0.6408333
+        },
+        {
+          "itemKey": "music_box",
+          "itemZh": "音乐盒",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵左侧",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵左侧",
+          "x": 0.61,
+          "y": 0.38,
+          "floorId": "F1",
+          "pin": 2,
+          "pixelX": 732,
+          "pixelY": 456,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.61,
+          "displayY": 0.38
+        },
+        {
+          "itemKey": "ouija_board",
+          "itemZh": "通灵板",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵左下方靠台阶",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵左下方靠台阶",
+          "x": 0.3966667,
+          "y": 0.4041667,
+          "floorId": "F1",
+          "pin": 3,
+          "pixelX": 476,
+          "pixelY": 485,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.3966667,
+          "displayY": 0.4041667
+        },
+        {
+          "itemKey": "summoning_circle",
+          "itemZh": "召唤阵",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "大十字架前方平台中央地面",
+          "locationZh": "一楼 · 礼拜堂｜大十字架前方平台中央地面",
+          "x": 0.5058333,
+          "y": 0.505,
+          "floorId": "F1",
+          "pin": 4,
+          "pixelX": 607,
+          "pixelY": 606,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.5058333,
+          "displayY": 0.505
+        },
+        {
+          "itemKey": "tarot_cards",
+          "itemZh": "塔罗牌",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "面向大十字架，红阵右下方靠台阶",
+          "locationZh": "一楼 · 礼拜堂｜面向大十字架，红阵右下方靠台阶",
+          "x": 0.4016667,
+          "y": 0.5958333,
+          "floorId": "F1",
+          "pin": 5,
+          "pixelX": 482,
+          "pixelY": 715,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.4016667,
+          "displayY": 0.5958333
+        },
+        {
+          "itemKey": "voodoo_doll",
+          "itemZh": "巫毒娃娃",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "红阵上方靠近大十字架",
+          "locationZh": "一楼 · 礼拜堂｜红阵上方靠近大十字架",
+          "x": 0.6483333,
+          "y": 0.5241667,
+          "floorId": "F1",
+          "pin": 6,
+          "pixelX": 778,
+          "pixelY": 629,
+          "zone": "祭坛",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.6483333,
+          "displayY": 0.5241667
+        },
+        {
+          "itemKey": "monkey_paw",
+          "itemZh": "猴爪",
+          "floor": "一楼",
+          "roomZh": "礼拜堂",
+          "detail": "大十字架正下方，靠着底座",
+          "locationZh": "一楼 · 礼拜堂｜大十字架正下方，靠着底座",
+          "x": 0.77,
+          "y": 0.505,
+          "floorId": "F1",
+          "pin": 7,
+          "pixelX": 924,
+          "pixelY": 606,
+          "zone": "十字架",
+          "accuracy": "schematic",
+          "gameVerified": false,
+          "displayX": 0.77,
+          "displayY": 0.505
+        }
+      ],
+      "notes": "各变体共用入口和礼拜堂。穿过接待处，过双门和轮椅后右转上祭坛。方向以面朝十字架为准。",
+      "parentKey": "sunny_meadows_mental_institution",
+      "restricted": true,
+      "floors": [
+        {
+          "id": "F1",
+          "label": "一楼·礼拜堂放大",
+          "image": "base/sunny_meadows_mental_institution_restricted/F1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9c1753325ea506ca5a4b30117c235c4b39c4ee7465e8091d84409a8de9d8f871",
+          "zones": [
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                657,
+                741,
+                713,
+                797
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                704,
+                428,
+                760,
+                484
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                448,
+                457,
+                504,
+                513
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                579,
+                578,
+                635,
+                634
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                454,
+                687,
+                510,
+                743
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                750,
+                601,
+                806,
+                657
+              ]
+            },
+            {
+              "label": "十字架",
+              "boundsPx": [
+                896,
+                578,
+                952,
+                634
+              ]
+            }
+          ],
+          "pointCount": 7
+        },
+        {
+          "id": "L1",
+          "label": "一楼·共用入口",
+          "image": "base/sunny_meadows_mental_institution_restricted/L1.png",
+          "width": 1200,
+          "height": 1200,
+          "sha256": "441115418ff386e35cbecca40bdd9cda3e8232cb8771244593470aebb625b599",
+          "zones": [
+            {
+              "label": "庭院走廊",
+              "boundsPx": [
+                140,
+                25,
+                1027,
+                494
+              ]
+            },
+            {
+              "label": "庭院",
+              "boundsPx": [
+                140,
+                25,
+                938,
+                105
+              ]
+            },
+            {
+              "label": "东会客室",
+              "boundsPx": [
+                1027,
+                98,
+                1060,
+                245
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                1027,
+                271,
+                1060,
+                366
+              ]
+            },
+            {
+              "label": "礼拜堂",
+              "boundsPx": [
+                285,
+                127,
+                938,
+                366
+              ]
+            },
+            {
+              "label": "医务室",
+              "boundsPx": [
+                140,
+                258,
+                247,
+                366
+              ]
+            },
+            {
+              "label": "入口走廊",
+              "boundsPx": [
+                285,
+                366,
+                751,
+                488
+              ]
+            },
+            {
+              "label": "主管室",
+              "boundsPx": [
+                160,
+                650,
+                436,
+                860
+              ]
+            },
+            {
+              "label": "等候室",
+              "boundsPx": [
+                602,
+                650,
+                881,
+                861
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                436,
+                650,
+                602,
+                1085
+              ]
+            },
+            {
+              "label": "连接走廊",
+              "boundsPx": [
+                476,
+                488,
+                562,
+                650
+              ]
+            },
+            {
+              "label": "左楼梯",
+              "boundsPx": [
+                308,
+                488,
+                476,
+                629
+              ]
+            },
+            {
+              "label": "右楼梯",
+              "boundsPx": [
+                562,
+                488,
+                723,
+                632
+              ]
+            },
+            {
+              "label": "女病区",
+              "boundsPx": [
+                1027,
+                366,
+                1060,
+                494
+              ]
+            }
+          ],
+          "pointCount": 0
+        }
+      ]
+    }
+  ],
+  "coordinates": "以各自 image 左上角为原点，向右、下为正，中心 x,y 归一化到0..1。必须与同包 PNG 同步使用。 displayX、displayY 是圈号显示中心，偏移时用引线连到 x、y。",
+  "legend": [
+    {
+      "pin": 1,
+      "itemKey": "haunted_mirror",
+      "label": "魔镜",
+      "color": "#85d9ff"
+    },
+    {
+      "pin": 2,
+      "itemKey": "music_box",
+      "label": "音乐盒",
+      "color": "#e7adff"
+    },
+    {
+      "pin": 3,
+      "itemKey": "ouija_board",
+      "label": "通灵板",
+      "color": "#9de6be"
+    },
+    {
+      "pin": 4,
+      "itemKey": "summoning_circle",
+      "label": "召唤阵",
+      "color": "#ff927f"
+    },
+    {
+      "pin": 5,
+      "itemKey": "tarot_cards",
+      "label": "塔罗牌",
+      "color": "#ffce78"
+    },
+    {
+      "pin": 6,
+      "itemKey": "voodoo_doll",
+      "label": "巫毒娃娃",
+      "color": "#fca1c5"
+    },
+    {
+      "pin": 7,
+      "itemKey": "monkey_paw",
+      "label": "猴爪",
+      "color": "#dce884"
+    }
+  ]
+}

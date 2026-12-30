@@ -1,0 +1,13 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <SolidColorBrush x:Key="Casebook.Ink" Color="#24180E"/>
+  <SolidColorBrush x:Key="Casebook.Mark" Color="#801C13"/>
+  <SolidColorBrush x:Key="Casebook.Rule" Color="#9247321F"/>
+  <SolidColorBrush x:Key="Casebook.PinPaper" Color="#D8BB92"/>
+  <ImageBrush x:Key="Casebook.Paper" ImageSource="pack://application:,,,/GhostOverlay;component/Assets/Casebook/paper.png" Stretch="Fill"/>
+  <Style x:Key="Casebook.Title" TargetType="TextBlock">
+    <Setter Property="Foreground" Value="{StaticResource Casebook.Ink}"/>
+    <Setter Property="FontFamily" Value="SimSun,Microsoft YaHei UI"/>
+    <Setter Property="FontWeight" Value="Bold"/>
+    <Setter Property="FontSize" Value="22"/>
+  </Style>
+</ResourceDictionary>

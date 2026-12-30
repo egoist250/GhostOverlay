@@ -1,0 +1,60 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <!-- 关闭 SDK 隐式 using，避免 UseWindowsForms 的全局 using 与 WPF 类型（Color/FontFamily/UserControl 等）冲突。 -->
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <AssemblyName>GhostOverlay</AssemblyName>
+    <RootNamespace>GhostOverlay</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\GhostOverlay.ico</ApplicationIcon>
+
+    <Version>1.2.3</Version>
+    <AssemblyVersion>1.2.3.0</AssemblyVersion>
+    <FileVersion>1.2.3.0</FileVersion>
+    <InformationalVersion>1.2.3</InformationalVersion>
+    <Product>GhostOverlay</Product>
+    <AssemblyTitle>GhostOverlay</AssemblyTitle>
+    <Description>Phasmophobia 离线游戏资料查询辅助工具</Description>
+    <!-- 仅保留简体中文卫星资源，减少未使用的多语言 .resources.dll；框架默认（中性）资源仍随运行时保留。 -->
+    <SatelliteResourceLanguages>zh-Hans</SatelliteResourceLanguages>
+
+    <!-- V1.0 最终发布约束：Windows x64、自包含、文件夹发布（非单文件）、不裁剪。 -->
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <SelfContained>true</SelfContained>
+    <PublishSingleFile>false</PublishSingleFile>
+    <PublishTrimmed>false</PublishTrimmed>
+    <DebugType>embedded</DebugType>
+    <Deterministic>true</Deterministic>
+
+    <!--
+        WFO0003 建议 WinForms 项目不要在 app.manifest 中声明 DPI 感知。
+        本项目是 WPF 应用，WinForms 仅用于托盘图标；DPI 感知由 WPF 与清单中的
+        PerMonitorV2 声明共同处理，因此在此抑制该 WinForms 专用提示。
+    -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+
+    <!-- 内部冒烟测试工程、原始截图样本与数据库备份不参与主程序编译与发布。 -->
+    <DefaultItemExcludes>$(DefaultItemExcludes);tests\**;samples\**;Backups\**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Resource Include="Assets\GhostOverlay.ico" />
+    <EmbeddedResource Include="Assets\Atlas\field-notes.json" LogicalName="GhostOverlay.FieldNotes.json" />
+    <Resource Include="Assets\Casebook\paper.png" />
+    <InternalsVisibleTo Include="GhostOverlay.SmokeTests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 正式数据与 Atlas 资源：随程序文件夹分发，便于独立维护和更新；不打包 Vector/网页/核对表/预览图/开发文档。 -->
+    <None Update="Data\**\*.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Atlas\atlas.json" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+    <Content Include="Assets\Atlas\base\**\*.png" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

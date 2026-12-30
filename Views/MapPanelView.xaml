@@ -1,0 +1,345 @@
+<UserControl x:Class="GhostOverlay.Views.MapPanelView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:views="clr-namespace:GhostOverlay.Views"
+             Width="390" Height="362"
+             Focusable="False"
+             FontFamily="Microsoft YaHei UI, Segoe UI"
+             FontSize="11.5"
+             Foreground="#24180E">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/GhostOverlay;component/Themes/PaperScrollBars.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="ChoiceButton" TargetType="Button">
+                <Setter Property="Foreground" Value="#24180E" />
+                <Setter Property="Background" Value="#33E6CFA8" />
+                <Setter Property="BorderBrush" Value="#9247321F" />
+                <Setter Property="BorderThickness" Value="1" />
+                <Setter Property="Padding" Value="5,1" />
+                <Setter Property="Margin" Value="0,0,3,2" />
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+                <Setter Property="FontSize" Value="10.5" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd"
+                                    Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="2"
+                                    Padding="{TemplateBinding Padding}">
+                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="BorderBrush" Value="#CC801C13" />
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.4" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="IconButton" TargetType="Button" BasedOn="{StaticResource ChoiceButton}">
+                <Setter Property="Padding" Value="4,0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="MinWidth" Value="20" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="11" />
+            </Style>
+
+            <Style x:Key="LegendButton" TargetType="Button">
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="Padding" Value="0" />
+                <Setter Property="Margin" Value="0" />
+                <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+                <Setter Property="VerticalContentAlignment" Value="Stretch" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <ContentPresenter />
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PaperComboItem" TargetType="ComboBoxItem">
+                <Setter Property="Background" Value="#F7EFDF" />
+                <Setter Property="Foreground" Value="#24180E" />
+                <Setter Property="FontFamily" Value="Microsoft YaHei UI, Segoe UI" />
+                <Setter Property="FontSize" Value="11.5" />
+                <Setter Property="Padding" Value="6,3" />
+                <Setter Property="Cursor" Value="Hand" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBoxItem">
+                            <Border x:Name="Bd" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsHighlighted" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#EAD6B4" />
+                                </Trigger>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#E3CBA4" />
+                                    <Setter Property="FontWeight" Value="Bold" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <Style x:Key="PaperComboBox" TargetType="ComboBox">
+                <Setter Property="Foreground" Value="#24180E" />
+                <Setter Property="Background" Value="Transparent" />
+                <Setter Property="BorderBrush" Value="Transparent" />
+                <Setter Property="BorderThickness" Value="0" />
+                <Setter Property="FontFamily" Value="SimSun, Microsoft YaHei UI" />
+                <Setter Property="FontWeight" Value="Bold" />
+                <Setter Property="FontSize" Value="14.5" />
+                <Setter Property="ItemContainerStyle" Value="{StaticResource PaperComboItem}" />
+                <Setter Property="FocusVisualStyle" Value="{x:Null}" />
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="ComboBox">
+                            <Grid>
+                                <ToggleButton x:Name="DropDownToggle"
+                                              Focusable="False"
+                                              ClickMode="Press"
+                                              IsChecked="{Binding IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <ToggleButton.Template>
+                                        <ControlTemplate TargetType="ToggleButton">
+                                            <Border Background="Transparent">
+                                                <Grid>
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="*" />
+                                                        <ColumnDefinition Width="Auto" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <ContentPresenter Grid.Column="0"
+                                                                      Content="{Binding SelectionBoxItem, RelativeSource={RelativeSource AncestorType=ComboBox}}"
+                                                                      Margin="0,0,2,0"
+                                                                      VerticalAlignment="Center"
+                                                                      HorizontalAlignment="Left"
+                                                                      IsHitTestVisible="False" />
+                                                    <Path Grid.Column="1"
+                                                          Data="M0,0 L3.5,3.5 L7,0 Z"
+                                                          Fill="#801C13"
+                                                          VerticalAlignment="Center"
+                                                          Margin="2,1,2,0" />
+                                                </Grid>
+                                            </Border>
+                                        </ControlTemplate>
+                                    </ToggleButton.Template>
+                                </ToggleButton>
+                                <Popup x:Name="PART_Popup"
+                                       Placement="Bottom"
+                                       IsOpen="{TemplateBinding IsDropDownOpen}"
+                                       AllowsTransparency="True"
+                                       Focusable="False"
+                                       PopupAnimation="None">
+                                    <Border Background="#F7EFDF"
+                                            BorderBrush="#9247321F"
+                                            BorderThickness="1"
+                                            MinWidth="{TemplateBinding ActualWidth}"
+                                            MaxHeight="240"
+                                            Margin="0,2,0,0">
+                                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                            <ItemsPresenter />
+                                        </ScrollViewer>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value="0.5" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </ResourceDictionary>
+    </UserControl.Resources>
+
+    <Grid Background="Transparent">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <!-- 顶行：地图标题（可下拉选图）+ 楼层按钮；右侧留给窗口拖动柄/F6/设置/关闭 -->
+        <Grid Grid.Row="0" Margin="10,6,86,0" Height="24">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" MaxWidth="128" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <ComboBox x:Name="MapPicker"
+                      Grid.Column="0"
+                      Height="23"
+                      Style="{StaticResource PaperComboBox}"
+                      VerticalContentAlignment="Center"
+                      SelectionChanged="OnMapPickerChanged"
+                      ToolTip="选择当前调查地图（仅中文名称）" />
+            <ScrollViewer Grid.Column="1"
+                          HorizontalScrollBarVisibility="Hidden"
+                          VerticalScrollBarVisibility="Disabled"
+                          Margin="4,0,0,0"
+                          VerticalAlignment="Center">
+                <WrapPanel x:Name="FloorButtonsPanel" Orientation="Horizontal" />
+            </ScrollViewer>
+        </Grid>
+
+        <!-- 入口方案条（仅多方案地图显示） -->
+        <DockPanel x:Name="LayoutBar" Grid.Row="1" Margin="10,2,8,0" Visibility="Collapsed" LastChildFill="True">
+            <TextBlock DockPanel.Dock="Left" Text="入口" Foreground="#801C13" FontSize="10.5" FontWeight="Bold" VerticalAlignment="Center" Margin="0,0,4,0" />
+            <WrapPanel x:Name="LayoutButtonsPanel" />
+        </DockPanel>
+
+        <!-- 主区：左地图（可缩放/平移/点选）+ 右编号图例 -->
+        <Grid Grid.Row="2" Margin="10,3,8,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="104" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Background="Transparent" ClipToBounds="True" Margin="0,0,6,0">
+                <Grid>
+                    <views:FloorPlanView x:Name="PlanView" IsInteractive="False" />
+
+                    <Border x:Name="PendingLayoutOverlay"
+                            Background="#F3E9D6"
+                            BorderBrush="#9247321F"
+                            BorderThickness="1"
+                            Visibility="Collapsed">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Margin="8,6">
+                                <TextBlock x:Name="PendingLayoutTitle"
+                                           Text="请选择本局入口方案"
+                                           FontFamily="SimSun, Microsoft YaHei UI"
+                                           FontSize="12.5"
+                                           FontWeight="Bold"
+                                           Foreground="#801C13"
+                                           HorizontalAlignment="Center" />
+                                <TextBlock x:Name="PendingLayoutHint"
+                                           Foreground="#24180E"
+                                           FontSize="10"
+                                           LineHeight="14"
+                                           TextWrapping="Wrap"
+                                           TextAlignment="Center"
+                                           Margin="0,3,0,5"
+                                           Text="正门开放时选择正门门厅；正门封闭时按可进入的侧门选择左 / 右侧楼梯。未选择前不绘制任何点位。" />
+                                <WrapPanel x:Name="PendingSchemeButtonsPanel" HorizontalAlignment="Center" />
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+
+                    <Border x:Name="EmptyFloorHint"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Top"
+                            Margin="4"
+                            Background="#F3E9D6"
+                            BorderBrush="#9247321F"
+                            BorderThickness="1"
+                            Padding="5,2"
+                            Visibility="Collapsed">
+                        <TextBlock x:Name="EmptyFloorHintText"
+                                   Text="本层为总览 / 无固定刷新点"
+                                   Foreground="#24180E"
+                                   FontSize="10"
+                                   TextWrapping="Wrap" />
+                    </Border>
+
+                    <Border HorizontalAlignment="Right"
+                            VerticalAlignment="Bottom"
+                            Margin="3"
+                            Background="#E6F3E9D6"
+                            BorderBrush="#9247321F"
+                            BorderThickness="1"
+                            Padding="2,1">
+                        <StackPanel Orientation="Horizontal">
+                            <Button x:Name="ZoomOutButton" Content="−" Style="{StaticResource IconButton}" Click="OnZoomOutClick" ToolTip="缩小地图" />
+                            <TextBlock x:Name="ZoomText"
+                                       Text="100%"
+                                       MinWidth="34"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Foreground="#24180E"
+                                       FontSize="10" />
+                            <Button x:Name="ZoomInButton" Content="+" Style="{StaticResource IconButton}" Click="OnZoomInClick" ToolTip="放大地图" />
+                            <Button x:Name="ResetViewButton" Content="复位" Style="{StaticResource IconButton}" Click="OnResetViewClick" ToolTip="恢复完整显示并居中" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+
+            <Border Grid.Column="1"
+                    BorderBrush="#9247321F"
+                    BorderThickness="1,0,0,0"
+                    Padding="6,0,0,0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+                    <TextBlock x:Name="LegendHeaderText"
+                               Grid.Row="0"
+                               Text="固定点图例"
+                               Foreground="#801C13"
+                               FontFamily="SimSun, Microsoft YaHei UI"
+                               FontWeight="Bold"
+                               FontSize="10.5"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,3" />
+                    <ScrollViewer x:Name="LegendScrollViewer"
+                                  Grid.Row="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="0" />
+                            </Grid.ColumnDefinitions>
+                            <StackPanel x:Name="LegendColumnLeft" Grid.Column="0" />
+                            <StackPanel x:Name="LegendColumnRight" Grid.Column="1" />
+                        </Grid>
+                    </ScrollViewer>
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- 底注：攻略示意与操作提示 -->
+        <Grid Grid.Row="3" Margin="10,2,10,4" Height="15">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock Grid.Column="0"
+                       Text="攻略示意，未实机复核"
+                       Foreground="#801C13"
+                       FontSize="10"
+                       FontWeight="Bold"
+                       VerticalAlignment="Center" />
+            <TextBlock Grid.Column="1"
+                       Text="点图放大 · 双击拖动柄复位"
+                       Foreground="#7A5638"
+                       FontSize="10"
+                       HorizontalAlignment="Right"
+                       VerticalAlignment="Center" />
+        </Grid>
+    </Grid>
+</UserControl>

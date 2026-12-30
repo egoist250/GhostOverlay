@@ -1,0 +1,15 @@
+# 构建与发布产物
+bin/
+obj/
+Release/
+GhostOverlay-v*-win-x64.zip
+
+# 本地工具与 IDE 文件
+.vs/
+.idea/
+*.user
+*.suo
+
+# 临时文件
+*.tmp
+*.log

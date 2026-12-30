@@ -1,0 +1,2094 @@
+# GhostOverlay V1.2.1 -> V1.2.2 source diff (text source/config/tests only; excludes binary resources and build caches)
+diff --git a/DiagnosticsWindow.xaml.cs b/DiagnosticsWindow.xaml.cs
+--- a/DiagnosticsWindow.xaml.cs
++++ b/DiagnosticsWindow.xaml.cs
+@@ -87,7 +87,7 @@
+     private string BuildText()
+     {
+         var builder = new StringBuilder();
+-        builder.AppendLine("GhostOverlay V1.2.1 手动查询诊断（--diagnostics）");
++        builder.AppendLine("GhostOverlay V1.2.2 手动查询诊断（--diagnostics）");
+         builder.AppendLine("说明：本版本不读取游戏内存、不注入、不模拟输入、不截图/OCR、不同步日志；仅做 Windows 窗口检测与纯手动查询。");
+         builder.AppendLine();
+         if (!_snapshot.HasValue)
+@@ -110,7 +110,7 @@
+         }
+ 
+         builder.AppendLine();
+-        builder.AppendLine("【V1.2.1 手动查询功能】");
++        builder.AppendLine("【V1.2.2 手动查询功能】");
+         builder.AppendLine("  地图查询：F6 打开/关闭左侧地图窗口（未选图时先弹出中文地图选择），F10 进入/退出面板内选图与拖动状态。");
+         builder.AppendLine("  地图面板：纸面调查手册外观；地图标题下拉选图、入口方案与楼层分开选择、底图等比完整显示；地图内可独立滚轮/按钮缩放、左键拖动与复位；编号图例点击联动高亮并显示房间/说明。");
+         builder.AppendLine("  褐石高中受限版：先选择“正门开放 / 左侧楼梯 / 右侧楼梯”，未选前不绘点；选定后只汇总当前方案 7 件。");
+diff --git a/GhostOverlay.csproj b/GhostOverlay.csproj
+--- a/GhostOverlay.csproj
++++ b/GhostOverlay.csproj
+@@ -14,10 +14,10 @@
+     <ApplicationManifest>app.manifest</ApplicationManifest>
+     <ApplicationIcon>Assets\GhostOverlay.ico</ApplicationIcon>
+ 
+-    <Version>1.2.1</Version>
+-    <AssemblyVersion>1.2.1.0</AssemblyVersion>
+-    <FileVersion>1.2.1.0</FileVersion>
+-    <InformationalVersion>1.2.1</InformationalVersion>
++    <Version>1.2.2</Version>
++    <AssemblyVersion>1.2.2.0</AssemblyVersion>
++    <FileVersion>1.2.2.0</FileVersion>
++    <InformationalVersion>1.2.2</InformationalVersion>
+     <Product>GhostOverlay</Product>
+     <AssemblyTitle>GhostOverlay</AssemblyTitle>
+     <Description>Phasmophobia 离线游戏资料查询辅助工具</Description>
+diff --git a/MapQueryWindow.xaml.cs b/MapQueryWindow.xaml.cs
+--- a/MapQueryWindow.xaml.cs
++++ b/MapQueryWindow.xaml.cs
+@@ -1,6 +1,7 @@
+ using System.Windows;
+ using System.Windows.Controls;
+ using System.Windows.Input;
++using System.Windows.Interop;
+ using System.Windows.Media;
+ using System.Windows.Threading;
+ using GhostOverlay.Models;
+@@ -26,6 +27,8 @@
+     private readonly PanelDragController _dragController;
+     private bool _pickerOpen;
+     private bool _interactive;
++    private bool? _appliedInteractive;
++    private IntPtr _interactionHwnd;
+     private double _appliedScalePercent = double.NaN;
+     private MapDefinition? _pendingLayoutMap;
+ 
+@@ -70,15 +73,22 @@
+ 
+     internal void RefreshFromState()
+     {
++        // 选图列表仅在进入选图状态/搜索文本变化时构建；临时隐藏重开不重建列表，
++        // 以保留搜索文本、布局选择步骤、待选地图与列表滚动位置。
+         MapPanel.RefreshFromState();
+-        if (_pickerOpen)
+-        {
+-            BuildPickerMapList(PickerSearchBox.Text);
+-        }
+     }
+ 
+     internal void SetInteractive(bool interactive)
+     {
++        // 幂等：状态未变化时不重复写控件属性/取消拖动；新窗口、句柄重建或状态变化时必须重新应用。
++        IntPtr hwnd = new WindowInteropHelper(this).Handle;
++        if (_appliedInteractive == interactive && _interactionHwnd == hwnd && hwnd != IntPtr.Zero)
++        {
++            return;
++        }
++
++        _appliedInteractive = interactive;
++        _interactionHwnd = hwnd;
+         _interactive = interactive;
+         MapPanel.SetInteractive(interactive);
+         if (!interactive)
+@@ -95,6 +105,13 @@
+     {
+         if (_pickerOpen == open)
+         {
++            // 状态未变化时保持现有搜索文本/选择步骤/待选方案，不重置内部状态；仅校正覆盖层可见性。
++            Visibility expected = open ? Visibility.Visible : Visibility.Collapsed;
++            if (PickerOverlay.Visibility != expected)
++            {
++                PickerOverlay.Visibility = expected;
++            }
++
+             return;
+         }
+ 
+@@ -110,7 +127,7 @@
+             BuildPickerMapList(string.Empty);
+             Dispatcher.BeginInvoke(new Action(() =>
+             {
+-                if (_pickerOpen && IsVisible)
++                if (_pickerOpen && IsVisible && IsActive)
+                 {
+                     PickerSearchBox.Focus();
+                     Keyboard.Focus(PickerSearchBox);
+diff --git a/OverlayController.cs b/OverlayController.cs
+--- a/OverlayController.cs
++++ b/OverlayController.cs
+@@ -8,7 +8,7 @@
+ namespace GhostOverlay;
+ 
+ /// <summary>
+-/// V1.2.1 纯手动查询协调器（UI 线程）：
++/// V1.2.2 纯手动查询协调器（UI 线程）：
+ /// - 仅通过进程名/Win32 窗口信息跟踪游戏窗口与所在显示器工作区；不读内存、不注入、不模拟输入、不截图。
+ /// - F6 打开/关闭左侧地图窗口；尚未选图时先弹出地图选择。F7 独立打开/关闭右侧鬼魂查询窗口，两者可并存。
+ /// - 快捷键在游戏前台或本应用交互窗口前台时响应；切到其他软件暂时隐藏，切回仅恢复先前可见面板。
+@@ -83,11 +83,38 @@
+ 
+     internal int GhostWindowCreateCount { get; private set; }
+ 
++    internal int MapShowCount { get; private set; }
++
++    internal int MapHideCount { get; private set; }
++
++    internal int GhostShowCount { get; private set; }
++
++    internal int GhostHideCount { get; private set; }
++
++    /// <summary>测试用：覆盖窗口激活调用，用于模拟首次激活失败并验证延迟重试保护。</summary>
++    internal Func<Window, bool>? ActivateWindowOverrideForTest { get; set; }
++
++    /// <summary>测试用：覆盖实时前台窗口查询，避免离线测试受桌面上其他真实应用前台状态干扰。</summary>
++    internal Func<IntPtr>? ForegroundWindowProviderForTest { get; set; }
++
++    /// <summary>测试用：覆盖“归还游戏焦点”调用，用于在无真实前台控制权的离线环境验证焦点决策。</summary>
++    internal Func<IntPtr, bool>? ReturnFocusToGameOverrideForTest { get; set; }
++
++    private IntPtr GetForegroundWindow() =>
++        ForegroundWindowProviderForTest != null
++            ? ForegroundWindowProviderForTest()
++            : NativeMethods.GetForegroundWindow();
++
+     internal void SetLatestSnapshotForTest(GameWindowSnapshot? snapshot) => _latestSnapshot = snapshot;
+ 
+     internal void SyncWindowVisibilityForTest(bool allowedForeground) => SyncWindowVisibility(allowedForeground);
+ 
+     internal void ApplyPreviewSettingsForTest(UserSettings preview) => ApplyPreviewSettings(preview);
++
++    internal bool ComputeAllowedForegroundForTest(GameWindowSnapshot current, out bool ownForeground, out bool gameForeground) =>
++        ComputeAllowedForeground(current, out ownForeground, out gameForeground);
++
++    internal void SimulateGameLostForTest() => HandleGameLost();
+ 
+     public void Start()
+     {
+@@ -105,7 +132,7 @@
+             $"主点位 {_repository.CursedPossessionCount}，备用点位 {_repository.AlternateCursedPossessionCount}，" +
+             $"底图缺失 {_repository.MissingMapImageCount}，数据错误 {_repository.DataIssues.Count}，警告 {_repository.DataWarnings.Count}。");
+         _logger.Info(
+-            $"V1.2.1 手动查询启动：界面大小 {UiScale.Format(_settings.UiScalePercent)}；游戏默认静默；" +
++            $"V1.2.2 手动查询启动：界面大小 {UiScale.Format(_settings.UiScalePercent)}；游戏默认静默；" +
+             "F6 地图、F7 鬼魂查询、F8 切层、F9 暂停、F10 选图、Ctrl+F12 结束调查；不截图/不读内存/不模拟输入。");
+ 
+         if (_repository.HasErrors)
+@@ -295,7 +322,7 @@
+     /// </summary>
+     private void UpdateForegroundTracking(IntPtr gameHwnd)
+     {
+-        IntPtr foreground = NativeMethods.GetForegroundWindow();
++        IntPtr foreground = GetForegroundWindow();
+         if (foreground == _lastTickForeground)
+         {
+             return;
+@@ -342,11 +369,19 @@
+ 
+     private bool ComputeAllowedForeground(GameWindowSnapshot current, out bool ownForeground, out bool gameForeground)
+     {
+-        gameForeground = current.IsForeground && !current.IsMinimized && current.HasClientArea;
+-        IntPtr foreground = NativeMethods.GetForegroundWindow();
++        // 统一使用同一次实时采集的前台窗口句柄判断游戏与插件窗口，避免混用旧快照 current.IsForeground
++        // 造成“关闭 F7 归还游戏焦点后，同一 Tick 仍按旧快照误隐藏 F6 地图”的闪烁。
++        IntPtr foreground = GetForegroundWindow();
++        IntPtr gameHwnd = current.Handle;
+         IntPtr mapHwnd = GetWindowHandle(_mapWindow);
+         IntPtr ghostHwnd = GetWindowHandle(_ghostWindow);
+-        ownForeground = foreground != IntPtr.Zero && (foreground == mapHwnd || foreground == ghostHwnd);
++        gameForeground = gameHwnd != IntPtr.Zero &&
++                         foreground == gameHwnd &&
++                         !current.IsMinimized &&
++                         current.HasClientArea;
++        ownForeground = foreground != IntPtr.Zero &&
++                        ((mapHwnd != IntPtr.Zero && foreground == mapHwnd) ||
++                         (ghostHwnd != IntPtr.Zero && foreground == ghostHwnd));
+         return IsForegroundAllowed(
+             foreground,
+             mapHwnd,
+@@ -416,8 +451,8 @@
+         }
+     }
+ 
+-    private static bool IsWindowForeground(IntPtr hwnd) =>
+-        hwnd != IntPtr.Zero && NativeMethods.GetForegroundWindow() == hwnd;
++    private bool IsWindowForeground(IntPtr hwnd) =>
++        hwnd != IntPtr.Zero && GetForegroundWindow() == hwnd;
+ 
+     private void HandleShortcuts()
+     {
+@@ -477,14 +512,11 @@
+                     IntPtr mapHwnd = GetWindowHandle(_mapWindow);
+                     bool mapWasForeground = IsWindowForeground(mapHwnd);
+                     _session.SetMapPanelOpen(false);
++                    // 用户明确按 F6 关闭地图：同时退出 F10 选图状态；临时隐藏（Alt+Tab/最小化）不走此路径。
+                     CloseMapPickerInternal(applyFocus: false);
+                     HideMapWindow();
+                     _logger.Info("地图面板已关闭（F6），地图、楼层、方案与缩放状态保留。");
+-                    ApplyPanelInteraction();
+-                    if (mapWasForeground)
+-                    {
+-                        ReturnGameFocusIfBorrowedAfterHide(mapWasForeground, mapHwnd);
+-                    }
++                    FinalizePanelClose(mapWasForeground, mapHwnd);
+                 }
+                 else
+                 {
+@@ -508,12 +540,8 @@
+                     _session.SetGhostPanelOpen(false);
+                     HideGhostWindow();
+                     _logger.Info("鬼魂查询面板已关闭（F7），证据标记、排除、搜索、详细介绍状态与已选鬼魂保留。");
+-                    ApplyPanelInteraction();
+-                    // 若 F10 选图或设置仍打开，等最后一个交互界面关闭后再恢复穿透与归还焦点。
+-                    if (!IsAnyInteractiveUiOpen && ghostWasForeground)
+-                    {
+-                        ReturnGameFocusIfBorrowedAfterHide(ghostWasForeground, ghostHwnd);
+-                    }
++                    // 若 F10 选图或设置仍打开，等待最后一个交互界面关闭后再恢复穿透与归还焦点。
++                    FinalizePanelClose(ghostWasForeground, ghostHwnd);
+                 }
+                 else
+                 {
+@@ -790,6 +818,7 @@
+             window.ShowActivated = false;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             window.Show();
++            MapShowCount++;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             _lastMapScalePercent = scale;
+             return;
+@@ -803,6 +832,7 @@
+             window.ShowActivated = false;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             window.Show();
++            MapShowCount++;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             _lastMapScalePercent = scale;
+         }
+@@ -845,6 +875,7 @@
+             window.ShowActivated = activateForInteraction;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             window.Show();
++            GhostShowCount++;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             _lastGhostScalePercent = scale;
+             if (activateForInteraction)
+@@ -864,6 +895,7 @@
+             window.ShowActivated = activateForInteraction;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             window.Show();
++            GhostShowCount++;
+             PanelWindowPlacement.PlaceWindowBox(window, box);
+             window.RestoreViewAfterShow();
+             _lastGhostScalePercent = scale;
+@@ -961,7 +993,93 @@
+     private bool IsGameForeground()
+     {
+         IntPtr gameHwnd = _latestSnapshot?.Handle ?? IntPtr.Zero;
+-        return gameHwnd != IntPtr.Zero && NativeMethods.GetForegroundWindow() == gameHwnd;
++        return gameHwnd != IntPtr.Zero && GetForegroundWindow() == gameHwnd;
++    }
++
++    private bool TryActivateWindowForInteraction(Window window)
++    {
++        if (ActivateWindowOverrideForTest != null)
++        {
++            return ActivateWindowOverrideForTest(window);
++        }
++
++        return window switch
++        {
++            GhostQueryWindow ghost => ghost.ActivateForInteraction(),
++            MapQueryWindow map => map.ActivateForInteraction(),
++            _ => false,
++        };
++    }
++
++    /// <summary>仅当当前前台是本应用进程/游戏，或前台句柄为空/已失效时才允许交接，避免从其他真实应用抢回焦点。</summary>
++    private bool IsFocusHandoffSafe(IntPtr foreground)
++    {
++        if (foreground == IntPtr.Zero || !NativeMethods.IsWindow(foreground))
++        {
++            return true;
++        }
++
++        IntPtr gameHwnd = _latestSnapshot?.Handle ?? IntPtr.Zero;
++        if (gameHwnd != IntPtr.Zero && foreground == gameHwnd)
++        {
++            return true;
++        }
++
++        if (IsOwnWindowForeground(foreground))
++        {
++            return true;
++        }
++
++        NativeMethods.GetWindowThreadProcessId(foreground, out uint processId);
++        return processId == 0 || processId == (uint)Environment.ProcessId;
++    }
++
++    /// <summary>
++    /// 关闭一个面板后的统一焦点决策：先应用剩余面板交互，再根据剩余交互窗口决定焦点去向。
++    /// - 仍有 F7/F10/对话框：绝不提前归还游戏焦点；若刚关闭的面板原为前台且前台仍安全，则交接给剩余交互面板；
++    /// - 已无交互界面：仅当关闭的面板原为前台时按借用规则归还游戏焦点（Alt+Tab 到其他程序后不抢回）。
++    /// </summary>
++    private void FinalizePanelClose(bool closedWasForeground, IntPtr closedHwnd)
++    {
++        ApplyPanelInteraction();
++        if (!IsAnyInteractiveUiOpen)
++        {
++            if (closedWasForeground)
++            {
++                ReturnGameFocusIfBorrowedAfterHide(closedWasForeground, closedHwnd);
++            }
++
++            return;
++        }
++
++        if (!closedWasForeground)
++        {
++            return;
++        }
++
++        IntPtr foreground = GetForegroundWindow();
++        if (!IsFocusHandoffSafe(foreground))
++        {
++            return;
++        }
++
++        if (_ghostWindow is { IsVisible: true } ghostWindow && _session.GhostPanelOpen)
++        {
++            if (foreground != GetWindowHandle(ghostWindow))
++            {
++                ActivateGhostWindowForInteraction(ghostWindow);
++            }
++
++            return;
++        }
++
++        if (_mapWindow is { IsVisible: true } mapWindow && IsMapInteractive)
++        {
++            if (foreground != GetWindowHandle(mapWindow))
++            {
++                ActivateMapWindowForPicker(mapWindow);
++            }
++        }
+     }
+ 
+     private void ActivateGhostWindowForInteraction(GhostQueryWindow window, bool? gameWasForegroundBeforeActivation = null)
+@@ -971,7 +1089,7 @@
+         // ShowActivated=true 的 Show() 可能已先把前台交给窗口，因此优先使用显示前捕获的“游戏是否前台”状态。
+         bool gameWasForeground = gameWasForegroundBeforeActivation ?? IsGameForeground();
+         bool wasBorrowed = _focusBorrowedFromGame;
+-        bool activated = window.ActivateForInteraction();
++        bool activated = TryActivateWindowForInteraction(window);
+         if (activated)
+         {
+             if (gameWasForeground || wasBorrowed)
+@@ -988,13 +1106,49 @@
+             new Action(() =>
+             {
+                 if (_disposed || generation != _ghostActivationGeneration || !_session.GhostPanelOpen ||
+-                    !ReferenceEquals(_ghostWindow, window) || !window.IsVisible)
++                    !ReferenceEquals(_ghostWindow, window) || !window.IsVisible || _dialogOpen)
+                 {
+                     return;
+                 }
+ 
++                // 重试执行前重新确认实时前台：仅当游戏或本应用允许的交互窗口仍在前台时才允许激活；
++                // 用户已 Alt+Tab 到其他应用、打开设置/选图模态框或游戏失效时一律放弃，不抢焦点。
++                IntPtr retryGameHwnd = _latestSnapshot?.Handle ?? IntPtr.Zero;
++                if (retryGameHwnd == IntPtr.Zero || !NativeMethods.IsWindow(retryGameHwnd))
++                {
++                    return;
++                }
++
++                IntPtr foreground = GetForegroundWindow();
++                if (foreground == IntPtr.Zero)
++                {
++                    return;
++                }
++
++                IntPtr ghostHwnd = GetWindowHandle(window);
++                IntPtr mapHwnd = GetWindowHandle(_mapWindow);
++                bool foregroundIsGame = foreground == retryGameHwnd;
++                bool foregroundIsGhost = ghostHwnd != IntPtr.Zero && foreground == ghostHwnd;
++                bool foregroundIsAllowedMap = mapHwnd != IntPtr.Zero && foreground == mapHwnd &&
++                                              !_session.MapPickerOpen && !_dialogOpen;
++                if (!foregroundIsGame && !foregroundIsGhost && !foregroundIsAllowedMap)
++                {
++                    return;
++                }
++
++                if (foregroundIsGhost)
++                {
++                    // 已在前台：不重复激活。
++                    if (gameWasForeground || _focusBorrowedFromGame)
++                    {
++                        _focusBorrowedFromGame = true;
++                    }
++
++                    return;
++                }
++
+                 bool retryGameForeground = gameWasForeground || _focusBorrowedFromGame;
+-                if (window.ActivateForInteraction())
++                if (TryActivateWindowForInteraction(window))
+                 {
+                     if (retryGameForeground)
+                     {
+@@ -1013,18 +1167,14 @@
+ 
+     private void HideMapWindow()
+     {
+-        // 隐藏地图时关闭未完成的 F10 选图覆盖层状态；仅取消拖动/隐藏，不销毁窗口与事件。
+-        if (_session.MapPickerOpen)
+-        {
+-            _session.SetMapPickerOpen(false);
+-        }
+-
+-        _mapWindow?.SetPickerOpen(false);
++        // 仅取消未完成拖动、释放本窗口捕获并隐藏；不重置 F10 选图业务状态与面板内选图控件状态，
++        // 这样 Alt+Tab/游戏最小化等临时隐藏后切回仍停留在原搜索文本与布局选择步骤。
+         _mapWindow?.CancelDragPending();
+         if (_mapWindow is { IsVisible: true } mapWindow)
+         {
+             ReleaseMouseCaptureFor(mapWindow);
+             mapWindow.Hide();
++            MapHideCount++;
+         }
+     }
+ 
+@@ -1037,6 +1187,7 @@
+             ghostWindow.OnHiddenFromHost();
+             ReleaseMouseCaptureFor(ghostWindow);
+             ghostWindow.Hide();
++            GhostHideCount++;
+         }
+         else
+         {
+@@ -1088,15 +1239,10 @@
+         IntPtr mapHwnd = GetWindowHandle(_mapWindow);
+         bool wasMapForeground = IsWindowForeground(mapHwnd);
+         _session.SetMapPanelOpen(false);
+-        _session.SetMapPickerOpen(false);
++        CloseMapPickerInternal(applyFocus: false);
+         HideMapWindow();
+         _logger.Info($"地图面板已由用户关闭（{source}），本局状态保留。");
+-        ApplyPanelInteraction();
+-        if (wasMapForeground && !IsAnyInteractiveUiOpen)
+-        {
+-            ReturnGameFocusIfBorrowedAfterHide(wasMapForeground, mapHwnd);
+-        }
+-
++        FinalizePanelClose(wasMapForeground, mapHwnd);
+         UpdateTray(_latestSnapshot);
+     }
+ 
+@@ -1107,12 +1253,7 @@
+         _session.SetGhostPanelOpen(false);
+         HideGhostWindow();
+         _logger.Info($"鬼魂查询面板已由用户关闭（{source}），本局查询状态保留；恢复游戏控制。");
+-        ApplyPanelInteraction();
+-        if (wasGhostForeground && !IsAnyInteractiveUiOpen)
+-        {
+-            ReturnGameFocusIfBorrowedAfterHide(wasGhostForeground, ghostHwnd);
+-        }
+-
++        FinalizePanelClose(wasGhostForeground, ghostHwnd);
+         UpdateTray(_latestSnapshot);
+     }
+ 
+@@ -1169,6 +1310,7 @@
+ 
+     private void OnMapWindowClosed(object? sender, EventArgs e)
+     {
++        IntPtr closedHwnd = sender is MapQueryWindow closedWindow ? GetWindowHandle(closedWindow) : IntPtr.Zero;
+         if (sender is MapQueryWindow window && ReferenceEquals(window, _mapWindow))
+         {
+             window.Closed -= OnMapWindowClosed;
+@@ -1179,13 +1321,13 @@
+         }
+ 
+         _inputNeedsSync = true;
+-        ApplyPanelInteraction();
+-        ReturnGameFocusIfBorrowed();
++        FinalizePanelClose(true, closedHwnd);
+         UpdateTray(_latestSnapshot);
+     }
+ 
+     private void OnGhostWindowClosed(object? sender, EventArgs e)
+     {
++        IntPtr closedHwnd = sender is GhostQueryWindow closedWindow ? GetWindowHandle(closedWindow) : IntPtr.Zero;
+         if (sender is GhostQueryWindow window && ReferenceEquals(window, _ghostWindow))
+         {
+             window.Closed -= OnGhostWindowClosed;
+@@ -1195,12 +1337,7 @@
+         }
+ 
+         _inputNeedsSync = true;
+-        ApplyPanelInteraction();
+-        if (!IsAnyInteractiveUiOpen)
+-        {
+-            ReturnGameFocusIfBorrowed();
+-        }
+-
++        FinalizePanelClose(true, closedHwnd);
+         UpdateTray(_latestSnapshot);
+     }
+ 
+@@ -1231,14 +1368,7 @@
+             SyncWindowVisibility(ComputeAllowedForeground(snapshot, out _, out _));
+         }
+ 
+-        if (_ghostWindow is { IsVisible: true } ghostWindow)
+-        {
+-            ActivateGhostWindowForInteraction(ghostWindow);
+-        }
+-        else if (wasOpen)
+-        {
+-            ReturnGameFocusIfBorrowedAfterHide(mapWasForeground, mapHwnd);
+-        }
++        FinalizePanelClose(wasOpen && mapWasForeground, mapHwnd);
+     }
+ 
+     /// <summary>
+@@ -1280,7 +1410,7 @@
+     {
+         bool gameWasForeground = IsGameForeground();
+         bool wasBorrowed = _focusBorrowedFromGame;
+-        bool activated = window.ActivateForInteraction();
++        bool activated = TryActivateWindowForInteraction(window);
+         if (activated)
+         {
+             if (gameWasForeground || wasBorrowed)
+@@ -1346,9 +1476,10 @@
+         {
+             IntPtr mapHwnd = GetWindowHandle(_mapWindow);
+             IntPtr ghostHwnd = GetWindowHandle(_ghostWindow);
+-            bool wasOwn = IsOwnWindowForeground(NativeMethods.GetForegroundWindow());
++            bool wasOwn = IsOwnWindowForeground(GetForegroundWindow());
+             _logger.Info($"辅助显示已暂停（{source}）：隐藏地图与鬼魂面板，保留全部本局状态；仅 F9/托盘可恢复。");
+-            _session.SetMapPickerOpen(false);
++            // 暂停是明确的收起操作：同时退出 F10 选图状态（临时 Alt+Tab 隐藏不会走这里）。
++            CloseMapPickerInternal(applyFocus: false);
+             HidePanels();
+             ApplyPanelInteraction();
+             if (wasOwn)
+@@ -1388,7 +1519,7 @@
+         }
+ 
+         IntPtr gameHwnd = _latestSnapshot?.Handle ?? IntPtr.Zero;
+-        IntPtr previousForeground = NativeMethods.GetForegroundWindow();
++        IntPtr previousForeground = GetForegroundWindow();
+         _dialogOpen = true;
+         _inputNeedsSync = true;
+         ApplyPanelInteraction();
+@@ -1473,7 +1604,7 @@
+         }
+ 
+         IntPtr gameHwnd = _latestSnapshot?.Handle ?? IntPtr.Zero;
+-        IntPtr previousForeground = NativeMethods.GetForegroundWindow();
++        IntPtr previousForeground = GetForegroundWindow();
+         UserSettings original = _settings.Clone();
+         _dialogOpen = true;
+         _inputNeedsSync = true;
+@@ -1544,13 +1675,17 @@
+         {
+             if (_ghostWindow is { IsVisible: true } ghostWindow && previousForeground == GetWindowHandle(ghostWindow))
+             {
+-                ActivateGhostWindowForInteraction(ghostWindow);
++                if (IsFocusHandoffSafe(GetForegroundWindow()))
++                {
++                    ActivateGhostWindowForInteraction(ghostWindow);
++                }
++
+                 return;
+             }
+ 
+             if (_mapWindow is { IsVisible: true } mapWindow && previousForeground == GetWindowHandle(mapWindow))
+             {
+-                if (IsMapInteractive)
++                if (IsMapInteractive && IsFocusHandoffSafe(GetForegroundWindow()))
+                 {
+                     ActivateMapWindowForPicker(mapWindow);
+                     return;
+@@ -1572,6 +1707,12 @@
+             return;
+         }
+ 
++        if (IsAnyInteractiveUiOpen)
++        {
++            // 仍有 F7/F10 等交互界面时，不因对话框关闭而把焦点提前归还游戏。
++            return;
++        }
++
+         ReturnGameFocusIfBorrowed();
+     }
+ 
+@@ -1584,7 +1725,7 @@
+ 
+         IntPtr mapHwnd = GetWindowHandle(_mapWindow);
+         IntPtr ghostHwnd = GetWindowHandle(_ghostWindow);
+-        bool wasOwn = IsOwnWindowForeground(NativeMethods.GetForegroundWindow());
++        bool wasOwn = IsOwnWindowForeground(GetForegroundWindow());
+         _session.EndSurvey();
+         ClosePanelsInternal();
+         _layoutDirty = true;
+@@ -1622,7 +1763,7 @@
+ 
+     private void ReturnGameFocusIfBorrowed()
+     {
+-        if (!IsOwnWindowForeground(NativeMethods.GetForegroundWindow()) || !_focusBorrowedFromGame)
++        if (!IsOwnWindowForeground(GetForegroundWindow()) || !_focusBorrowedFromGame)
+         {
+             return;
+         }
+@@ -1648,7 +1789,7 @@
+             return;
+         }
+ 
+-        IntPtr foreground = NativeMethods.GetForegroundWindow();
++        IntPtr foreground = GetForegroundWindow();
+         IntPtr gameHwnd = _latestSnapshot?.Handle ?? IntPtr.Zero;
+         if (gameHwnd != IntPtr.Zero && foreground == gameHwnd)
+         {
+@@ -1685,7 +1826,9 @@
+             return;
+         }
+ 
+-        bool restored = WindowFocusService.TryReturnFocusToGame(gameHwnd);
++        bool restored = ReturnFocusToGameOverrideForTest != null
++            ? ReturnFocusToGameOverrideForTest(gameHwnd)
++            : WindowFocusService.TryReturnFocusToGame(gameHwnd);
+         _focusBorrowedFromGame = false;
+         if (restored)
+         {
+diff --git a/Services/MonitorLayout.cs b/Services/MonitorLayout.cs
+--- a/Services/MonitorLayout.cs
++++ b/Services/MonitorLayout.cs
+@@ -4,7 +4,7 @@
+ 
+ /// <summary>
+ /// 读取窗口所在显示器的工作区（物理像素）与 DPI。
+-/// V1.2.1 起已移除旧版左右固定定位算法（ComputeWindowRect/PlaceWindowAt），面板定位统一由 Integration\PanelDock.cs 负责；
++/// V1.2.1 起已移除旧版左右固定定位算法（ComputeWindowRect/PlaceWindowAt），V1.2.2 保留精简实现：面板定位统一由 Integration\PanelDock.cs 负责；
+ /// 本类仅保留托盘在无游戏时打开独立鬼魂查询所需的工作区查询。
+ /// </summary>
+ internal static class MonitorLayout
+diff --git a/Services/PanelWindowPlacement.cs b/Services/PanelWindowPlacement.cs
+--- a/Services/PanelWindowPlacement.cs
++++ b/Services/PanelWindowPlacement.cs
+@@ -1,3 +1,4 @@
++using System.Runtime.InteropServices;
+ using System.Windows;
+ using System.Windows.Interop;
+ using GhostOverlay.Interop;
+@@ -32,6 +33,7 @@
+             return;
+         }
+ 
++        PlaceWindowBoxCallCount++;
+         NativeMethods.SetWindowPos(
+             hwnd,
+             IntPtr.Zero,
+@@ -58,6 +60,15 @@
+ 
+     public static PixelRect ToPixelRect(PanelDock.Box box) => new(box.X, box.Y, box.Width, box.Height);
+ 
++    /// <summary>测试/性能核验：SetClickThrough 实际写入扩展样式的次数（仅样式变化时写入）。</summary>
++    internal static int SetClickThroughStyleWriteCount { get; private set; }
++
++    /// <summary>测试/性能核验：SetClickThrough 实际调用 SetWindowPos(SWP_FRAMECHANGED) 的次数（仅样式变化时调用）。</summary>
++    internal static int SetClickThroughFrameUpdateCount { get; private set; }
++
++    /// <summary>测试/性能核验：PlaceWindowBox 实际调用 SetWindowPos 的次数。</summary>
++    internal static int PlaceWindowBoxCallCount { get; private set; }
++
+     /// <summary>设置地图面板的鼠标穿透：穿透时同时禁止激活，不改变 Z 序。</summary>
+     public static void SetClickThrough(Window window, bool clickThrough)
+     {
+@@ -70,20 +81,35 @@
+         long style = NativeMethods.GetWindowLongPtr(hwnd, NativeMethods.GwlExStyle).ToInt64();
+         long mask = NativeMethods.WsExTransparent | NativeMethods.WsExNoActivate;
+         long updated = clickThrough ? (style | mask) : (style & ~mask);
+-        if (updated != style)
++        if (updated == style)
+         {
+-            NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GwlExStyle, new IntPtr(updated));
++            // 扩展样式未变化时不重复写入样式、不重复触发框架更新（避免无意义的 SetWindowPos）。
++            return;
+         }
+ 
+-        NativeMethods.SetWindowPos(
+-            hwnd,
+-            IntPtr.Zero,
+-            0,
+-            0,
+-            0,
+-            0,
+-            SwpNoMove | NativeMethods.SwpNoSize | NativeMethods.SwpNoZOrder |
+-            NativeMethods.SwpNoActivate | NativeMethods.SwpNoOwnerZOrder | SwpFrameChanged);
++        IntPtr previous = NativeMethods.SetWindowLongPtr(hwnd, NativeMethods.GwlExStyle, new IntPtr(updated));
++        if (previous == IntPtr.Zero)
++        {
++            int error = Marshal.GetLastWin32Error();
++            if (error != 0)
++            {
++                return;
++            }
++        }
++
++        SetClickThroughStyleWriteCount++;
++        if (NativeMethods.SetWindowPos(
++                hwnd,
++                IntPtr.Zero,
++                0,
++                0,
++                0,
++                0,
++                SwpNoMove | NativeMethods.SwpNoSize | NativeMethods.SwpNoZOrder |
++                NativeMethods.SwpNoActivate | NativeMethods.SwpNoOwnerZOrder | SwpFrameChanged))
++        {
++            SetClickThroughFrameUpdateCount++;
++        }
+     }
+ 
+     public static bool IsClickThrough(Window window)
+diff --git a/Views/FloorPlanView.cs b/Views/FloorPlanView.cs
+--- a/Views/FloorPlanView.cs
++++ b/Views/FloorPlanView.cs
+@@ -103,6 +103,11 @@
+         get => _interactive;
+         set
+         {
++            if (_interactive == value)
++            {
++                return;
++            }
++
+             _interactive = value;
+             if (!value)
+             {
+diff --git a/publish.bat b/publish.bat
+--- a/publish.bat
++++ b/publish.bat
+@@ -3,7 +3,7 @@
+ chcp 65001 >nul
+ cd /d "%~dp0"
+ 
+-set "VERSION=1.2.1"
++set "VERSION=1.2.2"
+ set "RELEASE_ROOT=%~dp0Release"
+ set "APP_DIR=%RELEASE_ROOT%\GhostOverlay"
+ set "ZIP_PATH=%~dp0GhostOverlay-v%VERSION%-win-x64.zip"
+diff --git a/tests/GhostOverlay.SmokeTests/Program.cs b/tests/GhostOverlay.SmokeTests/Program.cs
+--- a/tests/GhostOverlay.SmokeTests/Program.cs
++++ b/tests/GhostOverlay.SmokeTests/Program.cs
+@@ -59,7 +59,7 @@
+         Console.OutputEncoding = Encoding.UTF8;
+         _projectRoot = Fixtures.FindProjectRoot();
+         _previewDir = Path.Combine(_projectRoot, "samples", "previews-20261218");
+-        Console.WriteLine("GhostOverlay V1.2.1 手动查询内部冒烟/验收测试（不访问游戏、不截图、不联网）");
++        Console.WriteLine("GhostOverlay V1.2.2 手动查询内部冒烟/验收测试（不访问游戏、不截图、不联网）");
+         Console.WriteLine("============================================================");
+ 
+         Run("热键解析", TestHotkeyParser);
+@@ -76,6 +76,10 @@
+         Run("V2 Atlas 50 图层/19 套布局×7 物/119+14 点位/灯塔同桌/监狱/枫林/高中三路线", TestAtlasV2Content);
+         Run("V2 纸面面板：Casebook 样式、图例/圈号联动、整行详情、状态保留与 10 次重开", TestPaperPanelsV2);
+         Run("V2.1 窗口复用：F6/F7 各 100 次、交替 100 次、图片不重复解码、状态/位置保留与真正释放", TestWindowReuseV21);
++        Run("V2.2 窗口稳定性：关闭 F7 地图 100 次不闪烁/过期快照/关闭 F6 保留 F7/关闭 F7 保留 F10", TestWindowStabilityV22);
++        Run("V2.2 Alt+Tab 状态保留：地图/鬼魂/F10 选图/搜索文本/布局步骤/详情滚动/缩放拖动", TestAltTabStatePreservationV22);
++        Run("V2.2 F7 延迟激活安全：关闭/Alt+Tab/设置窗口/结束调查/游戏退出/新打开替代旧任务", TestDelayedActivationSafetyV22);
++        Run("V2.2 交互压力：交替 100 次、F10/F7 交替、Alt+Tab 反复、拖动后关闭另一侧、最小化恢复、游戏退出重启", TestInteractionStressV22);
+         Run("V2 交互回归：F6/F7 各 20 次、F7 每次前台、F6 穿透、F10 选图、焦点不抢回、Anchor 重排", TestInteractionAndLayoutV2);
+         Run("V2 截图与合成验收图输出", TestPreviewsV2);
+ 
+diff --git a/tests/GhostOverlay.SmokeTests/V2Tests.cs b/tests/GhostOverlay.SmokeTests/V2Tests.cs
+--- a/tests/GhostOverlay.SmokeTests/V2Tests.cs
++++ b/tests/GhostOverlay.SmokeTests/V2Tests.cs
+@@ -1,7 +1,9 @@
+ using System;
+ using System.Collections.Generic;
++using System.Diagnostics;
+ using System.IO;
+ using System.Linq;
++using System.Reflection;
+ using System.Security.Cryptography;
+ using System.Text.Json;
+ using System.Text.RegularExpressions;
+@@ -964,6 +966,7 @@
+             Background = Brushes.Black,
+             ShowInTaskbar = false,
+             ShowActivated = true,
++            Topmost = true,
+             Title = "V2 模拟游戏窗口",
+         };
+         dummy.Show();
+@@ -975,19 +978,12 @@
+         Check.True(initialClient.HasValue, "模拟游戏窗口客户区有效");
+         PanelDock.Box client = initialClient!.Value;
+         Check.True(client.Width >= 700 && client.Height >= 500, $"模拟游戏客户区应可用（实际 {client.Width}×{client.Height}）");
+-        WindowFocusService.TryBringToForeground(dummyHwnd, releaseCursorClip: false);
+-        FlushDispatcher();
+-        // 若当前有外部前台程序（例如用户正在运行其他游戏），Windows 会阻止离线测试进程抢占前台；
+-        // 此时仍完整校验窗口可见/穿透/布局/状态与“不抢焦点”，并在可取得前台时严格校验焦点往返。
+-        bool canOwnForeground = NativeMethods.GetForegroundWindow() == dummyHwnd;
+-        if (!canOwnForeground)
+-        {
+-            Console.WriteLine("       [提示] 检测到外部前台程序占用焦点：焦点往返断言切换为“不抢焦点”模式，其余断言照常执行。");
+-        }
++        FlushDispatcher();
+ 
+         var controller = new OverlayController(repo, UserSettings.CreateDefault(), new AppLogger());
+         var snapshot = new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true);
+         controller.SetLatestSnapshotForTest(snapshot);
++        var focus = new FocusSimulator(controller, dummyHwnd);
+ 
+         try
+         {
+@@ -1011,10 +1007,8 @@
+ 
+                 Check.Equal(1, controller.GhostWindowCreateCount, $"第 {i} 次 F7 只创建一次窗口实例");
+                 IntPtr ghostHwnd = new WindowInteropHelper(ghost!).Handle;
+-                IntPtr fg1 = NativeMethods.GetForegroundWindow();
+-                NativeMethods.GetWindowThreadProcessId(fg1, out uint fgPid);
+-                Check.True(canOwnForeground ? fg1 == ghostHwnd : fg1 != ghostHwnd,
+-                    $"第 {i} 次 F7 打开后{(canOwnForeground ? "取得前台交互焦点" : "不抢占外部前台")}（fg=0x{fg1.ToInt64():X} pid={fgPid} self={Environment.ProcessId} ghost=0x{ghostHwnd.ToInt64():X} dummy=0x{dummyHwnd.ToInt64():X} borrowed={GetFieldDebug(controller, "_focusBorrowedFromGame")}）");
++                Check.True(focus.Foreground == ghostHwnd,
++                    $"第 {i} 次 F7 打开后取得前台交互焦点（fg=0x{focus.Foreground.ToInt64():X} ghost=0x{ghostHwnd.ToInt64():X} dummy=0x{dummyHwnd.ToInt64():X} borrowed={GetFieldDebug(controller, "_focusBorrowedFromGame")}）");
+                 Check.True(ghost!.ShowActivated && ghost.Topmost, $"第 {i} 次 F7 窗口允许激活且置顶");
+                 Check.Equal(Cursors.Arrow, ghost!.Cursor, $"第 {i} 次 F7 显示正常指针");
+                 Check.True(Mouse.Captured == null, $"第 {i} 次 F7 无残留鼠标捕获");
+@@ -1029,7 +1023,7 @@
+                 Check.False(controller.Session.GhostPanelOpen, $"第 {i} 次 F7 关闭状态");
+                 Check.True(controller.CurrentGhostWindow is { IsVisible: false } && ReferenceEquals(controller.CurrentGhostWindow, ghost),
+                     $"第 {i} 次 F7 关闭后窗口应隐藏并可复用（不销毁）");
+-                Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, $"第 {i} 次 F7 关闭后归还游戏焦点");
++                Check.True(focus.Foreground == dummyHwnd, $"第 {i} 次 F7 关闭后归还游戏焦点（模拟前台）");
+                 Check.True(Mouse.Captured == null, $"第 {i} 次 F7 关闭后无鼠标捕获残留");
+                 Check.True(controller.Session.GhostAnchor == null, $"第 {i} 次关闭不得写回 Anchor");
+             }
+@@ -1055,8 +1049,8 @@
+ 
+                 Check.Equal(1, controller.MapWindowCreateCount, $"第 {i} 次 F6 只创建一次地图窗口实例");
+                 Check.True(PanelWindowPlacement.IsClickThrough(map!), $"第 {i} 次 F6 地图默认鼠标穿透");
+-                Check.True(canOwnForeground ? NativeMethods.GetForegroundWindow() == dummyHwnd : NativeMethods.GetForegroundWindow() != new WindowInteropHelper(map!).Handle,
+-                    $"第 {i} 次 F6 打开地图不得抢焦点");
++                Check.True(focus.Foreground == dummyHwnd,
++                    $"第 {i} 次 F6 打开地图不得抢焦点（模拟前台）");
+                 client = GameClientArea.TryGetBox(dummyHwnd) ?? client;
+                 PanelDock.Box expectedMap = PanelDock.Arrange(client, 50, controller.Session.MapAnchor, null).Map;
+                 Check.Equal(expectedMap, ReadWindowBox(map!), $"第 {i} 次 F6 地图外框保持默认公式");
+@@ -1072,7 +1066,7 @@
+                 FlushDispatcher();
+                 Check.True(!controller.Session.MapPanelOpen && controller.CurrentMapWindow is { IsVisible: false } && ReferenceEquals(controller.CurrentMapWindow, map),
+                     $"第 {i} 次 F6 关闭地图（隐藏复用）");
+-                Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, $"第 {i} 次 F6 关闭后焦点仍在游戏");
++                Check.True(focus.Foreground == dummyHwnd, $"第 {i} 次 F6 关闭后焦点仍在游戏（模拟前台）");
+             }
+ 
+             // ---- 两侧独立 Anchor：只影响本侧；F7 拖动提交后重开复用；换客户区重排不累加；单侧/双侧复位 ----
+@@ -1153,7 +1147,7 @@
+             // ---- F7 关闭但 F10 选图仍打开：等待最后交互界面关闭后再恢复穿透与归还焦点 ----
+             controller.HandleAction(ShortcutAction.MapPanel); // 先关闭地图(F6 toggle off)
+             FlushDispatcher();
+-            Check.True(controller.CurrentGhostWindow is { IsVisible: true } && (!canOwnForeground || NativeMethods.GetForegroundWindow() == new WindowInteropHelper(controller.CurrentGhostWindow!).Handle), "F7 持有前台焦点（准备进入 F10）");
++            Check.True(controller.CurrentGhostWindow is { IsVisible: true } && focus.Foreground == new WindowInteropHelper(controller.CurrentGhostWindow!).Handle, "F7 持有前台焦点（准备进入 F10）");
+             // F7 已开、地图关闭；F10 开启选图状态（地图单独开启路径也在下一段验证）
+             controller.HandleAction(ShortcutAction.MapPanel); // 打开地图（F7 存在，因此不穿透）
+             FlushDispatcher();
+@@ -1162,14 +1156,14 @@
+             FlushDispatcher();
+             MapQueryWindow pickerMap = controller.CurrentMapWindow!;
+             Check.True(controller.Session.MapPickerOpen && pickerMap.IsPickerOpen, "F10 进入选图状态并显示面板内选图");
+-            Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == new WindowInteropHelper(pickerMap).Handle, "F10 选图状态取得前台交互焦点");
++            Check.True(focus.Foreground == new WindowInteropHelper(pickerMap).Handle, "F10 选图状态取得前台交互焦点（模拟前台）");
+ 
+             controller.HandleAction(ShortcutAction.GhostQuery); // 关闭 F7，但 F10 仍在操作
+             FlushDispatcher();
+             Check.True(!controller.Session.GhostPanelOpen && controller.CurrentGhostWindow is { IsVisible: false },
+                 "关闭 F7 后鬼魂窗口应隐藏（保留实例复用）");
+             Check.True(controller.Session.MapPickerOpen && controller.CurrentMapWindow is { IsVisible: true } && !PanelWindowPlacement.IsClickThrough(controller.CurrentMapWindow!), "F10 选图仍操作时地图保持可交互（不提前恢复穿透）");
+-            Check.True(NativeMethods.GetForegroundWindow() != dummyHwnd, "F10 仍打开时不得提前把焦点交还游戏");
++            Check.True(focus.Foreground == new WindowInteropHelper(controller.CurrentMapWindow!).Handle, "F10 仍打开时不得提前把焦点交还游戏（仍在选图地图窗口）");
+ 
+             // 关闭选图：最后一个交互界面关闭 → 恢复穿透并归还游戏焦点（地图本身仍由 F6 打开）。
+             controller.HandleAction(ShortcutAction.ManualMapSelect);
+@@ -1177,7 +1171,7 @@
+             Check.False(controller.Session.MapPickerOpen, "再次 F10 关闭选图状态");
+             Check.True(controller.Session.MapPanelOpen && controller.CurrentMapWindow is { IsVisible: true }, "关闭选图后地图保持开启");
+             Check.True(PanelWindowPlacement.IsClickThrough(controller.CurrentMapWindow!), "关闭选图后地图恢复鼠标穿透");
+-            Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, "最后一个交互界面关闭后归还游戏焦点");
++            Check.True(focus.Foreground == dummyHwnd, "最后一个交互界面关闭后归还游戏焦点（模拟前台）");
+             controller.HandleAction(ShortcutAction.MapPanel); // 关地图
+             FlushDispatcher();
+ 
+@@ -1185,18 +1179,18 @@
+             controller.HandleAction(ShortcutAction.MapPanel); // 打开地图（无 F7）
+             FlushDispatcher();
+             MapQueryWindow soloMap = controller.CurrentMapWindow!;
+-            Check.True(PanelWindowPlacement.IsClickThrough(soloMap) && (!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd), "F6 地图单独开启默认穿透、焦点在游戏");
++            Check.True(PanelWindowPlacement.IsClickThrough(soloMap) && focus.Foreground == dummyHwnd, "F6 地图单独开启默认穿透、焦点在游戏（模拟前台）");
+             controller.HandleAction(ShortcutAction.ManualMapSelect);
+             FlushDispatcher();
+             Check.True(controller.Session.MapPickerOpen && soloMap.IsPickerOpen && !PanelWindowPlacement.IsClickThrough(soloMap), "地图单独开启时 F10 进入可操作状态");
+-            Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == new WindowInteropHelper(soloMap).Handle, "F10 选图状态取得前台焦点（可拖动）");
++            Check.True(focus.Foreground == new WindowInteropHelper(soloMap).Handle, "F10 选图状态取得前台焦点（可拖动，模拟前台）");
+             soloMap.SelectPickerMapForTest("brownstone_high_school_restricted", "left");
+             FlushDispatcher();
+             Check.False(controller.Session.MapPickerOpen, "选图提交后关闭选图状态");
+             Check.Equal("brownstone_high_school_restricted", controller.Session.MapId, "选图提交更新会话地图");
+             Check.True(controller.Session.Map.IsLayoutChosen && controller.Session.Map.LayoutId == "left", "选图提交同时选择左侧楼梯方案");
+             Check.True(controller.CurrentMapWindow is { IsVisible: true } && PanelWindowPlacement.IsClickThrough(controller.CurrentMapWindow!), "选图提交后恢复地图穿透");
+-            Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, "选图提交后归还游戏焦点");
++            Check.True(focus.Foreground == dummyHwnd, "选图提交后归还游戏焦点（模拟前台）");
+             Check.True(controller.Session.MapAnchor == null && controller.Session.GhostAnchor == null, "整个交互过程普通定位从未写回 Anchor");
+             controller.HandleAction(ShortcutAction.MapPanel);
+             FlushDispatcher();
+@@ -1205,7 +1199,7 @@
+             controller.HandleAction(ShortcutAction.GhostQuery);
+             FlushDispatcher();
+             GhostQueryWindow ghostForSwitch = controller.CurrentGhostWindow!;
+-            Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == new WindowInteropHelper(ghostForSwitch).Handle, "F7 打开后持有焦点（失焦测试前）");
++            Check.True(focus.Foreground == new WindowInteropHelper(ghostForSwitch).Handle, "F7 打开后持有焦点（失焦测试前，模拟前台）");
+             var otherApp = new Window
+             {
+                 Width = 360,
+@@ -1222,39 +1216,41 @@
+             otherApp.UpdateLayout();
+             FlushDispatcher();
+             IntPtr otherHwnd = new WindowInteropHelper(otherApp).Handle;
+-            WindowFocusService.TryBringToForeground(otherHwnd, releaseCursorClip: false);
+-            FlushDispatcher();
+-            if (canOwnForeground)
+-            {
+-                Check.True(NativeMethods.GetForegroundWindow() == otherHwnd, "模拟 Alt+Tab 切到其他程序");
+-            }
++            focus.Foreground = otherHwnd;
++            FlushDispatcher();
++            Check.True(focus.Foreground == otherHwnd, "模拟 Alt+Tab 切到其他程序（模拟前台）");
+ 
+             controller.SyncWindowVisibilityForTest(false);
+             FlushDispatcher();
+             Check.True(controller.CurrentGhostWindow is { IsVisible: false }, "切到其他程序只隐藏鬼魂面板");
+             Check.True(controller.Session.GhostPanelOpen, "切走保留鬼魂面板打开意图");
++            Check.True(focus.Foreground == otherHwnd, "切到其他程序隐藏面板时不抢焦点");
+             // 切回游戏（不自动抢焦点，仅恢复显示）
+-            WindowFocusService.TryBringToForeground(dummyHwnd, releaseCursorClip: false);
++            focus.Foreground = dummyHwnd;
+             FlushDispatcher();
+             controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
+             controller.SyncWindowVisibilityForTest(true);
+             FlushDispatcher();
+             Check.True(controller.CurrentGhostWindow is { IsVisible: true }, "切回游戏后恢复先前可见鬼魂面板");
+-            Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, "切回游戏恢复显示时不抢走游戏焦点");
++            Check.True(focus.Foreground == dummyHwnd, "切回游戏恢复显示时不抢走游戏焦点（模拟前台）");
+             Check.True(controller.Session.GhostAnchor == null, "失焦/切回不写回 Anchor");
+ 
+             // 用户从游戏重新点开焦点后按 F7：仅当焦点仍在本插件且由游戏交还时才归还；Alt+Tab 后关闭不抢回。
+-            WindowFocusService.TryBringToForeground(new WindowInteropHelper(controller.CurrentGhostWindow!).Handle, releaseCursorClip: false);
+-            FlushDispatcher();
+-            WindowFocusService.TryBringToForeground(otherHwnd, releaseCursorClip: false);
++            focus.Foreground = new WindowInteropHelper(controller.CurrentGhostWindow!).Handle;
++            FlushDispatcher();
++            focus.Foreground = otherHwnd;
+             controller.SyncWindowVisibilityForTest(false);
+             FlushDispatcher();
++            int activationCallsBefore = focus.ActivationCalls;
++            int returnCallsBefore = focus.ReturnFocusCalls;
+             controller.HandleAction(ShortcutAction.GhostQuery); // 在前台不是本插件时关闭：不得抢回焦点
+             FlushDispatcher();
+-            Check.True(!controller.Session.GhostPanelOpen && controller.CurrentGhostWindow is { IsVisible: false } && (!canOwnForeground || NativeMethods.GetForegroundWindow() == otherHwnd),
++            Check.True(!controller.Session.GhostPanelOpen && controller.CurrentGhostWindow is { IsVisible: false } && focus.Foreground == otherHwnd,
+                 "Alt+Tab 切走后关闭 F7 不得抢回焦点");
++            Check.Equal(activationCallsBefore, focus.ActivationCalls, "Alt+Tab 切走后关闭 F7 不激活任何窗口");
++            Check.Equal(returnCallsBefore, focus.ReturnFocusCalls, "Alt+Tab 切走后关闭 F7 不归还/抢夺其他程序焦点");
+             otherApp.Close();
+-            WindowFocusService.TryBringToForeground(dummyHwnd, releaseCursorClip: false);
++            focus.Foreground = dummyHwnd;
+             FlushDispatcher();
+ 
+             // ---- 游戏最小化/客户区无效：先隐藏且不保存异常尺寸/位置；恢复后按 Anchor 重排 ----
+@@ -1422,13 +1418,11 @@
+         dummy.UpdateLayout();
+         FlushDispatcher();
+         IntPtr dummyHwnd = new WindowInteropHelper(dummy).Handle;
+-        WindowFocusService.TryBringToForeground(dummyHwnd, releaseCursorClip: false);
+-        FlushDispatcher();
+-        bool canOwnForeground = NativeMethods.GetForegroundWindow() == dummyHwnd;
+         PanelDock.Box client = GameClientArea.TryGetBox(dummyHwnd) ?? new PanelDock.Box(0, 0, 1280, 720);
+ 
+         var controller = new OverlayController(repo, UserSettings.CreateDefault(), new AppLogger());
+         controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++        var focus = new FocusSimulator(controller, dummyHwnd);
+ 
+         try
+         {
+@@ -1441,6 +1435,7 @@
+             controller.HandleAction(ShortcutAction.GhostQuery);
+             FlushDispatcher();
+             Check.True(controller.CurrentGhostWindow is { IsVisible: false } && ReferenceEquals(controller.CurrentGhostWindow, ghostWindow), "F7 关闭隐藏同一实例");
++            Check.True(focus.Foreground == dummyHwnd, "F7 首次关闭归还游戏焦点（模拟前台）");
+ 
+             for (int i = 1; i <= 100; i++)
+             {
+@@ -1450,20 +1445,13 @@
+                     $"F7 第 {i} 次打开复用同一实例且可见");
+                 Check.True(ghostWindow.ShowActivated && ghostWindow.Topmost && ghostWindow.Cursor == Cursors.Arrow, $"F7 第 {i} 次打开处于可交互属性状态");
+                 Check.True(Mouse.Captured == null, $"F7 第 {i} 次打开无残留捕获");
+-                if (canOwnForeground)
+-                {
+-                    Check.True(NativeMethods.GetForegroundWindow() == new WindowInteropHelper(ghostWindow).Handle, $"F7 第 {i} 次打开取得前台焦点");
+-                }
+-                else
+-                {
+-                    Check.True(NativeMethods.GetForegroundWindow() != new WindowInteropHelper(ghostWindow).Handle, $"F7 第 {i} 次打开不抢外部前台");
+-                }
++                Check.True(focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, $"F7 第 {i} 次打开取得前台交互焦点（模拟前台）");
+ 
+                 controller.HandleAction(ShortcutAction.GhostQuery);
+                 FlushDispatcher();
+                 Check.True(!controller.Session.GhostPanelOpen && ReferenceEquals(controller.CurrentGhostWindow, ghostWindow) && !ghostWindow.IsVisible,
+                     $"F7 第 {i} 次关闭仅隐藏并复用实例");
+-                Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, $"F7 第 {i} 次关闭归还游戏焦点");
++                Check.True(focus.Foreground == dummyHwnd, $"F7 第 {i} 次关闭归还游戏焦点（模拟前台）");
+                 Check.True(Mouse.Captured == null, $"F7 第 {i} 次关闭无残留捕获");
+             }
+ 
+@@ -1491,7 +1479,7 @@
+                 Check.True(controller.Session.MapPanelOpen && ReferenceEquals(controller.CurrentMapWindow, mapWindow) && mapWindow.IsVisible,
+                     $"F6 第 {i} 次打开复用同一实例且可见");
+                 Check.True(PanelWindowPlacement.IsClickThrough(mapWindow), $"F6 第 {i} 次打开默认穿透");
+-                Check.True(!canOwnForeground || NativeMethods.GetForegroundWindow() == dummyHwnd, $"F6 第 {i} 次打开不抢焦点");
++                Check.True(focus.Foreground == dummyHwnd, $"F6 第 {i} 次打开不抢焦点");
+                 Check.Equal(1, mapWindow.Panel.PlanView.ImageLoadCount, $"F6 第 {i} 次重开不重复解码同一张图片");
+                 Check.Equal(1, controller.MapWindowCreateCount, $"F6 第 {i} 次开关不新建地图窗口");
+                 controller.HandleAction(ShortcutAction.MapPanel);
+@@ -1661,4 +1649,1031 @@
+             dummy.Close();
+         }
+     }
++
++    // =====================================================================
++    // V1.2.2 测试 A-D：关闭 F7 地图不闪烁、过期前台快照、关闭 F6 保留 F7、关闭 F7 保留 F10
++    // =====================================================================
++    private static void TestWindowStabilityV22()
++    {
++        EnsureApplication();
++        GameDataRepository repo = GameDataRepository.Load(_projectRoot, new AppLogger());
++        Window dummy = CreateDummyGameWindow("V1.2.2 稳定性测试模拟游戏窗口");
++        dummy.Show();
++        dummy.UpdateLayout();
++        FlushDispatcher();
++        IntPtr dummyHwnd = new WindowInteropHelper(dummy).Handle;
++        PanelDock.Box client = GameClientArea.TryGetBox(dummyHwnd) ?? new PanelDock.Box(0, 0, 1280, 720);
++        var controller = new OverlayController(repo, UserSettings.CreateDefault(), new AppLogger());
++        controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++        var focus = new FocusSimulator(controller, dummyHwnd);
++
++        try
++        {
++            // ---------- 测试 A：F6 地图 + F7 鬼魂，关闭 F7 100 次，地图不 Hide/Show/重建/重解码/移动 ----------
++            MapDefinition tanglewood = repo.FindMap("6_tanglewood_drive")!;
++            controller.Session.StartOrUpdateMap(tanglewood);
++            controller.Session.SetMapPanelOpen(false);
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++            MapQueryWindow mapWindow = controller.CurrentMapWindow!;
++            Check.True(mapWindow.IsVisible && PanelWindowPlacement.IsClickThrough(mapWindow), "A: F6 地图首次打开可见且穿透");
++            Check.Equal(1, mapWindow.Panel.PlanView.ImageLoadCount, "A: 首次打开地图解码 1 次");
++            mapWindow.Panel.PlanView.SetViewport(1.45, 9, -7, raiseEvent: true);
++            FlushDispatcher();
++            controller.Session.Map.SelectedPointId = tanglewood.Floors[0].SpawnPoints[0].Id;
++            mapWindow.RefreshFromState();
++            FlushDispatcher();
++            int initialFloor = controller.Session.Map.FloorIndex;
++            double initialZoom = controller.Session.Map.Zoom;
++            double initialPanX = controller.Session.Map.PanX;
++            double initialPanY = controller.Session.Map.PanY;
++            PanelDock.Box initialBox = ReadWindowBox(mapWindow);
++            IntPtr mapHwnd = new WindowInteropHelper(mapWindow).Handle;
++
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            GhostQueryWindow ghostWindow = controller.CurrentGhostWindow!;
++            Check.True(ghostWindow.IsVisible && focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, "A: F7 打开可见并取得交互焦点（模拟前台）");
++            Check.True(!PanelWindowPlacement.IsClickThrough(mapWindow) && mapWindow.IsInteractiveMode, "A: F7 打开时地图可交互（非穿透）");
++
++            int mapVisibilityChanges = 0;
++            int mapLoadedCount = 0;
++            int mapUnloadedCount = 0;
++            mapWindow.IsVisibleChanged += (_, _) => mapVisibilityChanges++;
++            mapWindow.Loaded += (_, _) => mapLoadedCount++;
++            mapWindow.Unloaded += (_, _) => mapUnloadedCount++;
++            int baselineMapShow = controller.MapShowCount;
++            int baselineMapHide = controller.MapHideCount;
++            int baselineMapCreate = controller.MapWindowCreateCount;
++            int baselineImageLoads = mapWindow.Panel.PlanView.ImageLoadCount;
++
++            // 3.3 / 3.4：SetClickThrough 幂等，相同扩展样式不重复写样式、不重复 SetWindowPos(SWP_FRAMECHANGED)。
++            int styleWritesBefore = PanelWindowPlacement.SetClickThroughStyleWriteCount;
++            int frameUpdatesBefore = PanelWindowPlacement.SetClickThroughFrameUpdateCount;
++            PanelWindowPlacement.SetClickThrough(mapWindow, false);
++            Check.Equal(styleWritesBefore, PanelWindowPlacement.SetClickThroughStyleWriteCount, "A: SetClickThrough 相同状态不重复写扩展样式");
++            Check.Equal(frameUpdatesBefore, PanelWindowPlacement.SetClickThroughFrameUpdateCount, "A: SetClickThrough 相同状态不重复 SetWindowPos(SWP_FRAMECHANGED)");
++            PanelWindowPlacement.SetClickThrough(mapWindow, true);
++            Check.Equal(styleWritesBefore + 1, PanelWindowPlacement.SetClickThroughStyleWriteCount, "A: SetClickThrough 状态变化时写样式 1 次");
++            Check.Equal(frameUpdatesBefore + 1, PanelWindowPlacement.SetClickThroughFrameUpdateCount, "A: SetClickThrough 状态变化时执行框架更新 1 次");
++            PanelWindowPlacement.SetClickThrough(mapWindow, true);
++            Check.Equal(styleWritesBefore + 1, PanelWindowPlacement.SetClickThroughStyleWriteCount, "A: SetClickThrough 重复相同状态不再写样式");
++            Check.Equal(frameUpdatesBefore + 1, PanelWindowPlacement.SetClickThroughFrameUpdateCount, "A: SetClickThrough 重复相同状态不再框架更新");
++            PanelWindowPlacement.SetClickThrough(mapWindow, false);
++            Check.True(!PanelWindowPlacement.IsClickThrough(mapWindow), "A: 恢复地图为可交互样式");
++
++            for (int i = 1; i <= 100; i++)
++            {
++                if (!ghostWindow.IsVisible)
++                {
++                    controller.HandleAction(ShortcutAction.GhostQuery);
++                    FlushDispatcher();
++                }
++
++                Check.True(ghostWindow.IsVisible && controller.Session.GhostPanelOpen, $"A 第 {i} 次 F7 打开可见");
++                Check.True(mapWindow.IsVisible && ReferenceEquals(controller.CurrentMapWindow, mapWindow), $"A 第 {i} 次 F7 打开时地图保持可见");
++                Check.True(focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, $"A 第 {i} 次 F7 打开取得焦点（模拟前台）");
++                Check.True(!PanelWindowPlacement.IsClickThrough(mapWindow), $"A 第 {i} 次 F7 打开时地图可交互");
++
++                int hideBefore = controller.MapHideCount;
++                int showBefore = controller.MapShowCount;
++                int placeBefore = PanelWindowPlacement.PlaceWindowBoxCallCount;
++                int visibilityBefore = mapVisibilityChanges;
++                controller.HandleAction(ShortcutAction.GhostQuery);
++                FlushDispatcher();
++                Check.True(!ghostWindow.IsVisible && !controller.Session.GhostPanelOpen, $"A 第 {i} 次 F7 关闭隐藏鬼魂");
++                Check.True(mapWindow.IsVisible && ReferenceEquals(controller.CurrentMapWindow, mapWindow), $"A 第 {i} 次关闭 F7 后地图保持可见");
++                Check.True(PanelWindowPlacement.IsClickThrough(mapWindow) && !mapWindow.IsInteractiveMode, $"A 第 {i} 次关闭 F7 后地图恢复穿透");
++                Check.Equal(hideBefore, controller.MapHideCount, $"A 第 {i} 次关闭 F7 地图额外 Hide 次数 0");
++                Check.Equal(showBefore, controller.MapShowCount, $"A 第 {i} 次关闭 F7 地图额外 Show 次数 0");
++                Check.Equal(placeBefore, PanelWindowPlacement.PlaceWindowBoxCallCount, $"A 第 {i} 次关闭 F7 地图非必要重新定位次数 0");
++                Check.Equal(visibilityBefore, mapVisibilityChanges, $"A 第 {i} 次关闭 F7 地图 IsVisibleChanged 次数 0");
++                Check.True(focus.Foreground == dummyHwnd, $"A 第 {i} 次关闭 F7 归还游戏焦点（模拟前台）");
++
++                // 测试 B：同 Tick 使用旧快照 IsForeground=false，但实时前台已回到游戏 → 必须允许前台，不得隐藏 F6 地图。
++                var staleSnapshot = new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: false, IsMinimized: false, HasClientArea: true);
++                bool allowed = controller.ComputeAllowedForegroundForTest(staleSnapshot, out bool ownForeground, out bool gameForeground);
++                Check.True(allowed && !ownForeground && gameForeground, $"B 第 {i} 次过期快照 + 实时游戏前台应允许前台");
++                int styleBeforeSync = PanelWindowPlacement.SetClickThroughStyleWriteCount;
++                int frameBeforeSync = PanelWindowPlacement.SetClickThroughFrameUpdateCount;
++                controller.SyncWindowVisibilityForTest(allowed);
++                FlushDispatcher();
++                Check.True(mapWindow.IsVisible && mapVisibilityChanges == visibilityBefore, $"B 第 {i} 次过期快照不得隐藏 F6 地图（IsVisibleChanged 0）");
++                Check.Equal(styleBeforeSync, PanelWindowPlacement.SetClickThroughStyleWriteCount, $"B 第 {i} 次同步不重复写样式");
++                Check.Equal(frameBeforeSync, PanelWindowPlacement.SetClickThroughFrameUpdateCount, $"B 第 {i} 次同步不重复框架更新");
++                Check.Equal(hideBefore, controller.MapHideCount, $"B 第 {i} 次同步后地图额外 Hide 次数 0");
++                Check.Equal(showBefore, controller.MapShowCount, $"B 第 {i} 次同步后地图额外 Show 次数 0");
++            }
++
++            Check.Equal(0, mapVisibilityChanges, "A: 100 次关闭 F7 期间地图 IsVisibleChanged 总次数为 0");
++            Check.Equal(0, mapLoadedCount, "A: 100 次关闭 F7 期间地图 Loaded 次数为 0");
++            Check.Equal(0, mapUnloadedCount, "A: 100 次关闭 F7 期间地图 Unloaded 次数为 0");
++            Check.Equal(baselineMapHide, controller.MapHideCount, "A: 100 次关闭 F7 地图额外 Hide 总次数为 0");
++            Check.Equal(baselineMapShow, controller.MapShowCount, "A: 100 次关闭 F7 地图额外 Show 总次数为 0");
++            Check.Equal(baselineMapCreate, controller.MapWindowCreateCount, "A: 100 次关闭 F7 地图实例额外创建次数为 0");
++            Check.Equal(baselineImageLoads, mapWindow.Panel.PlanView.ImageLoadCount, "A: 100 次关闭 F7 地图图片额外解码次数为 0");
++            Check.Equal(initialBox, ReadWindowBox(mapWindow), "A: 地图位置不变");
++            Check.Equal(initialFloor, controller.Session.Map.FloorIndex, "A: 地图当前楼层不变");
++            Check.True(Math.Abs(controller.Session.Map.Zoom - initialZoom) < 0.0001 &&
++                       Math.Abs(controller.Session.Map.PanX - initialPanX) < 0.0001 &&
++                       Math.Abs(controller.Session.Map.PanY - initialPanY) < 0.0001,
++                "A: 地图缩放和平移不变");
++            Check.True(NativeMethods.IsWindow(mapHwnd), "A: 地图窗口句柄保持有效");
++
++            // ---------- 测试 C：关闭 F6 保留 F7 交互（快捷键 + 关闭按钮），不提前归还游戏焦点 ----------
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            Check.True(ghostWindow.IsVisible && mapWindow.IsVisible && !PanelWindowPlacement.IsClickThrough(mapWindow), "C: 双面板同时打开");
++            focus.Foreground = mapHwnd; // 模拟用户点击地图，地图取得前台焦点
++            int activationBeforeC = focus.ActivationCalls;
++            int returnBeforeC = focus.ReturnFocusCalls;
++            controller.HandleAction(ShortcutAction.MapPanel); // F6 关闭地图
++            FlushDispatcher();
++            Check.True(!controller.Session.MapPanelOpen && !mapWindow.IsVisible, "C: F6 关闭地图隐藏复用");
++            Check.True(controller.Session.GhostPanelOpen && ghostWindow.IsVisible, "C: 关闭 F6 后 F7 持续可见");
++            Check.True(focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, "C: 地图原为前台时安全交接焦点给仍可见的 F7（模拟前台）");
++            Check.Equal(activationBeforeC + 1, focus.ActivationCalls, "C: 交接 F7 激活 1 次");
++            Check.Equal(returnBeforeC, focus.ReturnFocusCalls, "C: 关闭 F6 不得提前归还游戏焦点");
++
++            WrapPanel evidencePanel = (WrapPanel)ghostWindow.FindName("EvidencePanel");
++            Button orbButton = FindEvidenceButton(evidencePanel, "orb");
++            EvidenceMark markBefore = controller.Session.Ghost.GetMark("orb");
++            Click(orbButton);
++            FlushDispatcher();
++            Check.True(controller.Session.Ghost.GetMark("orb") != markBefore, "C: 关闭 F6 后 F7 证据按钮仍可点击");
++            TextBox searchBox = (TextBox)ghostWindow.FindName("SearchBox");
++            searchBox.Text = "a";
++            FlushDispatcher();
++            Check.Equal("a", controller.Session.Ghost.SearchText, "C: 关闭 F6 后 F7 搜索框仍可输入并更新状态");
++            searchBox.Text = string.Empty;
++            FlushDispatcher();
++
++            int returnBeforeCloseGhost = focus.ReturnFocusCalls;
++            Click((Button)ghostWindow.FindName("CloseButton"));
++            FlushDispatcher();
++            Check.True(!controller.Session.GhostPanelOpen && !ghostWindow.IsVisible, "C: 点击鬼魂关闭按钮隐藏 F7");
++            Check.True(focus.Foreground == dummyHwnd, "C: 最后一个交互界面关闭后归还游戏焦点（模拟前台）");
++            Check.Equal(returnBeforeCloseGhost + 1, focus.ReturnFocusCalls, "C: 最后一个交互界面关闭归还焦点 1 次");
++            Check.True(PanelWindowPlacement.IsClickThrough(mapWindow), "C: 全部交互关闭后隐藏地图样式也恢复穿透");
++
++            // 右上角关闭按钮：地图原为前台时关闭地图，F7 继续可见并取得交互焦点。
++            controller.HandleAction(ShortcutAction.MapPanel); // 打开地图
++            controller.HandleAction(ShortcutAction.GhostQuery); // 打开 F7
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && ghostWindow.IsVisible, "C: 关闭按钮测试前双面板可见");
++            focus.Foreground = mapHwnd;
++            int activationBeforeBtn = focus.ActivationCalls;
++            int returnBeforeBtn = focus.ReturnFocusCalls;
++            Click((Button)mapWindow.FindName("CloseButton"));
++            FlushDispatcher();
++            Check.True(!controller.Session.MapPanelOpen && !mapWindow.IsVisible && ghostWindow.IsVisible, "C: 地图关闭按钮隐藏地图，F7 保持可见");
++            Check.True(focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, "C: 地图关闭按钮后焦点交给 F7（模拟前台）");
++            Check.Equal(activationBeforeBtn + 1, focus.ActivationCalls, "C: 地图关闭按钮交接 F7 激活 1 次");
++            Check.Equal(returnBeforeBtn, focus.ReturnFocusCalls, "C: 地图关闭按钮不提前归还游戏焦点");
++
++            // 鬼魂已在前台时关闭地图：不重复激活 F7。
++            controller.HandleAction(ShortcutAction.MapPanel); // 重新打开地图
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && ghostWindow.IsVisible, "C: 重新打开地图后双面板可见");
++            IntPtr ghostHwnd = new WindowInteropHelper(ghostWindow).Handle;
++            focus.Foreground = ghostHwnd;
++            int activationBeforeAlready = focus.ActivationCalls;
++            controller.HandleAction(ShortcutAction.MapPanel); // 关闭地图
++            FlushDispatcher();
++            Check.True(!mapWindow.IsVisible && ghostWindow.IsVisible && focus.Foreground == ghostHwnd, "C: F7 已在前台时关闭地图焦点不变");
++            Check.Equal(activationBeforeAlready, focus.ActivationCalls, "C: F7 已在前台时不重复激活");
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            Check.True(focus.Foreground == dummyHwnd, "C: 关闭 F7 归还游戏焦点（模拟前台）");
++
++            // ---------- 测试 D：F10 选图 + F7，关闭 F7 保留 F10 交互；最后退出 F10 才归还游戏 ----------
++            controller.HandleAction(ShortcutAction.MapPanel); // 打开地图
++            controller.HandleAction(ShortcutAction.GhostQuery); // 打开 F7
++            FlushDispatcher();
++            controller.HandleAction(ShortcutAction.ManualMapSelect);
++            FlushDispatcher();
++            Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen && mapWindow.IsVisible && !PanelWindowPlacement.IsClickThrough(mapWindow),
++                "D: F10 选图状态打开且地图可交互");
++            Check.True(focus.Foreground == mapHwnd, "D: F10 进入后地图取得交互焦点（模拟前台）");
++            focus.Foreground = ghostHwnd; // 模拟鬼魂窗口原为前台
++            int activationBeforeD = focus.ActivationCalls;
++            int returnBeforeD = focus.ReturnFocusCalls;
++            Click((Button)ghostWindow.FindName("CloseButton")); // 关闭 F7
++            FlushDispatcher();
++            Check.True(!controller.Session.GhostPanelOpen && !ghostWindow.IsVisible, "D: 关闭 F7 隐藏鬼魂");
++            Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen && mapWindow.IsVisible, "D: F10 选图状态保留");
++            Check.True(!PanelWindowPlacement.IsClickThrough(mapWindow) && mapWindow.IsInteractiveMode, "D: F10 仍打开时地图保持交互不恢复穿透");
++            Check.True(focus.Foreground == mapHwnd, "D: F7 关闭后焦点交给仍交互的地图（模拟前台）");
++            Check.Equal(activationBeforeD + 1, focus.ActivationCalls, "D: F10 仍交互时交接地图激活 1 次");
++            Check.Equal(returnBeforeD, focus.ReturnFocusCalls, "D: F10 仍打开不得提前归还游戏焦点");
++
++            TextBox pickerSearch = (TextBox)mapWindow.FindName("PickerSearchBox");
++            pickerSearch.Text = "坦格";
++            FlushDispatcher();
++            Check.Equal("坦格", pickerSearch.Text, "D: F10 选图搜索框仍可输入");
++            int returnBeforeExit = focus.ReturnFocusCalls;
++            controller.HandleAction(ShortcutAction.ManualMapSelect); // 退出 F10（最后一个交互界面）
++            FlushDispatcher();
++            Check.False(controller.Session.MapPickerOpen, "D: 再次 F10 退出选图状态");
++            Check.True(controller.Session.MapPanelOpen && mapWindow.IsVisible, "D: 退出选图后地图仍由 F6 保持打开");
++            Check.True(PanelWindowPlacement.IsClickThrough(mapWindow), "D: 退出 F10 后恢复地图鼠标穿透");
++            Check.True(focus.Foreground == dummyHwnd, "D: 最后一个交互界面退出后归还游戏焦点（模拟前台）");
++            Check.Equal(returnBeforeExit + 1, focus.ReturnFocusCalls, "D: 退出 F10 归还游戏焦点 1 次");
++        }
++        finally
++        {
++            controller.Dispose();
++            dummy.Close();
++        }
++    }
++
++    // =====================================================================
++    // V1.2.2 测试 E：Alt+Tab 临时隐藏保留地图/鬼魂/F10 选图/搜索文本/布局步骤/详情/滚动/缩放/拖动
++    // =====================================================================
++    private static void TestAltTabStatePreservationV22()
++    {
++        EnsureApplication();
++        GameDataRepository repo = GameDataRepository.Load(_projectRoot, new AppLogger());
++        Window dummy = CreateDummyGameWindow("V1.2.2 Alt+Tab 状态测试模拟游戏窗口");
++        dummy.Show();
++        dummy.UpdateLayout();
++        FlushDispatcher();
++        IntPtr dummyHwnd = new WindowInteropHelper(dummy).Handle;
++        PanelDock.Box client = GameClientArea.TryGetBox(dummyHwnd) ?? new PanelDock.Box(0, 0, 1280, 720);
++        var controller = new OverlayController(repo, UserSettings.CreateDefault(), new AppLogger());
++        controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++        var focus = new FocusSimulator(controller, dummyHwnd);
++        Window? fallbackOther = null;
++
++        try
++        {
++            IntPtr otherHwnd = FindExternalProcessWindow();
++            if (otherHwnd == IntPtr.Zero)
++            {
++                fallbackOther = CreateDummyGameWindow("V1.2.2 模拟其他应用");
++                fallbackOther.Show();
++                fallbackOther.UpdateLayout();
++                FlushDispatcher();
++                otherHwnd = new WindowInteropHelper(fallbackOther).Handle;
++            }
++
++            MapDefinition tanglewood = repo.FindMap("6_tanglewood_drive")!;
++            controller.Session.StartOrUpdateMap(tanglewood);
++            controller.Session.SetMapPanelOpen(false);
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++            MapQueryWindow mapWindow = controller.CurrentMapWindow!;
++            int mapLoadsBefore = mapWindow.Panel.PlanView.ImageLoadCount;
++            PanelDock.Box mapBoxBefore = ReadWindowBox(mapWindow);
++            int mapCreatesBefore = controller.MapWindowCreateCount;
++
++            // E1：普通地图显示状态 Alt+Tab。
++            int activationBefore = focus.ActivationCalls;
++            int returnBefore = focus.ReturnFocusCalls;
++            focus.Foreground = otherHwnd;
++            controller.SyncWindowVisibilityForTest(false);
++            FlushDispatcher();
++            Check.True(!mapWindow.IsVisible, "E1: Alt+Tab 后地图临时隐藏");
++            Check.True(controller.Session.MapPanelOpen, "E1: Alt+Tab 保留地图打开意图");
++            Check.True(focus.Foreground == otherHwnd, "E1: Alt+Tab 后其他应用保持前台，不抢焦点");
++            Check.Equal(activationBefore, focus.ActivationCalls, "E1: 临时隐藏不激活窗口");
++            Check.Equal(returnBefore, focus.ReturnFocusCalls, "E1: 临时隐藏不归还/抢夺焦点");
++            Check.True(Mouse.Captured == null, "E1: 临时隐藏后无鼠标捕获");
++
++            focus.Foreground = dummyHwnd;
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && ReferenceEquals(controller.CurrentMapWindow, mapWindow), "E1: 切回游戏恢复同一地图窗口");
++            Check.Equal(mapBoxBefore, ReadWindowBox(mapWindow), "E1: 切回后地图位置不变");
++            Check.Equal(mapLoadsBefore, mapWindow.Panel.PlanView.ImageLoadCount, "E1: 切回不重复解码地图图片");
++            Check.Equal(mapCreatesBefore, controller.MapWindowCreateCount, "E1: 切回不重建地图窗口");
++            Check.True(PanelWindowPlacement.IsClickThrough(mapWindow), "E1: 仅地图显示时仍保持默认穿透");
++            Check.True(focus.Foreground == dummyHwnd && focus.ActivationCalls == activationBefore, "E1: 切回恢复显示不强制抢焦点");
++
++            // E2：F7 查询状态（证据/搜索/已选鬼魂/详情展开/滚动）Alt+Tab 保留。
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            GhostQueryWindow ghostWindow = controller.CurrentGhostWindow!;
++            GhostQueryState ghostState = controller.Session.Ghost;
++            ghostState.SetMark("orb", EvidenceMark.Confirmed);
++            ghostState.SetMark("box", EvidenceMark.Confirmed);
++            ghostState.SelectedGhostId = "raiju";
++            ghostWindow.RefreshAll();
++            FlushDispatcher();
++            TextBox ghostSearch = (TextBox)ghostWindow.FindName("SearchBox");
++            ghostSearch.Text = "a";
++            FlushDispatcher();
++            GhostCardView card = (GhostCardView)ghostWindow.FindName("GhostCard");
++            ToggleButton detailToggle = (ToggleButton)card.FindName("LongInfoToggle");
++            detailToggle.IsChecked = true;
++            FlushDispatcher();
++            Check.True(ghostState.DetailsExpanded, "E2: 详情已展开");
++            ScrollViewer cardScroll = (ScrollViewer)ghostWindow.FindName("CardScrollViewer");
++            cardScroll.UpdateLayout();
++            cardScroll.ScrollToVerticalOffset(Math.Min(70, cardScroll.ScrollableHeight));
++            cardScroll.UpdateLayout();
++            FlushDispatcher();
++            double savedScroll = ghostState.CardScrollOffset;
++            Check.True(savedScroll > 1, "E2: 详情滚动位置已记录");
++            int ghostCreatesBefore = controller.GhostWindowCreateCount;
++            int activationBeforeE2 = focus.ActivationCalls;
++            int returnBeforeE2 = focus.ReturnFocusCalls;
++
++            focus.Foreground = otherHwnd;
++            controller.SyncWindowVisibilityForTest(false);
++            FlushDispatcher();
++            Check.True(!ghostWindow.IsVisible && !mapWindow.IsVisible, "E2: Alt+Tab 后双面板临时隐藏");
++            Check.True(controller.Session.GhostPanelOpen && controller.Session.MapPanelOpen, "E2: 保留双面板打开意图");
++            Check.True(focus.Foreground == otherHwnd, "E2: 其他应用保持前台");
++            Check.Equal(activationBeforeE2, focus.ActivationCalls, "E2: 临时隐藏不激活窗口");
++            Check.Equal(returnBeforeE2, focus.ReturnFocusCalls, "E2: 临时隐藏不归还/抢夺焦点");
++            Check.True(ghostState.GetMark("orb") == EvidenceMark.Confirmed && ghostState.SelectedGhostId == "raiju" &&
++                       ghostState.DetailsExpanded && ghostState.SearchText == "a", "E2: 临时隐藏保留鬼魂查询状态");
++
++            focus.Foreground = dummyHwnd;
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            cardScroll.UpdateLayout();
++            FlushDispatcher();
++            Check.True(ghostWindow.IsVisible && mapWindow.IsVisible, "E2: 切回游戏恢复双面板显示");
++            Check.Equal(ghostCreatesBefore, controller.GhostWindowCreateCount, "E2: 切回不重建鬼魂窗口");
++            Check.Equal(mapCreatesBefore, controller.MapWindowCreateCount, "E2: 切回不重建地图窗口");
++            Check.Equal(mapLoadsBefore, mapWindow.Panel.PlanView.ImageLoadCount, "E2: 切回不重复解码地图图片");
++            Check.True(ReferenceEquals(ghostWindow.FindName("GhostCard"), card), "E2: 切回不重建鬼魂卡控件");
++            Check.Equal("a", ((TextBox)ghostWindow.FindName("SearchBox")).Text, "E2: 切回保留鬼魂搜索文本");
++            Check.Equal("raiju", ghostState.SelectedGhostId, "E2: 切回保留已选鬼魂");
++            Check.True(ghostState.GetMark("orb") == EvidenceMark.Confirmed && ghostState.GetMark("box") == EvidenceMark.Confirmed, "E2: 切回保留证据标记");
++            Check.True(ghostState.DetailsExpanded && ((Border)card.FindName("LongInfoPanel")).Visibility == Visibility.Visible, "E2: 切回保留详情展开");
++            Check.True(Math.Abs(cardScroll.VerticalOffset - savedScroll) < 2.5, $"E2: 切回保留详情滚动位置（期望 {savedScroll:0.##}，实际 {cardScroll.VerticalOffset:0.##}）");
++            Check.True(focus.Foreground == dummyHwnd && focus.ActivationCalls == activationBeforeE2, "E2: 切回恢复显示不强制抢焦点");
++
++            // E3：F10 选图 + 搜索文本 + 褐石高中限制区域布局步骤 + 地图拖动/缩放，Alt+Tab 保留。
++            mapWindow.Panel.PlanView.SetViewport(1.6, 12, -8, raiseEvent: true);
++            FlushDispatcher();
++            var mapAnchor = new PanelDock.Anchor(0.18, 0.62);
++            controller.CommitMapAnchor(mapAnchor);
++            FlushDispatcher();
++            PanelDock.Box draggedBox = ReadWindowBox(mapWindow);
++            double zoomBefore = controller.Session.Map.Zoom;
++            double panXBefore = controller.Session.Map.PanX;
++            double panYBefore = controller.Session.Map.PanY;
++
++            controller.HandleAction(ShortcutAction.ManualMapSelect);
++            FlushDispatcher();
++            Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen && mapWindow.IsVisible, "E3: F10 选图状态打开");
++            Check.True(focus.Foreground == new WindowInteropHelper(mapWindow).Handle, "E3: F10 进入后地图取得交互焦点（模拟前台）");
++            TextBox pickerSearch = (TextBox)mapWindow.FindName("PickerSearchBox");
++            pickerSearch.Text = "褐石";
++            FlushDispatcher();
++            Button? restrictedButton = FindPickerMapButton(mapWindow, "brownstone_high_school_restricted");
++            Check.True(restrictedButton != null, "E3: 选图列表搜索到褐石高中（限制区域）");
++            Click(restrictedButton!);
++            FlushDispatcher();
++            Border pickerOverlay = (Border)mapWindow.FindName("PickerOverlay");
++            Grid pickerMapStep = (Grid)mapWindow.FindName("PickerMapStep");
++            StackPanel pickerLayoutStep = (StackPanel)mapWindow.FindName("PickerLayoutStep");
++            StackPanel pickerLayoutButtons = (StackPanel)mapWindow.FindName("PickerLayoutButtons");
++            TextBlock pickerLayoutTitle = (TextBlock)mapWindow.FindName("PickerLayoutTitle");
++            Check.Equal(Visibility.Visible, pickerOverlay.Visibility, "E3: 选图覆盖层可见");
++            Check.Equal(Visibility.Collapsed, pickerMapStep.Visibility, "E3: 已进入布局选择步骤");
++            Check.Equal(Visibility.Visible, pickerLayoutStep.Visibility, "E3: 布局选择步骤可见");
++            Check.Equal("褐石", pickerSearch.Text, "E3: 搜索文本已输入");
++            Check.Equal(3, pickerLayoutButtons.Children.Count, "E3: 限制区域布局按钮 3 个");
++            Check.True(GetPrivateField<MapDefinition>(mapWindow, "_pendingLayoutMap") is { Id: "brownstone_high_school_restricted" }, "E3: 待选布局地图为受限高中");
++            string layoutTitleBefore = pickerLayoutTitle.Text;
++            int loadsBeforeE3 = mapWindow.Panel.PlanView.ImageLoadCount;
++            int activationBeforeE3 = focus.ActivationCalls;
++            int returnBeforeE3 = focus.ReturnFocusCalls;
++
++            focus.Foreground = otherHwnd;
++            controller.SyncWindowVisibilityForTest(false);
++            FlushDispatcher();
++            Check.True(!mapWindow.IsVisible && !ghostWindow.IsVisible, "E3: Alt+Tab 临时隐藏双面板");
++            Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen, "E3: 临时隐藏保留逻辑选图状态");
++            Check.Equal(Visibility.Visible, pickerOverlay.Visibility, "E3: 临时隐藏保留选图覆盖层内容");
++            Check.Equal(Visibility.Visible, pickerLayoutStep.Visibility, "E3: 临时隐藏仍停留在布局选择步骤");
++            Check.Equal(Visibility.Collapsed, pickerMapStep.Visibility, "E3: 临时隐藏不退回地图列表步骤");
++            Check.Equal("褐石", pickerSearch.Text, "E3: 临时隐藏保留选图搜索文本");
++            Check.Equal(layoutTitleBefore, pickerLayoutTitle.Text, "E3: 临时隐藏保留布局标题");
++            Check.True(GetPrivateField<MapDefinition>(mapWindow, "_pendingLayoutMap") is { Id: "brownstone_high_school_restricted" }, "E3: 临时隐藏保留待选布局地图");
++            Check.True(focus.Foreground == otherHwnd, "E3: 其他应用保持前台，不抢焦点");
++            Check.Equal(activationBeforeE3, focus.ActivationCalls, "E3: 临时隐藏不激活窗口");
++            Check.Equal(returnBeforeE3, focus.ReturnFocusCalls, "E3: 临时隐藏不归还/抢夺焦点");
++            Check.True(Mouse.Captured == null, "E3: 临时隐藏无鼠标捕获");
++
++            focus.Foreground = dummyHwnd;
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && ghostWindow.IsVisible, "E3: 切回游戏恢复双面板显示");
++            Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen, "E3: 切回保留逻辑选图状态");
++            Check.Equal(Visibility.Visible, pickerOverlay.Visibility, "E3: 切回后逻辑选图状态与 PickerOverlay.Visibility 一致");
++            Check.Equal(Visibility.Visible, pickerLayoutStep.Visibility, "E3: 切回仍停留在布局选择步骤");
++            Check.Equal(Visibility.Collapsed, pickerMapStep.Visibility, "E3: 切回不重置到地图列表步骤");
++            Check.Equal("褐石", pickerSearch.Text, "E3: 切回保留选图搜索文本");
++            Check.Equal(layoutTitleBefore, pickerLayoutTitle.Text, "E3: 切回保留布局标题");
++            Check.Equal(3, pickerLayoutButtons.Children.Count, "E3: 切回保留布局按钮");
++            Check.True(ReferenceEquals(restrictedButton, FindPickerMapButton(mapWindow, "brownstone_high_school_restricted")), "E3: 切回不重建选图列表按钮（保留控件实例与滚动位置）");
++            Check.True(GetPrivateField<MapDefinition>(mapWindow, "_pendingLayoutMap") is { Id: "brownstone_high_school_restricted" }, "E3: 切回保留待选布局地图");
++            Check.True(!PanelWindowPlacement.IsClickThrough(mapWindow) && mapWindow.IsInteractiveMode, "E3: 切回后 F10 地图仍可交互");
++            Check.Equal(draggedBox, ReadWindowBox(mapWindow), "E3: 切回后地图拖动位置保持");
++            Check.True(Math.Abs(controller.Session.Map.Zoom - zoomBefore) < 0.0001 &&
++                       Math.Abs(controller.Session.Map.PanX - panXBefore) < 0.0001 &&
++                       Math.Abs(controller.Session.Map.PanY - panYBefore) < 0.0001,
++                "E3: 切回后地图缩放/平移保持");
++            Check.Equal(loadsBeforeE3, mapWindow.Panel.PlanView.ImageLoadCount, "E3: 切回不重复解码地图图片");
++            Check.Equal(mapCreatesBefore, controller.MapWindowCreateCount, "E3: 切回不重建地图窗口");
++            Check.Equal(ghostCreatesBefore, controller.GhostWindowCreateCount, "E3: 切回不重建鬼魂窗口");
++            Check.Equal("a", ((TextBox)ghostWindow.FindName("SearchBox")).Text, "E3: 切回保留鬼魂搜索文本");
++            Check.Equal("raiju", ghostState.SelectedGhostId, "E3: 切回保留已选鬼魂");
++            Check.True(ghostState.DetailsExpanded && ((Border)card.FindName("LongInfoPanel")).Visibility == Visibility.Visible, "E3: 切回保留鬼魂详情展开");
++            Check.True(focus.Foreground == dummyHwnd && focus.ActivationCalls == activationBeforeE3, "E3: 切回恢复显示不强制抢焦点");
++
++            // E3b：游戏最小化（客户区无效）同样属于临时隐藏，保留 F10 选图状态；恢复后继续原步骤。
++            dummy.WindowState = WindowState.Minimized;
++            FlushDispatcher();
++            dummy.UpdateLayout();
++            FlushDispatcher();
++            Check.True(GameClientArea.TryGetBox(dummyHwnd) == null, "E3: 游戏最小化客户区无效");
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            Check.True(!mapWindow.IsVisible && !ghostWindow.IsVisible, "E3: 游戏最小化临时隐藏双面板");
++            Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen && pickerSearch.Text == "褐石" &&
++                       pickerLayoutStep.Visibility == Visibility.Visible && GetPrivateField<MapDefinition>(mapWindow, "_pendingLayoutMap") is { Id: "brownstone_high_school_restricted" },
++                "E3: 游戏最小化保留 F10 选图/搜索/布局步骤");
++            dummy.WindowState = WindowState.Normal;
++            FlushDispatcher();
++            dummy.UpdateLayout();
++            FlushDispatcher();
++            PanelDock.Box restoredClient = GameClientArea.TryGetBox(dummyHwnd) ?? client;
++            controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(restoredClient.X, restoredClient.Y, restoredClient.Width, restoredClient.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++            focus.Foreground = dummyHwnd;
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && ghostWindow.IsVisible && controller.Session.MapPickerOpen && mapWindow.IsPickerOpen &&
++                       pickerLayoutStep.Visibility == Visibility.Visible && pickerSearch.Text == "褐石" &&
++                       GetPrivateField<MapDefinition>(mapWindow, "_pendingLayoutMap") is { Id: "brownstone_high_school_restricted" },
++                "E3: 游戏恢复后 F10 选图/搜索/布局步骤保持");
++            Check.True(!PanelWindowPlacement.IsClickThrough(mapWindow) && mapWindow.IsInteractiveMode, "E3: 游戏恢复后 F10 地图仍可交互");
++            Check.Equal(loadsBeforeE3, mapWindow.Panel.PlanView.ImageLoadCount, "E3: 游戏最小化恢复不重复解码地图图片");
++
++            // 退出 F10 前先关闭 F7（地图仍持有焦点），最后退出 F10 才归还游戏控制。
++            focus.Foreground = new WindowInteropHelper(mapWindow).Handle;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            Check.True(!controller.Session.GhostPanelOpen && !ghostWindow.IsVisible, "E3: 关闭 F7");
++            Check.True(controller.Session.MapPickerOpen && !PanelWindowPlacement.IsClickThrough(mapWindow), "E3: F7 关闭后 F10 仍保持交互");
++            int returnBeforeExit = focus.ReturnFocusCalls;
++            controller.HandleAction(ShortcutAction.ManualMapSelect);
++            FlushDispatcher();
++            Check.False(controller.Session.MapPickerOpen, "E3: 退出 F10");
++            Check.Equal(Visibility.Collapsed, pickerOverlay.Visibility, "E3: 退出 F10 后覆盖层收起");
++            Check.True(PanelWindowPlacement.IsClickThrough(mapWindow) && mapWindow.IsVisible, "E3: 退出 F10 后地图恢复穿透并保持可见");
++            Check.True(focus.Foreground == dummyHwnd, "E3: 最后一个交互界面关闭后归还游戏焦点（模拟前台）");
++            Check.Equal(returnBeforeExit + 1, focus.ReturnFocusCalls, "E3: 退出 F10 归还游戏焦点 1 次");
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++        }
++        finally
++        {
++            controller.Dispose();
++            fallbackOther?.Close();
++            dummy.Close();
++        }
++    }
++
++    // =====================================================================
++    // V1.2.2 测试 F：F7 延迟激活安全（关闭/Alt+Tab/设置窗口/结束调查/游戏退出/新打开替代旧任务）
++    // =====================================================================
++    private static void TestDelayedActivationSafetyV22()
++    {
++        EnsureApplication();
++        GameDataRepository repo = GameDataRepository.Load(_projectRoot, new AppLogger());
++        Window dummy = CreateDummyGameWindow("V1.2.2 延迟激活测试模拟游戏窗口");
++        dummy.Show();
++        dummy.UpdateLayout();
++        FlushDispatcher();
++        IntPtr dummyHwnd = new WindowInteropHelper(dummy).Handle;
++        PanelDock.Box client = GameClientArea.TryGetBox(dummyHwnd) ?? new PanelDock.Box(0, 0, 1280, 720);
++        var snapshot = new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true);
++        var controller = new OverlayController(repo, UserSettings.CreateDefault(), new AppLogger());
++        controller.SetLatestSnapshotForTest(snapshot);
++        var focus = new FocusSimulator(controller, dummyHwnd);
++        Window? fallbackOther = null;
++        Window? settingsWindow = null;
++
++        try
++        {
++            IntPtr otherHwnd = FindExternalProcessWindow();
++            if (otherHwnd == IntPtr.Zero)
++            {
++                fallbackOther = CreateDummyGameWindow("V1.2.2 延迟激活模拟其他应用");
++                fallbackOther.Show();
++                fallbackOther.UpdateLayout();
++                FlushDispatcher();
++                otherHwnd = new WindowInteropHelper(fallbackOther).Handle;
++            }
++
++            // F-0：正常允许的重试仍会执行（游戏保持前台、实时前台为游戏）。
++            int normalAttempts = 0;
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ =>
++            {
++                normalAttempts++;
++                return normalAttempts >= 2;
++            };
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F0: 首次激活失败进入延迟重试");
++            Check.True(controller.CurrentGhostWindow is { IsVisible: true }, "F0: 鬼魂窗口可见");
++            FlushDispatcher();
++            Check.Equal(2, focus.ActivationCalls, "F0: 游戏仍为前台时延迟重试执行 1 次");
++            Check.True(focus.Foreground == new WindowInteropHelper(controller.CurrentGhostWindow!).Handle, "F0: 重试成功后取得交互焦点（模拟前台）");
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            Check.True(!controller.Session.GhostPanelOpen && focus.Foreground == dummyHwnd, "F0: 关闭 F7 归还游戏焦点（模拟前台）");
++
++            // F-1：重试执行前关闭 F7 → 旧任务失效，不再激活。
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ => false;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F1: 首次激活失败进入延迟重试");
++            controller.HandleAction(ShortcutAction.GhostQuery); // 关闭 F7
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F1: 关闭 F7 后旧延迟任务不得重新激活");
++            Check.True(!controller.Session.GhostPanelOpen && controller.CurrentGhostWindow is { IsVisible: false }, "F1: F7 保持隐藏");
++            Check.True(focus.Foreground == dummyHwnd, "F1: 关闭 F7 后前台仍为游戏（模拟前台）");
++
++            // F-2：重试执行前 Alt+Tab 到其他应用 → 不得抢夺其他应用前台。
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ => false;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F2: 首次激活失败进入延迟重试");
++            focus.Foreground = otherHwnd; // 用户立即 Alt+Tab 到其他应用
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F2: 用户切换到其他应用后延迟任务不得重新激活");
++            Check.True(focus.Foreground == otherHwnd, "F2: 其他应用保持前台");
++            controller.HandleAction(ShortcutAction.GhostQuery); // 清理关闭
++            FlushDispatcher();
++            Check.True(!controller.Session.GhostPanelOpen && focus.Foreground == otherHwnd, "F2: 清理关闭不抢回其他应用焦点");
++
++            // F-3：重试执行前打开设置窗口（本应用模态对话框）→ 不得从设置窗口抢焦点。
++            settingsWindow = new SettingsWindow(UserSettings.CreateDefault(), null, null);
++            ShowOffscreen(settingsWindow);
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ => false;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F3: 首次激活失败进入延迟重试");
++            SetPrivateField(controller, "_dialogOpen", true);
++            focus.Foreground = new WindowInteropHelper(settingsWindow).Handle;
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F3: 设置窗口打开后延迟任务不得激活 F7");
++            Check.True(focus.Foreground == new WindowInteropHelper(settingsWindow).Handle, "F3: 设置窗口保持前台");
++            SetPrivateField(controller, "_dialogOpen", false);
++            settingsWindow.Close();
++            settingsWindow = null;
++            focus.Foreground = dummyHwnd;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++
++            // F-4：重试执行前结束调查 → 旧任务失效。
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ => false;
++            controller.Session.StartOrUpdateMap(repo.FindMap("6_tanglewood_drive")!);
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F4: 首次激活失败进入延迟重试");
++            controller.HandleAction(ShortcutAction.ManualEndRound);
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F4: 结束调查后旧延迟任务不得重新激活");
++            Check.True(controller.CurrentGhostWindow == null && controller.CurrentMapWindow == null && !controller.Session.IsSurveyActive, "F4: 结束调查释放窗口并清空状态");
++
++            // F-5：重试执行前游戏退出 → 旧任务失效。
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ => false;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F5: 首次激活失败进入延迟重试");
++            controller.SetLatestSnapshotForTest(null);
++            controller.SimulateGameLostForTest();
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F5: 游戏退出后旧延迟任务不得重新激活");
++            Check.True(controller.CurrentGhostWindow == null && !controller.Session.IsSurveyActive, "F5: 游戏退出释放窗口并清空状态");
++            controller.SetLatestSnapshotForTest(snapshot);
++
++            // F-6：新的一次 F7 主动打开替代旧任务 → 旧任务失效，不重复激活。
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            focus.ActivationBehavior = _ => false;
++            controller.HandleAction(ShortcutAction.GhostQuery); // 第一次打开失败，排队旧任务
++            Check.Equal(1, focus.ActivationCalls, "F6: 第一次 F7 激活失败进入延迟重试");
++            controller.HandleAction(ShortcutAction.GhostQuery); // 关闭
++            FlushDispatcher();
++            focus.ResetCounters();
++            focus.ActivationBehavior = _ => true; // 新一次打开直接成功
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F6: 新一次 F7 主动打开激活成功");
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F6: 新一次打开后旧延迟任务不得再激活");
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++
++            // F-7：F7 重试前进入 F10 选图（地图窗口在前台）→ 不抢选图状态焦点。
++            focus.ResetCounters();
++            focus.Foreground = dummyHwnd;
++            controller.Session.StartOrUpdateMap(repo.FindMap("6_tanglewood_drive")!);
++            controller.Session.SetMapPanelOpen(false);
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++            IntPtr mapHwnd = new WindowInteropHelper(controller.CurrentMapWindow!).Handle;
++            focus.ActivationBehavior = _ => false;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            Check.Equal(1, focus.ActivationCalls, "F7: 首次激活失败进入延迟重试");
++            controller.Session.SetMapPickerOpen(true);
++            focus.Foreground = mapHwnd;
++            FlushDispatcher();
++            Check.Equal(1, focus.ActivationCalls, "F7: F10 选图地图在前台时延迟任务不得抢占焦点");
++            controller.Session.SetMapPickerOpen(false);
++            focus.Foreground = dummyHwnd;
++            controller.HandleAction(ShortcutAction.GhostQuery); // 清理关闭 F7
++            controller.HandleAction(ShortcutAction.MapPanel); // 清理关闭地图
++            FlushDispatcher();
++        }
++        finally
++        {
++            SetPrivateField(controller, "_dialogOpen", false);
++            settingsWindow?.Close();
++            controller.Dispose();
++            fallbackOther?.Close();
++            dummy.Close();
++        }
++    }
++
++    // =====================================================================
++    // V1.2.2 测试 G：交互压力（交替 100 次、双面板分别关闭、F10/F7 交替、Alt+Tab 反复、拖动后关闭另一侧、最小化恢复、游戏退出重启）
++    // =====================================================================
++    private static void TestInteractionStressV22()
++    {
++        EnsureApplication();
++        GameDataRepository repo = GameDataRepository.Load(_projectRoot, new AppLogger());
++        Window dummy = CreateDummyGameWindow("V1.2.2 交互压力测试模拟游戏窗口");
++        dummy.Show();
++        dummy.UpdateLayout();
++        FlushDispatcher();
++        IntPtr dummyHwnd = new WindowInteropHelper(dummy).Handle;
++        PanelDock.Box client = GameClientArea.TryGetBox(dummyHwnd) ?? new PanelDock.Box(0, 0, 1280, 720);
++        var controller = new OverlayController(repo, UserSettings.CreateDefault(), new AppLogger());
++        controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(client.X, client.Y, client.Width, client.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++        var focus = new FocusSimulator(controller, dummyHwnd);
++        Window? fallbackOther = null;
++
++        try
++        {
++            IntPtr otherHwnd = FindExternalProcessWindow();
++            if (otherHwnd == IntPtr.Zero)
++            {
++                fallbackOther = CreateDummyGameWindow("V1.2.2 压力测试模拟其他应用");
++                fallbackOther.Show();
++                fallbackOther.UpdateLayout();
++                FlushDispatcher();
++                otherHwnd = new WindowInteropHelper(fallbackOther).Handle;
++            }
++
++            MapDefinition tanglewood = repo.FindMap("6_tanglewood_drive")!;
++            controller.Session.StartOrUpdateMap(tanglewood);
++            controller.Session.SetMapPanelOpen(false);
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++            MapQueryWindow mapWindow = controller.CurrentMapWindow!;
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            GhostQueryWindow ghostWindow = controller.CurrentGhostWindow!;
++            int mapCreates = controller.MapWindowCreateCount;
++            int ghostCreates = controller.GhostWindowCreateCount;
++            int mapLoads = mapWindow.Panel.PlanView.ImageLoadCount;
++            int mapVisibilityChangesDuringGhostClose = 0;
++            int ghostCloseVisibilityChanges = 0;
++            mapWindow.IsVisibleChanged += (_, _) => mapVisibilityChangesDuringGhostClose++;
++
++            // G1：F6/F7 交替开关 100 次（地图开 → 鬼魂开 → 鬼魂关 → 地图关），每次关闭 F7 时地图不得闪烁。
++            for (int i = 1; i <= 100; i++)
++            {
++                if (i > 1)
++                {
++                    controller.HandleAction(ShortcutAction.MapPanel); // 打开地图
++                    FlushDispatcher();
++                    controller.HandleAction(ShortcutAction.GhostQuery); // 打开鬼魂
++                    FlushDispatcher();
++                }
++
++                Check.True(mapWindow.IsVisible && ghostWindow.IsVisible, $"G1 第 {i} 次双面板可见");
++                int visibilityBefore = mapVisibilityChangesDuringGhostClose;
++                int mapHideBefore = controller.MapHideCount;
++                int mapShowBefore = controller.MapShowCount;
++                controller.HandleAction(ShortcutAction.GhostQuery); // 关闭鬼魂
++                FlushDispatcher();
++                ghostCloseVisibilityChanges += mapVisibilityChangesDuringGhostClose - visibilityBefore;
++                Check.True(mapWindow.IsVisible && !ghostWindow.IsVisible, $"G1 第 {i} 次关闭 F7 后地图保持可见");
++                Check.Equal(visibilityBefore, mapVisibilityChangesDuringGhostClose, $"G1 第 {i} 次关闭 F7 地图 IsVisibleChanged 0");
++                Check.Equal(mapHideBefore, controller.MapHideCount, $"G1 第 {i} 次关闭 F7 地图 Hide 0");
++                Check.Equal(mapShowBefore, controller.MapShowCount, $"G1 第 {i} 次关闭 F7 地图 Show 0");
++                Check.True(focus.Foreground == dummyHwnd, $"G1 第 {i} 次关闭 F7 归还游戏焦点（模拟前台）");
++                controller.HandleAction(ShortcutAction.MapPanel); // 关闭地图
++                FlushDispatcher();
++                Check.True(!mapWindow.IsVisible && !ghostWindow.IsVisible, $"G1 第 {i} 次关闭 F6 后双面板隐藏");
++            }
++
++            Check.Equal(0, ghostCloseVisibilityChanges, "G1: 100 次关闭 F7 期间地图 IsVisibleChanged 总次数 0");
++            Check.Equal(mapCreates, controller.MapWindowCreateCount, "G1: 交替 100 次地图不重建");
++            Check.Equal(ghostCreates, controller.GhostWindowCreateCount, "G1: 交替 100 次鬼魂不重建");
++            Check.Equal(mapLoads, mapWindow.Panel.PlanView.ImageLoadCount, "G1: 交替 100 次地图图片不重复解码");
++            Check.True(Mouse.Captured == null, "G1: 交替 100 次无鼠标捕获残留");
++
++            // G2：双面板同时打开后分别关闭（F6 先关 / F7 先关）。
++            controller.HandleAction(ShortcutAction.MapPanel);
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            focus.Foreground = new WindowInteropHelper(mapWindow).Handle;
++            controller.HandleAction(ShortcutAction.MapPanel); // 关闭地图
++            FlushDispatcher();
++            Check.True(ghostWindow.IsVisible && focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, "G2: 先关 F6 时 F7 保持可见并取得焦点（模拟前台）");
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            Check.True(focus.Foreground == dummyHwnd, "G2: 再关 F7 归还游戏焦点（模拟前台）");
++            controller.HandleAction(ShortcutAction.MapPanel);
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            focus.Foreground = new WindowInteropHelper(ghostWindow).Handle;
++            controller.HandleAction(ShortcutAction.GhostQuery); // 关闭鬼魂
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && focus.Foreground == dummyHwnd, "G2: 先关 F7 后地图保持可见并归还游戏焦点（模拟前台）");
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++            Check.True(!mapWindow.IsVisible && !ghostWindow.IsVisible, "G2: 再关 F6 双面板隐藏");
++
++            // G3：F10 与 F7 交替进入退出 30 次。
++            controller.HandleAction(ShortcutAction.MapPanel);
++            FlushDispatcher();
++            for (int i = 1; i <= 30; i++)
++            {
++                controller.HandleAction(ShortcutAction.GhostQuery);
++                FlushDispatcher();
++                Check.True(ghostWindow.IsVisible && focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, $"G3 第 {i} 次 F7 打开可见并取得焦点（模拟前台）");
++                controller.HandleAction(ShortcutAction.ManualMapSelect);
++                FlushDispatcher();
++                Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen && !PanelWindowPlacement.IsClickThrough(mapWindow), $"G3 第 {i} 次 F10 进入选图可交互");
++                Check.True(focus.Foreground == new WindowInteropHelper(mapWindow).Handle, $"G3 第 {i} 次 F10 进入取得地图焦点（模拟前台）");
++                controller.HandleAction(ShortcutAction.ManualMapSelect);
++                FlushDispatcher();
++                Check.True(!controller.Session.MapPickerOpen && !PanelWindowPlacement.IsClickThrough(mapWindow), $"G3 第 {i} 次 F10 退出但 F7 仍打开时地图保持交互");
++                Check.True(focus.Foreground == new WindowInteropHelper(ghostWindow).Handle, $"G3 第 {i} 次 F10 退出后焦点交回 F7（模拟前台）");
++                controller.HandleAction(ShortcutAction.GhostQuery);
++                FlushDispatcher();
++                Check.True(!ghostWindow.IsVisible && focus.Foreground == dummyHwnd, $"G3 第 {i} 次 F7 关闭归还游戏焦点（模拟前台）");
++            }
++            Check.Equal(mapCreates, controller.MapWindowCreateCount, "G3: 30 次 F10/F7 交替不重建地图");
++            Check.Equal(ghostCreates, controller.GhostWindowCreateCount, "G3: 30 次 F10/F7 交替不重建鬼魂");
++
++            // G4：Alt+Tab 反复 30 次（含 F7 + F10 选图状态），状态保留且不抢焦点。
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            controller.HandleAction(ShortcutAction.ManualMapSelect);
++            FlushDispatcher();
++            TextBox pickerSearch = (TextBox)mapWindow.FindName("PickerSearchBox");
++            pickerSearch.Text = "褐石";
++            FlushDispatcher();
++            Button? restrictedButton = FindPickerMapButton(mapWindow, "brownstone_high_school_restricted");
++            Click(restrictedButton!);
++            FlushDispatcher();
++            for (int i = 1; i <= 30; i++)
++            {
++                int activationBefore = focus.ActivationCalls;
++                int returnBefore = focus.ReturnFocusCalls;
++                focus.Foreground = otherHwnd;
++                controller.SyncWindowVisibilityForTest(false);
++                FlushDispatcher();
++                Check.True(!mapWindow.IsVisible && !ghostWindow.IsVisible, $"G4 第 {i} 次 Alt+Tab 双面板隐藏");
++                Check.True(focus.Foreground == otherHwnd && focus.ActivationCalls == activationBefore && focus.ReturnFocusCalls == returnBefore, $"G4 第 {i} 次 Alt+Tab 不抢焦点/不激活/不归还");
++                focus.Foreground = dummyHwnd;
++                controller.SyncWindowVisibilityForTest(true);
++                FlushDispatcher();
++                Check.True(mapWindow.IsVisible && ghostWindow.IsVisible, $"G4 第 {i} 次切回恢复双面板");
++                Check.True(controller.Session.MapPickerOpen && mapWindow.IsPickerOpen && pickerSearch.Text == "褐石" &&
++                           ((StackPanel)mapWindow.FindName("PickerLayoutStep")).Visibility == Visibility.Visible,
++                    $"G4 第 {i} 次切回保留 F10 搜索文本与布局选择步骤");
++                Check.True(focus.Foreground == dummyHwnd && focus.ActivationCalls == activationBefore, $"G4 第 {i} 次切回不强制抢焦点");
++            }
++            controller.HandleAction(ShortcutAction.ManualMapSelect); // 退出选图
++            controller.HandleAction(ShortcutAction.GhostQuery); // 关闭 F7
++            FlushDispatcher();
++
++            // G5：拖动窗口后关闭另一侧窗口不漂移、不改 Anchor。
++            var mapAnchor = new PanelDock.Anchor(0.16, 0.60);
++            var ghostAnchor = new PanelDock.Anchor(0.72, 0.25);
++            controller.CommitMapAnchor(mapAnchor);
++            controller.CommitGhostAnchor(ghostAnchor);
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            PanelDock.Box mapBoxDragged = ReadWindowBox(mapWindow);
++            PanelDock.Box ghostBoxDragged = ReadWindowBox(ghostWindow);
++            focus.Foreground = new WindowInteropHelper(ghostWindow).Handle;
++            controller.HandleAction(ShortcutAction.MapPanel); // 关闭地图
++            FlushDispatcher();
++            Check.Equal(ghostBoxDragged, ReadWindowBox(ghostWindow), "G5: 拖动后关闭 F6 不影响 F7 位置");
++            Check.Equal(ghostAnchor, controller.Session.GhostAnchor, "G5: 关闭 F6 不写回/不改动鬼魂 Anchor");
++            controller.HandleAction(ShortcutAction.MapPanel); // 重新打开地图
++            FlushDispatcher();
++            Check.Equal(mapBoxDragged, ReadWindowBox(mapWindow), "G5: 重开地图位置保持拖动 Anchor");
++            focus.Foreground = new WindowInteropHelper(ghostWindow).Handle;
++            controller.HandleAction(ShortcutAction.GhostQuery); // 关闭 F7
++            FlushDispatcher();
++            Check.Equal(mapBoxDragged, ReadWindowBox(mapWindow), "G5: 关闭 F7 不影响地图位置");
++            Check.Equal(mapAnchor, controller.Session.MapAnchor, "G5: 关闭 F7 不改动地图 Anchor");
++            controller.HandleAction(ShortcutAction.GhostQuery); // 重新打开 F7
++            FlushDispatcher();
++            Check.Equal(ghostBoxDragged, ReadWindowBox(ghostWindow), "G5: 重开鬼魂位置保持拖动 Anchor");
++
++            // G6：游戏最小化并恢复。
++            dummy.WindowState = WindowState.Minimized;
++            FlushDispatcher();
++            dummy.UpdateLayout();
++            FlushDispatcher();
++            Check.True(GameClientArea.TryGetBox(dummyHwnd) == null, "G6: 游戏最小化客户区无效");
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            Check.True(!mapWindow.IsVisible && !ghostWindow.IsVisible, "G6: 游戏最小化时双面板隐藏");
++            dummy.WindowState = WindowState.Normal;
++            FlushDispatcher();
++            dummy.UpdateLayout();
++            FlushDispatcher();
++            PanelDock.Box restoredClient = GameClientArea.TryGetBox(dummyHwnd) ?? client;
++            controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(restoredClient.X, restoredClient.Y, restoredClient.Width, restoredClient.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++            focus.Foreground = dummyHwnd;
++            controller.SyncWindowVisibilityForTest(true);
++            FlushDispatcher();
++            Check.True(mapWindow.IsVisible && ghostWindow.IsVisible, "G6: 游戏恢复后双面板重新可见");
++            Check.Equal(PanelDock.Arrange(restoredClient, 50, mapAnchor, null).Map, ReadWindowBox(mapWindow), "G6: 恢复后地图按 Anchor 定位无漂移");
++            Check.Equal(PanelDock.Arrange(restoredClient, 50, null, ghostAnchor).Query, ReadWindowBox(ghostWindow), "G6: 恢复后鬼魂按 Anchor 定位无漂移");
++            Check.Equal(mapCreates, controller.MapWindowCreateCount, "G6: 最小化/恢复不重建地图窗口");
++            Check.Equal(ghostCreates, controller.GhostWindowCreateCount, "G6: 最小化/恢复不重建鬼魂窗口");
++            Check.Equal(mapLoads, mapWindow.Panel.PlanView.ImageLoadCount, "G6: 最小化/恢复不重复解码地图图片");
++
++            // G7：游戏退出并重新启动。
++            focus.Foreground = dummyHwnd;
++            controller.SetLatestSnapshotForTest(null);
++            controller.SimulateGameLostForTest();
++            FlushDispatcher();
++            Check.True(controller.CurrentMapWindow == null && controller.CurrentGhostWindow == null, "G7: 游戏退出真正释放双窗口");
++            Check.True(!controller.Session.IsSurveyActive, "G7: 游戏退出清空调查状态");
++            controller.SetLatestSnapshotForTest(new GameWindowSnapshot(dummyHwnd, new PixelRect(restoredClient.X, restoredClient.Y, restoredClient.Width, restoredClient.Height), IsForeground: true, IsMinimized: false, HasClientArea: true));
++            focus.Foreground = dummyHwnd;
++            controller.Session.StartOrUpdateMap(tanglewood);
++            controller.Session.SetMapPanelOpen(false);
++            controller.HandleAction(ShortcutAction.MapPanel);
++            controller.HandleAction(ShortcutAction.GhostQuery);
++            FlushDispatcher();
++            Check.True(controller.CurrentMapWindow is { IsVisible: true } && controller.CurrentGhostWindow is { IsVisible: true }, "G7: 游戏重启后可重新打开双面板");
++            Check.Equal(mapCreates + 1, controller.MapWindowCreateCount, "G7: 游戏重启后地图按需重新创建 1 次");
++            Check.Equal(ghostCreates + 1, controller.GhostWindowCreateCount, "G7: 游戏重启后鬼魂按需重新创建 1 次");
++            Check.True(focus.Foreground == new WindowInteropHelper(controller.CurrentGhostWindow!).Handle, "G7: 重启后 F7 打开取得交互焦点（模拟前台）");
++        }
++        finally
++        {
++            controller.Dispose();
++            fallbackOther?.Close();
++            dummy.Close();
++        }
++    }
++
++    private static Window CreateDummyGameWindow(string title) => new()
++    {
++        Width = 1280,
++        Height = 720,
++        Left = -14000,
++        Top = -14000,
++        WindowStartupLocation = WindowStartupLocation.Manual,
++        WindowStyle = WindowStyle.None,
++        ResizeMode = ResizeMode.NoResize,
++        Background = Brushes.Black,
++        ShowInTaskbar = false,
++        ShowActivated = true,
++        Title = title,
++    };
++
++    private static Button? FindPickerMapButton(MapQueryWindow mapWindow, string mapId)
++    {
++        StackPanel list = (StackPanel)mapWindow.FindName("PickerMapList");
++        return list.Children.OfType<Button>().FirstOrDefault(b =>
++            b.Tag is MapDefinition map && string.Equals(map.Id, mapId, StringComparison.OrdinalIgnoreCase));
++    }
++
++    private static IntPtr FindExternalProcessWindow()
++    {
++        foreach (Process process in Process.GetProcesses())
++        {
++            try
++            {
++                if (process.Id != Environment.ProcessId && process.MainWindowHandle != IntPtr.Zero &&
++                    NativeMethods.IsWindow(process.MainWindowHandle))
++                {
++                    return process.MainWindowHandle;
++                }
++            }
++            catch
++            {
++            }
++            finally
++            {
++                process.Dispose();
++            }
++        }
++
++        return IntPtr.Zero;
++    }
++
++    private static T? GetPrivateField<T>(object target, string name) where T : class =>
++        target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)?.GetValue(target) as T;
++
++    private static void SetPrivateField(object target, string name, object? value)
++    {
++        FieldInfo field = target.GetType().GetField(name, BindingFlags.Instance | BindingFlags.NonPublic)
++            ?? throw new InvalidOperationException("未找到字段：" + name);
++        field.SetValue(target, value);
++    }
++
++    /// <summary>
++    /// 离线测试用前台模拟器：替换控制器读取的实时前台窗口与激活/归还调用，
++    /// 使窗口可见性、穿透、交互与焦点决策可确定性验证，不受桌面上其他真实前台应用干扰。
++    /// 仍使用真实 WPF 窗口、真实鼠标捕获与真实 Win32 扩展样式。
++    /// </summary>
++    private sealed class FocusSimulator
++    {
++        private readonly OverlayController _controller;
++        private readonly IntPtr _gameHwnd;
++
++        public FocusSimulator(OverlayController controller, IntPtr gameHwnd)
++        {
++            _controller = controller;
++            _gameHwnd = gameHwnd;
++            Foreground = gameHwnd;
++            controller.ForegroundWindowProviderForTest = () => Foreground;
++            controller.ActivateWindowOverrideForTest = window =>
++            {
++                ActivationCalls++;
++                IntPtr hwnd = new WindowInteropHelper(window).Handle;
++                ActivationTargets.Add(hwnd);
++                if (ActivationBehavior != null)
++                {
++                    bool result = ActivationBehavior(window);
++                    if (result)
++                    {
++                        Foreground = hwnd;
++                    }
++
++                    return result;
++                }
++
++                Foreground = hwnd;
++                return true;
++            };
++            controller.ReturnFocusToGameOverrideForTest = target =>
++            {
++                ReturnFocusCalls++;
++                ReturnFocusTargets.Add(target);
++                if (!ReturnSucceeds)
++                {
++                    return false;
++                }
++
++                Foreground = target;
++                return true;
++            };
++        }
++
++        public IntPtr Foreground { get; set; }
++
++        public int ActivationCalls { get; private set; }
++
++        public int ReturnFocusCalls { get; private set; }
++
++        public List<IntPtr> ActivationTargets { get; } = new();
++
++        public List<IntPtr> ReturnFocusTargets { get; } = new();
++
++        public Func<Window, bool>? ActivationBehavior { get; set; }
++
++        public bool ReturnSucceeds { get; set; } = true;
++
++        public void ResetCounters()
++        {
++            ActivationCalls = 0;
++            ReturnFocusCalls = 0;
++            ActivationTargets.Clear();
++            ReturnFocusTargets.Clear();
++        }
++
++        public void BackToGame() => Foreground = _gameHwnd;
++    }
+ }

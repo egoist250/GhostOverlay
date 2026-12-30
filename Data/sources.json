@@ -1,0 +1,1089 @@
+{
+  "schemaVersion": 2,
+  "databaseVersion": "1.1.0",
+  "accessedDate": "2026-12-17",
+  "sources": [
+    {
+      "id": "official_hotfix_0_21_0_1",
+      "title": "Phasmophobia - Hotfix v0.21.0.1 (2026-12-09)",
+      "url": "https://kineticgames.co.uk/news/phasmophobia-hotfix-v0.21.0.1",
+      "kind": "official",
+      "accessedDate": "2026-12-17",
+      "usage": "确认当前最新游戏版本 v0.21.0.1 及更新内容"
+    },
+    {
+      "id": "official_0_21_0_0",
+      "title": "Phasmophobia v0.21.0.0 - December Update Patch Notes (2026-12-08)",
+      "url": "https://kineticgames.co.uk/news/phasmophobia-v02100-december-update-patch-notes",
+      "kind": "official",
+      "accessedDate": "2026-12-17",
+      "usage": "确认 42 Edgefield Road 重做与 v0.21.0.0 更新内容"
+    },
+    {
+      "id": "official_0_18_0_0",
+      "title": "Phasmophobia v0.18.0.0 Patch Notes (2026-07-21)",
+      "url": "https://kineticgames.co.uk/news/phasmophobia-v01800-patch-notes",
+      "kind": "official",
+      "accessedDate": "2026-12-17",
+      "usage": "确认 13 Willow Street 重做与 Deildegast 加入"
+    },
+    {
+      "id": "official_0_16_0_0",
+      "title": "6 Tanglewood Drive Rework - Phasmophobia v0.16.0.0 (2026-03-03)",
+      "url": "https://kineticgames.co.uk/news/6-tanglewood-drive-rework-phasmophobia-01600",
+      "kind": "official",
+      "accessedDate": "2026-12-17",
+      "usage": "确认 6 Tanglewood Drive 重做"
+    },
+    {
+      "id": "wattle_ghost",
+      "title": "Phasmophobia Wiki - Ghost",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Ghost",
+      "kind": "wiki",
+      "license": "CC BY-SA 3.0 (Wattle Wiki)",
+      "accessedDate": "2026-12-17",
+      "usage": "30 种鬼魂名单、强弱项摘要与证据总表"
+    },
+    {
+      "id": "wattle_evidence",
+      "title": "Phasmophobia Wiki - Evidence",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Evidence",
+      "kind": "wiki",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "七种证据、30 鬼证据组合、五种强制保留证据与拟魂额外灵球"
+    },
+    {
+      "id": "wattle_cursed",
+      "title": "Phasmophobia Wiki - Cursed Possession",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Cursed_Possession",
+      "kind": "wiki",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "七种诅咒物品定义与常规规则"
+    },
+    {
+      "id": "wattle_map",
+      "title": "Phasmophobia Wiki - Map",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Map",
+      "kind": "wiki",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "17 张当前地图名单（9 小/6 中/2 大，含 4 张限制变体；Asylum 已移除）"
+    },
+    {
+      "id": "zh_terms_fandom",
+      "title": "恐鬼症 Wiki（Fandom 中文）— 术语库",
+      "url": "https://phasmophobia.fandom.com/zh/wiki/%E6%9C%AF%E8%AF%AD%E5%BA%93",
+      "kind": "wiki-zh",
+      "accessedDate": "2026-12-17",
+      "usage": "30 种鬼魂的官方简体中文译名对照（含 Poltergeist 官方改译“捣蛋鬼”）"
+    },
+    {
+      "id": "tybayn_cheatsheet",
+      "title": "Unofficial Phasmophobia Cheat Sheet",
+      "url": "https://tybayn.github.io/phasmo-cheat-sheet/",
+      "kind": "community",
+      "license": "网站/代码 AGPL-3.0；数据经人工核对，本库仅作交叉参考未复制其代码",
+      "accessedDate": "2026-12-17",
+      "usage": "公开的鬼魂/证据/速度/理智阈值辅助交叉参考（在线数据接口需授权，未直接抓取）"
+    },
+    {
+      "id": "ghost_spirit",
+      "title": "Phasmophobia Wiki - Spirit",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Spirit",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "魂魄（Spirit）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_wraith",
+      "title": "Phasmophobia Wiki - Wraith",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Wraith",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "魅影（Wraith）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_phantom",
+      "title": "Phasmophobia Wiki - Phantom",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Phantom",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "幻影（Phantom）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_poltergeist",
+      "title": "Phasmophobia Wiki - Poltergeist",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Poltergeist",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "捣蛋鬼（Poltergeist）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_banshee",
+      "title": "Phasmophobia Wiki - Banshee",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Banshee",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "女妖（Banshee）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_jinn",
+      "title": "Phasmophobia Wiki - Jinn",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Jinn",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "巨灵（Jinn）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_mare",
+      "title": "Phasmophobia Wiki - Mare",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Mare",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "梦魇（Mare）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_moroi",
+      "title": "Phasmophobia Wiki - Moroi",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Moroi",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "魔洛伊（Moroi）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_myling",
+      "title": "Phasmophobia Wiki - Myling",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Myling",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "鬼婴（Myling）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_obake",
+      "title": "Phasmophobia Wiki - Obake",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Obake",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "幻妖（Obake）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_obambo",
+      "title": "Phasmophobia Wiki - Obambo",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Obambo",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "奥班博（Obambo）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_oni",
+      "title": "Phasmophobia Wiki - Oni",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Oni",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "赤鬼（Oni）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_onryo",
+      "title": "Phasmophobia Wiki - Onryo",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Onryo",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "怨灵（Onryo）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_raiju",
+      "title": "Phasmophobia Wiki - Raiju",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Raiju",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "雷魂（Raiju）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_revenant",
+      "title": "Phasmophobia Wiki - Revenant",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Revenant",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "亡魂（Revenant）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_shade",
+      "title": "Phasmophobia Wiki - Shade",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Shade",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "暗影（Shade）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_thaye",
+      "title": "Phasmophobia Wiki - Thaye",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Thaye",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "刹耶（Thaye）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_the_mimic",
+      "title": "Phasmophobia Wiki - The Mimic",
+      "url": "https://phasmophobia.wattle.wiki/wiki/The_Mimic",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "拟魂（The Mimic）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_the_twins",
+      "title": "Phasmophobia Wiki - The Twins",
+      "url": "https://phasmophobia.wattle.wiki/wiki/The_Twins",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "孪魂（The Twins）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_yurei",
+      "title": "Phasmophobia Wiki - Yurei",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Yurei",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "幽灵（Yurei）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_aswang",
+      "title": "Phasmophobia Wiki - Aswang",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Aswang",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "阿斯旺（Aswang）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_dayan",
+      "title": "Phasmophobia Wiki - Dayan",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Dayan",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "达魇（Dayan）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_deildegast",
+      "title": "Phasmophobia Wiki - Deildegast",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Deildegast",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "界灵（Deildegast）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_gallu",
+      "title": "Phasmophobia Wiki - Gallu",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Gallu",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "加鲁（Gallu）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_kormos",
+      "title": "Phasmophobia Wiki - Kormos",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Kormos",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "盲灵（Kormos）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_demon",
+      "title": "Phasmophobia Wiki - Demon",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Demon",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "恶魔（Demon）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_deogen",
+      "title": "Phasmophobia Wiki - Deogen",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Deogen",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "雾影（Deogen）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_goryo",
+      "title": "Phasmophobia Wiki - Goryo",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Goryo",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "御灵（Goryo）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_hantu",
+      "title": "Phasmophobia Wiki - Hantu",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Hantu",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "寒魔（Hantu）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "ghost_yokai",
+      "title": "Phasmophobia Wiki - Yokai",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Yokai",
+      "kind": "wiki-ghost",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "妖怪（Yokai）行为、能力、阈值与速度来源"
+    },
+    {
+      "id": "map_6_tanglewood_drive",
+      "title": "Phasmophobia Wiki - 6 Tanglewood Drive",
+      "url": "https://phasmophobia.wattle.wiki/wiki/6_Tanglewood_Drive",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "坦格伍德街房屋房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_42_edgefield_road",
+      "title": "Phasmophobia Wiki - 42 Edgefield Road",
+      "url": "https://phasmophobia.wattle.wiki/wiki/42_Edgefield_Road",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "埃奇菲尔德路42号房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_10_ridgeview_court",
+      "title": "Phasmophobia Wiki - 10 Ridgeview Court",
+      "url": "https://phasmophobia.wattle.wiki/wiki/10_Ridgeview_Court",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "里奇维尤阁10号房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_13_willow_street",
+      "title": "Phasmophobia Wiki - 13 Willow Street",
+      "url": "https://phasmophobia.wattle.wiki/wiki/13_Willow_Street",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "柳树街13号房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_grafton_farmhouse",
+      "title": "Phasmophobia Wiki - Grafton Farmhouse",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Grafton_Farmhouse",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "格拉夫顿农舍房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_bleasdale_farmhouse",
+      "title": "Phasmophobia Wiki - Bleasdale Farmhouse",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Bleasdale_Farmhouse",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "布莱斯代尔农舍房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_brownstone_high_school",
+      "title": "Phasmophobia Wiki - Brownstone High School",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Brownstone_High_School",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "褐石中学房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_brownstone_high_school_restricted",
+      "title": "Phasmophobia Wiki - Brownstone High School Restricted",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Brownstone_High_School",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "褐石中学（限制区域）房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_sunny_meadows_mental_institution",
+      "title": "Phasmophobia Wiki - Sunny Meadows Mental Institution",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Sunny_Meadows_Mental_Institution",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "阳光牧场精神病院房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_sunny_meadows_restricted",
+      "title": "Phasmophobia Wiki - Sunny Meadows Restricted",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Sunny_Meadows_Mental_Institution",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "阳光牧场精神病院（限制区域）房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_prison",
+      "title": "Phasmophobia Wiki - Prison",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Prison",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "监狱房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_prison_restricted",
+      "title": "Phasmophobia Wiki - Prison Restricted",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Prison",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "监狱（限制区域）房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_maple_lodge_campsite",
+      "title": "Phasmophobia Wiki - Maple Lodge Campsite",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Maple_Lodge_Campsite",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "枫林营地房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_camp_woodwind",
+      "title": "Phasmophobia Wiki - Camp Woodwind",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Camp_Woodwind",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "木风营地房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_point_hope",
+      "title": "Phasmophobia Wiki - Point Hope",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Point_Hope",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "希望角灯塔房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_point_hope_restricted",
+      "title": "Phasmophobia Wiki - Point Hope Restricted",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Point_Hope",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "希望角灯塔（限制区域）房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "map_nell_diner",
+      "title": "Phasmophobia Wiki - Nell's Diner",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Nell's_Diner",
+      "kind": "wiki-map",
+      "license": "CC BY-SA 3.0",
+      "accessedDate": "2026-12-17",
+      "usage": "内尔餐厅房间结构、楼层与诅咒物品位置"
+    },
+    {
+      "id": "destructoid_bleasdale",
+      "title": "All cursed item locations in Bleasdale Farmhouse (Rework Update)",
+      "url": "https://www.destructoid.com/all-cursed-item-locations-in-bleasdale-farmhouse-in-phasmophobia-rework-update/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "dotesports_bleasdale",
+      "title": "All Phasmophobia Bleasdale Farmhouse Cursed Possession locations",
+      "url": "https://dotesports.com/phasmophobia/guides/all-phasmophobia-bleasdale-farmhouse-cursed-possession-locations",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "thegamer_restricted",
+      "title": "All Restricted Map Cursed Object Locations In Phasmophobia",
+      "url": "https://www.thegamer.com/phasmophobia-restricted-maps-cursed-possession-locations/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "destructoid_prison_restricted",
+      "title": "All Phasmophobia Prison Restricted Cursed Possession locations",
+      "url": "https://www.destructoid.com/all-phasmophobia-prison-restricted-cursed-possession-locations/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "gamespot_cursed",
+      "title": "All Phasmophobia Cursed Object Locations and How To Use Them",
+      "url": "https://www.gamespot.com/articles/all-phasmophobia-cursed-object-locations-and-how-to-use-them/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "progameguides_point_hope",
+      "title": "All Cursed Object locations in Point Hope - Phasmophobia",
+      "url": "https://progameguides.com/phasmophobia/all-cursed-object-locations-in-point-hope-phasmophobia/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "phasmopedia_sunny_meadows",
+      "title": "Sunny Meadows Mental Institution floor plan, hiding spots and cursed possessions",
+      "url": "https://phasmopedia.com/en/maps/sunny-meadows/",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "davolta_maps_zh",
+      "title": "恐鬼症地图：大小、等级、电闸、躲藏点",
+      "url": "https://davoltamedia.com/zh-cn/phasmophobia/maps.html",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "ntgame_ghosts_zh",
+      "title": "三十只鬼总表 — 恐鬼症",
+      "url": "https://ntgame.com/phasmophobia/ghosts-roster",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "biligame_maps_zh",
+      "title": "游戏地图 - 恐鬼症 Wiki（Biligame）",
+      "url": "https://wiki.biligame.com/phasmophobia/%E6%B8%B8%E6%88%8F%E5%9C%B0%E5%9B%BE",
+      "kind": "community-guide",
+      "accessedDate": "2026-12-17",
+      "usage": "地图房间/诅咒物品/中文译名交叉核对（仅作事实参考，未复制文章全文）"
+    },
+    {
+      "id": "phasmopedia_spirit",
+      "title": "Phasmopedia - Spirit",
+      "url": "https://phasmopedia.com/en/ghosts/spirit/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：魂魄 扩展资料"
+    },
+    {
+      "id": "phasmopedia_wraith",
+      "title": "Phasmopedia - Wraith",
+      "url": "https://phasmopedia.com/en/ghosts/wraith/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：魅影 扩展资料"
+    },
+    {
+      "id": "phasmopedia_phantom",
+      "title": "Phasmopedia - Phantom",
+      "url": "https://phasmopedia.com/en/ghosts/phantom/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：幻影 扩展资料"
+    },
+    {
+      "id": "phasmopedia_poltergeist",
+      "title": "Phasmopedia - Poltergeist",
+      "url": "https://phasmopedia.com/en/ghosts/poltergeist/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：捣蛋鬼 扩展资料"
+    },
+    {
+      "id": "phasmopedia_banshee",
+      "title": "Phasmopedia - Banshee",
+      "url": "https://phasmopedia.com/en/ghosts/banshee/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：女妖 扩展资料"
+    },
+    {
+      "id": "phasmopedia_jinn",
+      "title": "Phasmopedia - Jinn",
+      "url": "https://phasmopedia.com/en/ghosts/jinn/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：巨灵 扩展资料"
+    },
+    {
+      "id": "phasmopedia_mare",
+      "title": "Phasmopedia - Mare",
+      "url": "https://phasmopedia.com/en/ghosts/mare/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：梦魇 扩展资料"
+    },
+    {
+      "id": "phasmopedia_revenant",
+      "title": "Phasmopedia - Revenant",
+      "url": "https://phasmopedia.com/en/ghosts/revenant/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：亡魂 扩展资料"
+    },
+    {
+      "id": "phasmopedia_shade",
+      "title": "Phasmopedia - Shade",
+      "url": "https://phasmopedia.com/en/ghosts/shade/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：暗影 扩展资料"
+    },
+    {
+      "id": "phasmopedia_demon",
+      "title": "Phasmopedia - Demon",
+      "url": "https://phasmopedia.com/en/ghosts/demon/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：恶魔 扩展资料"
+    },
+    {
+      "id": "phasmopedia_yurei",
+      "title": "Phasmopedia - Yurei",
+      "url": "https://phasmopedia.com/en/ghosts/yurei/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：幽灵 扩展资料"
+    },
+    {
+      "id": "phasmopedia_oni",
+      "title": "Phasmopedia - Oni",
+      "url": "https://phasmopedia.com/en/ghosts/oni/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：赤鬼 扩展资料"
+    },
+    {
+      "id": "phasmopedia_yokai",
+      "title": "Phasmopedia - Yokai",
+      "url": "https://phasmopedia.com/en/ghosts/yokai/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：妖怪 扩展资料"
+    },
+    {
+      "id": "phasmopedia_hantu",
+      "title": "Phasmopedia - Hantu",
+      "url": "https://phasmopedia.com/en/ghosts/hantu/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：寒魔 扩展资料"
+    },
+    {
+      "id": "phasmopedia_goryo",
+      "title": "Phasmopedia - Goryo",
+      "url": "https://phasmopedia.com/en/ghosts/goryo/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：御灵 扩展资料"
+    },
+    {
+      "id": "phasmopedia_myling",
+      "title": "Phasmopedia - Myling",
+      "url": "https://phasmopedia.com/en/ghosts/myling/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：鬼婴 扩展资料"
+    },
+    {
+      "id": "phasmopedia_onryo",
+      "title": "Phasmopedia - Onryo",
+      "url": "https://www.phasmopedia.com/en/ghosts/onryo/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：怨灵 扩展资料"
+    },
+    {
+      "id": "phasmopedia_the_twins",
+      "title": "Phasmopedia - The Twins",
+      "url": "https://phasmopedia.com/en/ghosts/the-twins/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：孪魂 扩展资料"
+    },
+    {
+      "id": "phasmopedia_raiju",
+      "title": "Phasmopedia - Raiju",
+      "url": "https://www.phasmopedia.com/en/ghosts/raiju/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：雷魂 扩展资料"
+    },
+    {
+      "id": "phasmopedia_obake",
+      "title": "Phasmopedia - Obake",
+      "url": "https://phasmopedia.com/en/ghosts/obake/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：幻妖 扩展资料"
+    },
+    {
+      "id": "phasmopedia_the_mimic",
+      "title": "Phasmopedia - The Mimic",
+      "url": "https://phasmopedia.com/en/ghosts/the-mimic/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：拟魂 扩展资料"
+    },
+    {
+      "id": "phasmopedia_moroi",
+      "title": "Phasmopedia - Moroi",
+      "url": "https://phasmopedia.com/en/ghosts/moroi/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：魔洛伊 扩展资料"
+    },
+    {
+      "id": "phasmopedia_deogen",
+      "title": "Phasmopedia - Deogen",
+      "url": "https://phasmopedia.com/en/ghosts/deogen/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：雾影 扩展资料"
+    },
+    {
+      "id": "phasmopedia_thaye",
+      "title": "Phasmopedia - Thaye",
+      "url": "https://www.phasmopedia.com/en/ghosts/thaye/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：刹耶 扩展资料"
+    },
+    {
+      "id": "phasmopedia_gallu",
+      "title": "Phasmopedia - Gallu",
+      "url": "https://phasmopedia.com/en/ghosts/gallu/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：加鲁 扩展资料"
+    },
+    {
+      "id": "phasmopedia_dayan",
+      "title": "Phasmopedia - Dayan",
+      "url": "https://phasmopedia.com/en/ghosts/dayan/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：达魇 扩展资料"
+    },
+    {
+      "id": "phasmopedia_obambo",
+      "title": "Phasmopedia - Obambo",
+      "url": "https://phasmopedia.com/en/ghosts/obambo/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：奥班博 扩展资料"
+    },
+    {
+      "id": "phasmopedia_kormos",
+      "title": "Phasmopedia - Kormos",
+      "url": "https://phasmopedia.com/en/ghosts/kormos/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：盲灵 扩展资料"
+    },
+    {
+      "id": "phasmopedia_aswang",
+      "title": "Phasmopedia - Aswang",
+      "url": "https://www.phasmopedia.com/en/ghosts/aswang/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：阿斯旺 扩展资料"
+    },
+    {
+      "id": "phasmopedia_deildegast",
+      "title": "Phasmopedia - Deildegast",
+      "url": "https://www.phasmopedia.com/en/ghosts/deildegast/",
+      "kind": "community-ghost",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：界灵 扩展资料"
+    },
+    {
+      "id": "destructoid_6_tanglewood_drive",
+      "title": "destructoid - 6 Tanglewood Drive",
+      "url": "https://www.destructoid.com/all-phasmophobia-6-tanglewood-drive-rework-cursed-possession-locations/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：坦格伍德街房屋 刷新点位置"
+    },
+    {
+      "id": "destructoid_42_edgefield_road",
+      "title": "destructoid - 42 Edgefield Road",
+      "url": "https://www.destructoid.com/all-phasmophobia-42-edgefield-road-rework-cursed-possession-locations/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：埃奇菲尔德路42号 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_10_ridgeview_court",
+      "title": "phasmopedia_map - 10 Ridgeview Court",
+      "url": "https://www.phasmopedia.com/en/maps/10-ridgeview-court/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：里奇维尤阁10号 刷新点位置"
+    },
+    {
+      "id": "destructoid_13_willow_street",
+      "title": "destructoid - 13 Willow Street",
+      "url": "https://www.destructoid.com/all-phasmophobia-13-willow-street-rework-cursed-possession-locations/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：柳树街13号 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_nell_diner",
+      "title": "phasmopedia_map - Nell's Diner",
+      "url": "https://www.phasmopedia.com/en/maps/nells-diner/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：内尔餐厅 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_camp_woodwind",
+      "title": "phasmopedia_map - Camp Woodwind",
+      "url": "https://www.phasmopedia.com/en/maps/camp-woodwind/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：木风营地 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_maple_lodge_campsite",
+      "title": "phasmopedia_map - Maple Lodge Campsite",
+      "url": "https://www.phasmopedia.com/en/maps/maple-lodge-campsite/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：枫林营地 刷新点位置"
+    },
+    {
+      "id": "destructoid_grafton_farmhouse",
+      "title": "destructoid - Grafton Farmhouse",
+      "url": "https://www.destructoid.com/all-phasmophobia-grafton-farmhouse-rework-cursed-possession-locations/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：格拉夫顿农舍 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_point_hope",
+      "title": "phasmopedia_map - Point Hope",
+      "url": "https://www.phasmopedia.com/en/maps/point-hope/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：希望角灯塔 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_prison",
+      "title": "phasmopedia_map - Prison",
+      "url": "https://www.phasmopedia.com/en/maps/prison/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：监狱 刷新点位置"
+    },
+    {
+      "id": "phasmopedia_map_brownstone_high_school",
+      "title": "phasmopedia_map - Brownstone High School",
+      "url": "https://www.phasmopedia.com/en/maps/brownstone-high-school/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：褐石中学 刷新点位置"
+    },
+    {
+      "id": "number13_sunny_meadows_mental_institution",
+      "title": "number13 - Sunny Meadows Mental Institution",
+      "url": "https://en.number13.de/phasmophobia-cursed-posessions-in-sunny-meadows-with-map/",
+      "kind": "community-map",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量合并：阳光牧场精神病院 刷新点位置"
+    },
+    {
+      "id": "xiaoheihe_map_layout",
+      "title": "增量资料参考 xiaoheihe_map_layout",
+      "url": "https://www.xiaoheihe.cn/app/bbs/link/dae471bcd426",
+      "kind": "community-ref",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量资料整理参考来源"
+    },
+    {
+      "id": "phasmohelper",
+      "title": "增量资料参考 phasmohelper",
+      "url": "https://phasmohelper.org/en/",
+      "kind": "community-ref",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量资料整理参考来源"
+    },
+    {
+      "id": "davolta_zh_home",
+      "title": "增量资料参考 davolta_zh_home",
+      "url": "https://davoltamedia.com/zh-cn/phasmophobia/",
+      "kind": "community-ref",
+      "license": "公开网页资料（仅作文字核对来源；未复制图片/素材）",
+      "accessedDate": "2026-12-17",
+      "usage": "增量资料整理参考来源"
+    },
+    {
+      "id": "atlas_6_tanglewood_drive_2",
+      "title": "Atlas 来源 - 6 Tanglewood Drive (2)",
+      "url": "https://www.xiaoheihe.cn/app/bbs/link/176533586",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：坦格伍德街房屋 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_42_edgefield_road_2",
+      "title": "Atlas 来源 - 42 Edgefield Road (2)",
+      "url": "https://www.xiaoheihe.cn/app/bbs/link/199053082",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：埃奇菲尔德路42号 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_13_willow_street_2",
+      "title": "Atlas 来源 - 13 Willow Street (2)",
+      "url": "https://www.xiaoheihe.cn/app/bbs/link/186368439",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：柳树街13号 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_point_hope_restricted_1",
+      "title": "Atlas 来源 - Point Hope Restricted (1)",
+      "url": "https://www.destructoid.com/all-phasmophobia-point-hope-restricted-cursed-possession-locations/",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：希望角灯塔（限制区域） 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_brownstone_high_school_restricted_1",
+      "title": "Atlas 来源 - Brownstone High School Restricted (1)",
+      "url": "https://www.destructoid.com/all-phasmophobia-brownstone-high-school-restricted-cursed-possession-locations/",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：褐石中学（限制区域） 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_brownstone_high_school_restricted_2",
+      "title": "Atlas 来源 - Brownstone High School Restricted (2)",
+      "url": "https://phasmophobia.wattle.wiki/wiki/High_School",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：褐石中学（限制区域） 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_sunny_meadows_restricted_1",
+      "title": "Atlas 来源 - Sunny Meadows Restricted (1)",
+      "url": "https://phasmophobia.wattle.wiki/wiki/Sunny_Meadows",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：阳光牧场精神病院（限制区域） 刷新点/分区示意图依据"
+    },
+    {
+      "id": "atlas_sunny_meadows_restricted_2",
+      "title": "Atlas 来源 - Sunny Meadows Restricted (2)",
+      "url": "https://www.dotesports.com/phasmophobia/guides/all-medium-maps-in-phasmophobia",
+      "kind": "atlas-source",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包：阳光牧场精神病院（限制区域） 刷新点/分区示意图依据"
+    },
+    {
+      "id": "official_qol_part2_preview",
+      "title": "Phasmophobia Quality of Life Part 2 Preview",
+      "url": "https://kineticgames.co.uk/news/phasmophobia-quality-of-life-part-2-preview",
+      "kind": "official",
+      "license": "公开网页资料（仅作文字核对来源；Atlas 底图为重绘示意图，未复制第三方图片）",
+      "accessedDate": "2026-12-17",
+      "usage": "Atlas 资源包版本补充来源（官方）"
+    },
+    {
+      "id": "kgznmsl_maps_zh",
+      "title": "恐鬼症中文百科 · 地图查询（晚安要吃糖）",
+      "url": "https://kgznmsl.icu/maps.html",
+      "kind": "community",
+      "accessedDate": "2026-12-18",
+      "usage": "普通地图房间与物品相对位置参考。42号使用重制版攻略，限制区域单独处理。"
+    }
+  ]
+}

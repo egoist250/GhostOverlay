@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 2,
+  "databaseName": "GhostOverlay 正式游戏资料库",
+  "databaseVersion": "1.1.0",
+  "gameVersion": "0.21.0.1",
+  "gameVersionVerifiedAt": "2026-12-17",
+  "gameVersionEvidence": [
+    "https://kineticgames.co.uk/news/phasmophobia-hotfix-v0.21.0.1",
+    "https://kineticgames.co.uk/news/phasmophobia-v02100-december-update-patch-notes"
+  ],
+  "officialLatestVersionCheck": "Kinetic Games 新闻页最新条目为 2026-12-09 的 Hotfix v0.21.0.1，上一主更新为 2026-12-08 的 v0.21.0.0（December Update）。2026-12-17 查询时未发现更新的主版本。",
+  "verifiedDate": "2026-12-17",
+  "counts": {
+    "ghosts": 30,
+    "ghostsVerified": 26,
+    "ghostsPartial": 4,
+    "maps": 17,
+    "standardMaps": 13,
+    "restrictedMaps": 4,
+    "floors": 50,
+    "cursedPossessionLocations": 119,
+    "cursedLocationsWithCoordinates": 119,
+    "cursedLocationsTextOnly": 0,
+    "mapBaseImagesPresent": 50,
+    "mapBaseImagesMissing": 0,
+    "visualTemplatesPresent": 0,
+    "mainFloorLayers": 46,
+    "alternateLayoutFloorLayers": 4,
+    "alternateLayoutLocations": 14,
+    "cursedLocationsSchematic": 119,
+    "cursedLocationsGameVerified": 0
+  },
+  "scopeNotes": [
+    "简体中文寻物示意图。图钉与本包底图配套，未实机复测。限制区域高中须先选入口。",
+    "褐石高中受限版包含 3 套位置方案：默认 lobby（正门开放 · 门厅，1 层）、left（左侧入口 · 上二楼，2 层）、right（右侧入口 · 上二楼，2 层）；主列表仅显示当前方案 7 件，14 条备用记录不并入主列表，离线预览/地图面板需手动切换方案。",
+    "V1.1.0（2026-12-18 合并 GhostOverlay-Maps-ZH-1.1.0.zip）：按 ID 同步 17 张地图、119 条主点位与 14 条备用点位、Data 来源与 database-version 计数；保留旧版 Data/ghosts.json（含 30 只鬼魂及 cardZh 中文速查卡）、evidence.json、cursed_items.json 及无关字段；餐厅与受限精神病院保留 Data 主键；Atlas 底图与坐标整套同步，坐标均为 schematic、gameVerified=false。"
+  ]
+}

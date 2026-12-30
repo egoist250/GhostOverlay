@@ -1,0 +1,419 @@
+[
+  {
+    "mapKey": "6_tanglewood_drive",
+    "image": "base/6_tanglewood_drive/F1.png",
+    "floorId": "F1",
+    "sha256": "1f9ab344e3fdafb2a9209711324e1953b587b6ea23d801b08c0da1cfe1f45bfd",
+    "glyph": "钥",
+    "title": "车钥匙",
+    "detail": "从正门进门厅，先找入口附近的台面或挂钩。仅标搜索区。",
+    "x": 0.385,
+    "y": 0.7125,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://phasmophobia.wattle.wiki/wiki/Key",
+      "https://phasmophobia.wattle.wiki/wiki/Car"
+    ]
+  },
+  {
+    "mapKey": "42_edgefield_road",
+    "image": "base/42_edgefield_road/F1.png",
+    "floorId": "F1",
+    "sha256": "e4eac230a19848b454d54cd8e766d272af0879436d6efced0737f1a1565a4f2b",
+    "glyph": "钥",
+    "title": "车钥匙",
+    "detail": "从正门进过道，先找入口附近的台面或挂钩。仅标搜索区。",
+    "x": 0.49583333333333335,
+    "y": 0.6916666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://phasmophobia.wattle.wiki/wiki/Key",
+      "https://phasmophobia.wattle.wiki/wiki/Car"
+    ]
+  },
+  {
+    "mapKey": "10_ridgeview_court",
+    "image": "base/10_ridgeview_court/F1.png",
+    "floorId": "F1",
+    "sha256": "8da8861e9b5f771de6555f6ba869337b8b97292b2965ea9c5397dfda76a1006d",
+    "glyph": "钥",
+    "title": "车钥匙",
+    "detail": "从正门进门厅，先找入口附近的台面或挂钩。仅标搜索区。",
+    "x": 0.475,
+    "y": 0.6583333333333333,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://phasmophobia.wattle.wiki/wiki/Key",
+      "https://phasmophobia.wattle.wiki/wiki/Car"
+    ]
+  },
+  {
+    "mapKey": "13_willow_street",
+    "image": "base/13_willow_street/F1.png",
+    "floorId": "F1",
+    "sha256": "3c91898ae3b8808777148939f0635d7dc670e49b58f3125f3f32df859d30c47c",
+    "glyph": "钥",
+    "title": "车钥匙",
+    "detail": "从正门进客厅，先找入口附近的台面或挂钩。仅标搜索区。",
+    "x": 0.4791666666666667,
+    "y": 0.85,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://phasmophobia.wattle.wiki/wiki/Key",
+      "https://phasmophobia.wattle.wiki/wiki/Car"
+    ]
+  },
+  {
+    "mapKey": "42_edgefield_road",
+    "image": "base/42_edgefield_road/F2.png",
+    "floorId": "F2",
+    "sha256": "01a2e642b7e3001b2f39d2123c548e8776a266723cc1054f6c47d8bcee5434ad",
+    "glyph": "钥",
+    "title": "地下室钥匙",
+    "detail": "书桌左侧黑保险箱上，找传家宝箱顶。拿到后去地下室开锁门找召唤阵。",
+    "x": 0.6541666666666667,
+    "y": 0.3958333333333333,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://www.destructoid.com/how-to-unlock-the-basement-door-at-42-edgefield-road-in-phasmophobia/",
+      "https://www.youtube.com/watch?v=aS-PHOv8lzs&t=41s"
+    ]
+  },
+  {
+    "mapKey": "maple_lodge_campsite",
+    "image": "base/maple_lodge_campsite/G.png",
+    "floorId": "G",
+    "sha256": "694cc80745ae9ead13a566ea908527af8a672082e092847411fa9156925f95ec",
+    "glyph": "钥",
+    "title": "木屋钥匙",
+    "detail": "看右下木屋放大图。钥匙在屋外门垫下，低头找。",
+    "x": 0.6833333333333333,
+    "y": 0.7466666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://dotesports.com/general/news/how-to-find-the-maple-lodge-campsite-key-in-phasmophobia"
+    ]
+  },
+  {
+    "mapKey": "point_hope",
+    "image": "base/point_hope/F4.png",
+    "floorId": "F4",
+    "sha256": "929f6f3b39283018fc0e94dfea55e314796bd8e33acf557cb12fb5c489bc6f34",
+    "glyph": "钥",
+    "title": "灯室柜钥匙",
+    "detail": "按绿条、蓝条、纯橙顺序进球，再查球桌回球口。",
+    "x": 0.4116666666666667,
+    "y": 0.4891666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "sources": [
+      "https://dotesports.com/phasmophobia/guides/how-to-get-the-phasmophobia-point-hope-key"
+    ]
+  },
+  {
+    "mapKey": "grafton_farmhouse",
+    "image": "base/grafton_farmhouse/F1.png",
+    "floorId": "F1",
+    "sha256": "b00b1c46f90305571a27094b42e1e51bd993a3951d17794373e298f4f84c2e06",
+    "glyph": "A",
+    "title": "客厅钢琴区",
+    "detail": "找盖布家具边的窄缝。视频注明转身会失效。 〔2集 00:00〕",
+    "x": 0.125,
+    "y": 0.7916666666666666,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 2,
+    "timestamp": "00:00",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7712710943264289714"
+    ]
+  },
+  {
+    "mapKey": "grafton_farmhouse",
+    "image": "base/grafton_farmhouse/F1.png",
+    "floorId": "F1",
+    "sha256": "b00b1c46f90305571a27094b42e1e51bd993a3951d17794373e298f4f84c2e06",
+    "glyph": "B",
+    "title": "工作间·裁缝区",
+    "detail": "找人台脚边布料和木构件夹角。作者不推荐常用。 〔2集 00:37〕",
+    "x": 0.8458333333333333,
+    "y": 0.7508333333333334,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 2,
+    "timestamp": "00:37",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7712710943264289714"
+    ]
+  },
+  {
+    "mapKey": "13_willow_street",
+    "image": "base/13_willow_street/F1.png",
+    "floorId": "F1",
+    "sha256": "3c91898ae3b8808777148939f0635d7dc670e49b58f3125f3f32df859d30c47c",
+    "glyph": "A",
+    "title": "客厅猫箱",
+    "detail": "正门旁靠猫箱，面向沙发。作者反馈雾影仍能击杀。 〔3集 00:18〕",
+    "x": 0.5941666666666666,
+    "y": 0.8666666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 3,
+    "timestamp": "00:18",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7713006814971790950"
+    ]
+  },
+  {
+    "mapKey": "camp_woodwind",
+    "image": "base/camp_woodwind/G.png",
+    "floorId": "G",
+    "sha256": "61e130918d448b08278713c5eb50658eb8e213da87aa82dadf0b04354251b157",
+    "glyph": "A",
+    "title": "白帐篷内",
+    "detail": "仅外侧没刷箱子时看内侧帆布角，核对能否透出外景。 〔4集 00:00〕",
+    "x": 0.08333333333333333,
+    "y": 0.31083333333333335,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 4,
+    "timestamp": "00:00",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7713485612507355273"
+    ]
+  },
+  {
+    "mapKey": "camp_woodwind",
+    "image": "base/camp_woodwind/G.png",
+    "floorId": "G",
+    "sha256": "61e130918d448b08278713c5eb50658eb8e213da87aa82dadf0b04354251b157",
+    "glyph": "B",
+    "title": "白帐篷外",
+    "detail": "仅外侧刷箱子时，箱在右手边，找白帆布接缝。 〔4集 00:32〕",
+    "x": 0.15416666666666667,
+    "y": 0.4141666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 4,
+    "timestamp": "00:32",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7713485612507355273"
+    ]
+  },
+  {
+    "mapKey": "camp_woodwind",
+    "image": "base/camp_woodwind/G.png",
+    "floorId": "G",
+    "sha256": "61e130918d448b08278713c5eb50658eb8e213da87aa82dadf0b04354251b157",
+    "glyph": "C",
+    "title": "帐篷门帘",
+    "detail": "白帐篷入口作示意。作者演示拉住门帘盖住人物，其他帐篷未逐个核实。 〔4集 01:22〕",
+    "x": 0.21416666666666667,
+    "y": 0.3308333333333333,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 4,
+    "timestamp": "01:22",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7713485612507355273"
+    ]
+  },
+  {
+    "mapKey": "prison",
+    "image": "base/prison/F2.png",
+    "floorId": "F2",
+    "sha256": "a64f935e13ec47d691c92b8caf94c4d60caf25f197ed061b9a7f1755ad68d57d",
+    "glyph": "A",
+    "title": "二楼医务室",
+    "detail": "对照病床与墙边，具体床位未辨清。 〔5集 00:00〕",
+    "x": 0.53,
+    "y": 0.6125,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 5,
+    "timestamp": "00:00",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7714692232863482586"
+    ]
+  },
+  {
+    "mapKey": "prison",
+    "image": "base/prison/L1.png",
+    "floorId": "L1",
+    "sha256": "ff1b03b3d7f8cda3a62758d36425cd15a3a39524e3763c11aea6565954ffb271",
+    "glyph": "B",
+    "title": "甲监区牢房",
+    "detail": "按走廊找牢房，贴最里侧墙蹲下，不前移。作者称两区同法，具体牢号待核。 〔5集 00:44〕",
+    "x": 0.1375,
+    "y": 0.29333333333333333,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 5,
+    "timestamp": "00:44",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7714692232863482586"
+    ]
+  },
+  {
+    "mapKey": "prison",
+    "image": "base/prison/L1.png",
+    "floorId": "L1",
+    "sha256": "ff1b03b3d7f8cda3a62758d36425cd15a3a39524e3763c11aea6565954ffb271",
+    "glyph": "C",
+    "title": "乙监区牢房",
+    "detail": "按走廊找牢房，贴最里侧墙蹲下，不前移。作者称两区同法，具体牢号待核。 〔5集 00:44〕",
+    "x": 0.8375,
+    "y": 0.29333333333333333,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 5,
+    "timestamp": "00:44",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7714692232863482586"
+    ]
+  },
+  {
+    "mapKey": "brownstone_high_school",
+    "image": "base/brownstone_high_school/L1.png",
+    "floorId": "L1",
+    "sha256": "59afec2a635b846de8e0ab297b5ffda4a7b8596a21009b4c5538143e4dc1f3ea",
+    "glyph": "A",
+    "title": "右侧食堂",
+    "detail": "核对长凳和黄砖墙旁通道。评论有已修反馈，优先排查。 〔6集 00:00〕",
+    "x": 0.6666666666666666,
+    "y": 0.41083333333333333,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 6,
+    "timestamp": "00:00",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7716172274726060106"
+    ]
+  },
+  {
+    "mapKey": "brownstone_high_school",
+    "image": "base/brownstone_high_school/L1.png",
+    "floorId": "L1",
+    "sha256": "59afec2a635b846de8e0ab297b5ffda4a7b8596a21009b4c5538143e4dc1f3ea",
+    "glyph": "B",
+    "title": "右后门旁教室",
+    "detail": "按后门定位，图示约在11教室，室内物件未辨清。排除爬架和封堵藏点。 〔6集 00:35〕",
+    "x": 0.9316666666666666,
+    "y": 0.2325,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 6,
+    "timestamp": "00:35",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7716172274726060106"
+    ]
+  },
+  {
+    "mapKey": "brownstone_high_school",
+    "image": "base/brownstone_high_school/L1.png",
+    "floorId": "L1",
+    "sha256": "59afec2a635b846de8e0ab297b5ffda4a7b8596a21009b4c5538143e4dc1f3ea",
+    "glyph": "C",
+    "title": "右侧第二间厕所",
+    "detail": "从正门方向数，找隔间马桶。图上女厕符号仅作引导，隔间序号待核。 〔6集 01:00〕",
+    "x": 0.7883333333333333,
+    "y": 0.4841666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 6,
+    "timestamp": "01:00",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7716172274726060106"
+    ]
+  },
+  {
+    "mapKey": "brownstone_high_school",
+    "image": "base/brownstone_high_school/F2.png",
+    "floorId": "F2",
+    "sha256": "ff2df4c7d5367a44eda99139c14b1a8c211465bb64506bc532c2e9497df343e2",
+    "glyph": "D",
+    "title": "右侧第一间厕所",
+    "detail": "找隔间马桶与侧板，作者称同楼下方法。两层简图均未细分隔间。 〔6集 01:23〕",
+    "x": 0.7858333333333334,
+    "y": 0.48333333333333334,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 6,
+    "timestamp": "01:23",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7716172274726060106"
+    ]
+  },
+  {
+    "mapKey": "bleasdale_farmhouse",
+    "image": "base/bleasdale_farmhouse/F1.png",
+    "floorId": "F1",
+    "sha256": "221c679a5cd943f3a6fee5783e51322e8a8d176ecb15def4dba95add13915e63",
+    "glyph": "A",
+    "title": "客厅钢琴",
+    "detail": "面向琴键，在琴凳右侧与暖气片之间，别绕到琴后。 〔7集 00:38〕",
+    "x": 0.7925,
+    "y": 0.5541666666666667,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 7,
+    "timestamp": "00:38",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7723085044399488626"
+    ]
+  },
+  {
+    "mapKey": "bleasdale_farmhouse",
+    "image": "base/bleasdale_farmhouse/F1.png",
+    "floorId": "F1",
+    "sha256": "221c679a5cd943f3a6fee5783e51322e8a8d176ecb15def4dba95add13915e63",
+    "glyph": "B",
+    "title": "庭院后门",
+    "detail": "后门外贴右侧横板墙，脚下短木板，前方栅栏柱。对照 01:33。 〔7集 01:06〕",
+    "x": 0.6475,
+    "y": 0.17083333333333334,
+    "accuracy": "区域示意",
+    "gameVerified": false,
+    "status": "待验证",
+    "episode": 7,
+    "timestamp": "01:06",
+    "checkedThrough": "0.21.1.0",
+    "sources": [
+      "https://www.douyin.com/video/7723085044399488626"
+    ]
+  }
+]

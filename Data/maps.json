@@ -1,0 +1,5805 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "0.21.0.1",
+  "verifiedDate": "2026-12-17",
+  "source": "恐鬼症中文百科地图页、各地图原攻略及重制版资料。简体中文寻物示意图。图钉与本包底图配套，未实机复测。限制区域高中须先选入口。",
+  "dataNote": "简体中文寻物示意图。图钉与本包底图配套，未实机复测。限制区域高中须先选入口。",
+  "maps": [
+    {
+      "id": "6_tanglewood_drive",
+      "nameZh": "坦格伍德街6号",
+      "nameEn": "6 Tanglewood Drive",
+      "aliases": [
+        "6 Tanglewood Drive",
+        "6号房",
+        "Tanglewood",
+        "坦格尔伍德",
+        "坦格伍德6号",
+        "坦格伍德街房屋"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/6_tanglewood_drive/F1.png",
+          "baseImageId": "6_tanglewood_drive_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "主卫",
+              "boundsPx": [
+                171,
+                69,
+                337,
+                251
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                171,
+                130,
+                450,
+                532
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                450,
+                185,
+                670,
+                532
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                670,
+                185,
+                1029,
+                532
+              ]
+            },
+            {
+              "label": "南希房",
+              "boundsPx": [
+                171,
+                532,
+                350,
+                778
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                350,
+                532,
+                610,
+                949
+              ]
+            },
+            {
+              "label": "洗衣房",
+              "boundsPx": [
+                634,
+                532,
+                800,
+                703
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                800,
+                532,
+                1029,
+                703
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                171,
+                778,
+                350,
+                949
+              ]
+            },
+            {
+              "label": "娱乐室",
+              "boundsPx": [
+                171,
+                949,
+                447,
+                1131
+              ]
+            },
+            {
+              "label": "车库",
+              "boundsPx": [
+                610,
+                703,
+                1029,
+                1131
+              ]
+            },
+            {
+              "label": "主卧外",
+              "boundsPx": [
+                350,
+                557,
+                406,
+                613
+              ]
+            },
+            {
+              "label": "衣帽间",
+              "boundsPx": [
+                378,
+                132,
+                434,
+                188
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                615,
+                231,
+                671,
+                287
+              ]
+            },
+            {
+              "label": "南希房",
+              "boundsPx": [
+                278,
+                538,
+                334,
+                594
+              ]
+            },
+            {
+              "label": "车库",
+              "boundsPx": [
+                951,
+                896,
+                1007,
+                952
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "1f9ab344e3fdafb2a9209711324e1953b587b6ea23d801b08c0da1cfe1f45bfd",
+          "pointCount": 5,
+          "spawnPoints": []
+        },
+        {
+          "id": "B1",
+          "nameZh": "地下室",
+          "nameEn": "B1",
+          "image": "Assets/Atlas/base/6_tanglewood_drive/B1.png",
+          "baseImageId": "6_tanglewood_drive_B1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "地下室",
+              "boundsPx": [
+                281,
+                130,
+                919,
+                1093
+              ]
+            },
+            {
+              "label": "地下室南侧",
+              "boundsPx": [
+                613,
+                745,
+                669,
+                801
+              ]
+            },
+            {
+              "label": "地下室南侧",
+              "boundsPx": [
+                500,
+                884,
+                556,
+                940
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "85440975e99395b29d49c6dc23a9bd3538bef2a898d6df501b17f211270ad53a",
+          "pointCount": 2,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": true,
+      "reworkStatus": "已于 v0.16.0.0（2026-03-03）重制；本库采用重制后位置",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/6-tanglewood-drive/",
+        "https://www.destructoid.com/all-phasmophobia-6-tanglewood-drive-rework-cursed-possession-locations/",
+        "https://www.xiaoheihe.cn/app/bbs/link/176533586",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/newtanglewumap.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "重制后 7 个刷新点位置已按 v0.16 后 Wattle Wiki 页面记录；旧版位置未沿用。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 2,
+      "mergeVariant": "重制 0.16",
+      "atlasVariant": "重制 0.16",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "42_edgefield_road",
+      "nameZh": "埃奇菲尔德路42号",
+      "nameEn": "42 Edgefield Road",
+      "aliases": [
+        "42 Edgefield Road",
+        "42号房",
+        "Edgefield",
+        "埃奇菲尔德42号"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/42_edgefield_road/F1.png",
+          "baseImageId": "42_edgefield_road_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                697,
+                122,
+                979,
+                596
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                90,
+                257,
+                506,
+                596
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                90,
+                122,
+                280,
+                312
+              ]
+            },
+            {
+              "label": "车库",
+              "boundsPx": [
+                709,
+                596,
+                1110,
+                1015
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                548,
+                122,
+                697,
+                312
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                90,
+                596,
+                506,
+                1014
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                506,
+                312,
+                709,
+                919
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                233,
+                391,
+                289,
+                447
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                94,
+                820,
+                150,
+                876
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "e4eac230a19848b454d54cd8e766d272af0879436d6efced0737f1a1565a4f2b",
+          "pointCount": 2,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/42_edgefield_road/F2.png",
+          "baseImageId": "42_edgefield_road_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "太空卧室",
+              "boundsPx": [
+                80,
+                147,
+                394,
+                436
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                696,
+                626,
+                1120,
+                1053
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                394,
+                312,
+                696,
+                1053
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                394,
+                147,
+                696,
+                312
+              ]
+            },
+            {
+              "label": "办公室",
+              "boundsPx": [
+                696,
+                422,
+                983,
+                626
+              ]
+            },
+            {
+              "label": "玩家卧室",
+              "boundsPx": [
+                80,
+                736,
+                483,
+                1053
+              ]
+            },
+            {
+              "label": "婴儿房",
+              "boundsPx": [
+                696,
+                147,
+                983,
+                422
+              ]
+            },
+            {
+              "label": "粉色卧室",
+              "boundsPx": [
+                80,
+                436,
+                394,
+                736
+              ]
+            },
+            {
+              "label": "粉色卧室",
+              "boundsPx": [
+                112,
+                440,
+                168,
+                496
+              ]
+            },
+            {
+              "label": "办公室",
+              "boundsPx": [
+                852,
+                555,
+                908,
+                611
+              ]
+            },
+            {
+              "label": "婴儿房",
+              "boundsPx": [
+                885,
+                363,
+                941,
+                419
+              ]
+            },
+            {
+              "label": "玩家卧室",
+              "boundsPx": [
+                109,
+                862,
+                165,
+                918
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "01a2e642b7e3001b2f39d2123c548e8776a266723cc1054f6c47d8bcee5434ad",
+          "pointCount": 4,
+          "spawnPoints": []
+        },
+        {
+          "id": "B1",
+          "nameZh": "地下室",
+          "nameEn": "B1",
+          "image": "Assets/Atlas/base/42_edgefield_road/B1.png",
+          "baseImageId": "42_edgefield_road_B1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "锁门办公室",
+              "boundsPx": [
+                153,
+                714,
+                533,
+                1058
+              ]
+            },
+            {
+              "label": "地下室",
+              "boundsPx": [
+                153,
+                111,
+                1046,
+                1058
+              ]
+            },
+            {
+              "label": "锁门房",
+              "boundsPx": [
+                297,
+                872,
+                353,
+                928
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "0f2f384f6fa11034180cf6c4bf2d8ca58ed1d7555bc10803a70205d92c0dc435",
+          "pointCount": 1,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": true,
+      "reworkStatus": "已于 v0.21.0.0（2026-12-08）重制外观与互动，布局沿用重制前房间关系；旧攻略位置未直接沿用",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/42-edgefield-road/",
+        "https://www.destructoid.com/all-phasmophobia-42-edgefield-road-rework-cursed-possession-locations/",
+        "https://www.xiaoheihe.cn/app/bbs/link/199053082"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "v0.21.0.0 于 2026-12-08 重制；Wattle Wiki 42 Edgefield Road 页面与 2025/2026 攻略均给出相同房间名集合；具体新模型/家具位置仍建议以实机底图复核。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "重制 0.21，旧图禁用",
+      "atlasVariant": "重制 0.21，旧图禁用",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "10_ridgeview_court",
+      "nameZh": "里奇维尤阁10号",
+      "nameEn": "10 Ridgeview Court",
+      "aliases": [
+        "10 Ridgeview Court",
+        "10号房",
+        "Ridgeview",
+        "里奇维尤10号"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/10_ridgeview_court/F1.png",
+          "baseImageId": "10_ridgeview_court_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "车库",
+              "boundsPx": [
+                60,
+                130,
+                354,
+                699
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                205,
+                616,
+                349,
+                699
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                60,
+                699,
+                349,
+                920
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                234,
+                770,
+                358,
+                850
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                340,
+                628,
+                554,
+                913
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                340,
+                913,
+                562,
+                1060
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                554,
+                628,
+                690,
+                921
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                690,
+                628,
+                1000,
+                921
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                915,
+                549,
+                1140,
+                1070
+              ]
+            },
+            {
+              "label": "餐厅旁楼梯口",
+              "boundsPx": [
+                344,
+                641,
+                400,
+                697
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                302,
+                788,
+                358,
+                844
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                644,
+                855,
+                700,
+                911
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                173,
+                772,
+                229,
+                828
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "8da8861e9b5f771de6555f6ba869337b8b97292b2965ea9c5397dfda76a1006d",
+          "pointCount": 4,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/10_ridgeview_court/F2.png",
+          "baseImageId": "10_ridgeview_court_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "浴室",
+              "boundsPx": [
+                72,
+                262,
+                269,
+                556
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                269,
+                184,
+                930,
+                890
+              ]
+            },
+            {
+              "label": "男孩房",
+              "boundsPx": [
+                375,
+                184,
+                576,
+                562
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                930,
+                647,
+                1128,
+                850
+              ]
+            },
+            {
+              "label": "女孩房",
+              "boundsPx": [
+                269,
+                846,
+                556,
+                1016
+              ]
+            },
+            {
+              "label": "少年房",
+              "boundsPx": [
+                644,
+                846,
+                930,
+                1016
+              ]
+            },
+            {
+              "label": "女孩卧室",
+              "boundsPx": [
+                363,
+                850,
+                419,
+                906
+              ]
+            },
+            {
+              "label": "男孩卧室",
+              "boundsPx": [
+                504,
+                399,
+                560,
+                455
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "eca8347ffb1ec395c730194f76f08d88c58d8792438f5128f947b83ff34df29e",
+          "pointCount": 2,
+          "spawnPoints": []
+        },
+        {
+          "id": "B1",
+          "nameZh": "地下室",
+          "nameEn": "B1",
+          "image": "Assets/Atlas/base/10_ridgeview_court/B1.png",
+          "baseImageId": "10_ridgeview_court_B1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "地下室",
+              "boundsPx": [
+                206,
+                83,
+                994,
+                1117
+              ]
+            },
+            {
+              "label": "楼梯前",
+              "boundsPx": [
+                750,
+                555,
+                806,
+                611
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "0429f7f2713102492c75f5e6d9f41f88349df133ff270f6397291fe2be784c83",
+          "pointCount": 1,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "未重制（当前版本沿用既有布局）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/10-ridgeview-court/",
+        "https://www.phasmopedia.com/en/maps/10-ridgeview-court/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/10hao.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "房间中英文名按 Wattle Wiki 页面使用；房间位置为公开布局摘要，具体墙体以实机为准。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "标准",
+      "atlasVariant": "标准",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "13_willow_street",
+      "nameZh": "柳树街13号",
+      "nameEn": "13 Willow Street",
+      "aliases": [
+        "13 Willow Street",
+        "13号房",
+        "Willow"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/13_willow_street/F1.png",
+          "baseImageId": "13_willow_street_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "主卧",
+              "boundsPx": [
+                350,
+                60,
+                584,
+                367
+              ]
+            },
+            {
+              "label": "画室",
+              "boundsPx": [
+                804,
+                60,
+                1031,
+                367
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                584,
+                234,
+                804,
+                367
+              ]
+            },
+            {
+              "label": "楼梯",
+              "boundsPx": [
+                407,
+                367,
+                584,
+                557
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                584,
+                367,
+                744,
+                557
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                744,
+                367,
+                852,
+                557
+              ]
+            },
+            {
+              "label": "健身房",
+              "boundsPx": [
+                169,
+                633,
+                505,
+                1091
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                505,
+                557,
+                852,
+                817
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                505,
+                817,
+                852,
+                1091
+              ]
+            },
+            {
+              "label": "入口",
+              "boundsPx": [
+                616,
+                1091,
+                700,
+                1140
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "3c91898ae3b8808777148939f0635d7dc670e49b58f3125f3f32df859d30c47c",
+          "pointCount": 5,
+          "spawnPoints": []
+        },
+        {
+          "id": "B1",
+          "nameZh": "地下室",
+          "nameEn": "B1",
+          "image": "Assets/Atlas/base/13_willow_street/B1.png",
+          "baseImageId": "13_willow_street_B1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "起居区",
+              "boundsPx": [
+                156,
+                60,
+                348,
+                526
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                348,
+                60,
+                1044,
+                285
+              ]
+            },
+            {
+              "label": "楼梯",
+              "boundsPx": [
+                392,
+                285,
+                688,
+                493
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                688,
+                285,
+                1044,
+                493
+              ]
+            },
+            {
+              "label": "地下起居区",
+              "boundsPx": [
+                156,
+                526,
+                556,
+                1140
+              ]
+            },
+            {
+              "label": "酒吧",
+              "boundsPx": [
+                589,
+                493,
+                1044,
+                1140
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "0c7a808fe6dfb98ed93614971b90603942bcd30e6544f3ff3f2b221f096f3410",
+          "pointCount": 2,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": true,
+      "reworkStatus": "已于 v0.18.0.0（2026-07-21）重制；旧攻略刷新位置已弃用，采用重制后位置",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/13-willow-street/",
+        "https://www.destructoid.com/all-phasmophobia-13-willow-street-rework-cursed-possession-locations/",
+        "https://www.xiaoheihe.cn/app/bbs/link/186368439",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/Rooms_Willow.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "重制后房间名与旧版不同（出现 Master Bedroom、Studio、Gym、Basement Bar 等）；位置按重制后 Wattle Wiki 页面记录。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 2,
+      "mergeVariant": "重制 0.18",
+      "atlasVariant": "重制 0.18",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "grafton_farmhouse",
+      "nameZh": "格拉夫顿农舍",
+      "nameEn": "Grafton Farmhouse",
+      "aliases": [
+        "Grafton Farmhouse",
+        "格拉夫顿农场",
+        "Grafton",
+        "小木屋"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/grafton_farmhouse/F1.png",
+          "baseImageId": "grafton_farmhouse_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                61,
+                98,
+                460,
+                295
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                61,
+                295,
+                460,
+                649
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                460,
+                98,
+                955,
+                649
+              ]
+            },
+            {
+              "label": "图书室",
+              "boundsPx": [
+                794,
+                98,
+                1139,
+                478
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                955,
+                478,
+                1139,
+                649
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                61,
+                649,
+                460,
+                1102
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                460,
+                649,
+                701,
+                1008
+              ]
+            },
+            {
+              "label": "工作间",
+              "boundsPx": [
+                701,
+                649,
+                1139,
+                1008
+              ]
+            },
+            {
+              "label": "图书室",
+              "boundsPx": [
+                798,
+                234,
+                854,
+                290
+              ]
+            },
+            {
+              "label": "工作间",
+              "boundsPx": [
+                757,
+                785,
+                813,
+                841
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                461,
+                325,
+                517,
+                381
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "b00b1c46f90305571a27094b42e1e51bd993a3951d17794373e298f4f84c2e06",
+          "pointCount": 3,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/grafton_farmhouse/F2.png",
+          "baseImageId": "grafton_farmhouse_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "主卫",
+              "boundsPx": [
+                521,
+                97,
+                752,
+                542
+              ]
+            },
+            {
+              "label": "双床房",
+              "boundsPx": [
+                752,
+                223,
+                1138,
+                542
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                62,
+                542,
+                371,
+                1103
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                371,
+                542,
+                946,
+                1009
+              ]
+            },
+            {
+              "label": "儿童房",
+              "boundsPx": [
+                795,
+                702,
+                1138,
+                1009
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                75,
+                594,
+                131,
+                650
+              ]
+            },
+            {
+              "label": "双床卧室",
+              "boundsPx": [
+                768,
+                281,
+                824,
+                337
+              ]
+            },
+            {
+              "label": "儿童卧室",
+              "boundsPx": [
+                1017,
+                893,
+                1073,
+                949
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "f86dd09f59a40eee1a088ce6017908a00da65a008d095f14c656f8d7e4b63aad",
+          "pointCount": 3,
+          "spawnPoints": []
+        },
+        {
+          "id": "A",
+          "nameZh": "阁楼",
+          "nameEn": "A",
+          "image": "Assets/Atlas/base/grafton_farmhouse/A.png",
+          "baseImageId": "grafton_farmhouse_A",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "阁楼",
+              "boundsPx": [
+                255,
+                233,
+                1086,
+                859
+              ]
+            },
+            {
+              "label": "阁楼西侧",
+              "boundsPx": [
+                371,
+                608,
+                427,
+                664
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "dde9223c23f54b48dac8f09dc62e6e78bca1934c91a3678fcf72d7034d12cbc9",
+          "pointCount": 1,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": true,
+      "reworkStatus": "原记录为“当前版本未重制（沿用既有农舍布局）”；增量资料标注为“重制”，已按重制地图处理（2026-12-17 合并）；旧坐标（如有）需重新校准",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/grafton-farmhouse/",
+        "https://www.destructoid.com/all-phasmophobia-grafton-farmhouse-rework-cursed-possession-locations/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/Rooms_Grafton.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "1F 图书室/书房位置按 Davolta 2026-12 攻略“图书室和书房在一楼”；Wattle 的楼层房间计数与该攻略的房间归类略有差异，故标记部分核实。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "重制",
+      "atlasVariant": "重制",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "bleasdale_farmhouse",
+      "nameZh": "布莱斯代尔农舍",
+      "nameEn": "Bleasdale Farmhouse",
+      "aliases": [
+        "Bleasdale Farmhouse",
+        "布莱斯代尔农场",
+        "Bleasdale",
+        "大木屋"
+      ],
+      "size": "Medium",
+      "sizeZh": "中型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/bleasdale_farmhouse/F1.png",
+          "baseImageId": "bleasdale_farmhouse_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "花园",
+              "boundsPx": [
+                57,
+                116,
+                832,
+                489
+              ]
+            },
+            {
+              "label": "后廊",
+              "boundsPx": [
+                811,
+                116,
+                1143,
+                338
+              ]
+            },
+            {
+              "label": "侧门",
+              "boundsPx": [
+                208,
+                489,
+                521,
+                803
+              ]
+            },
+            {
+              "label": "卫生间",
+              "boundsPx": [
+                208,
+                643,
+                369,
+                803
+              ]
+            },
+            {
+              "label": "侧道",
+              "boundsPx": [
+                57,
+                489,
+                208,
+                1017
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                208,
+                803,
+                521,
+                1021
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                521,
+                338,
+                832,
+                633
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                521,
+                633,
+                832,
+                765
+              ]
+            },
+            {
+              "label": "茶室",
+              "boundsPx": [
+                521,
+                765,
+                832,
+                1021
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                832,
+                338,
+                1143,
+                765
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                832,
+                765,
+                1143,
+                1021
+              ]
+            },
+            {
+              "label": "茶室",
+              "boundsPx": [
+                646,
+                762,
+                702,
+                818
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                1024,
+                445,
+                1080,
+                501
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                247,
+                926,
+                303,
+                982
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "221c679a5cd943f3a6fee5783e51322e8a8d176ecb15def4dba95add13915e63",
+          "pointCount": 3,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/bleasdale_farmhouse/F2.png",
+          "baseImageId": "bleasdale_farmhouse_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "书房",
+              "boundsPx": [
+                62,
+                387,
+                422,
+                744
+              ]
+            },
+            {
+              "label": "阁楼过道",
+              "boundsPx": [
+                62,
+                681,
+                422,
+                821
+              ]
+            },
+            {
+              "label": "主卫",
+              "boundsPx": [
+                62,
+                821,
+                422,
+                994
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                422,
+                206,
+                933,
+                593
+              ]
+            },
+            {
+              "label": "套间浴室",
+              "boundsPx": [
+                933,
+                206,
+                1138,
+                407
+              ]
+            },
+            {
+              "label": "衣帽间",
+              "boundsPx": [
+                933,
+                407,
+                1138,
+                593
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                422,
+                593,
+                1138,
+                994
+              ]
+            },
+            {
+              "label": "战利品室",
+              "boundsPx": [
+                552,
+                724,
+                786,
+                994
+              ]
+            },
+            {
+              "label": "战利品室",
+              "boundsPx": [
+                694,
+                897,
+                750,
+                953
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                524,
+                341,
+                580,
+                397
+              ]
+            },
+            {
+              "label": "书房",
+              "boundsPx": [
+                65,
+                460,
+                121,
+                516
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "aff23c32f3a4264769fa5b149153977910f67e2c061e1f573571091c2e4a23de",
+          "pointCount": 3,
+          "spawnPoints": []
+        },
+        {
+          "id": "A",
+          "nameZh": "阁楼",
+          "nameEn": "A",
+          "image": "Assets/Atlas/base/bleasdale_farmhouse/A.png",
+          "baseImageId": "bleasdale_farmhouse_A",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "阁楼",
+              "boundsPx": [
+                88,
+                340,
+                691,
+                755
+              ]
+            },
+            {
+              "label": "卧室",
+              "boundsPx": [
+                691,
+                340,
+                944,
+                932
+              ]
+            },
+            {
+              "label": "卧室隔间",
+              "boundsPx": [
+                768,
+                760,
+                824,
+                816
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "8d054756fe84860f24f3c158d0d8c48ef1406f948cd2914ea11ded79e5a6a32c",
+          "pointCount": 1,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": true,
+      "reworkStatus": "已于 v0.12.0.1（2025-03-10）重制；当前版本沿用重制后布局",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/bleasdale-farmhouse/",
+        "https://www.destructoid.com/all-cursed-item-locations-in-bleasdale-farmhouse-in-phasmophobia-rework-update/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/3ceng.png"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "重制后刷新点已改；位置同时经 Wattle Wiki、Destructoid（2025-03-10 重制攻略）与 Dot Esports 核对。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "重制",
+      "atlasVariant": "重制",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "brownstone_high_school",
+      "nameZh": "褐石高中",
+      "nameEn": "Brownstone High School",
+      "aliases": [
+        "Brownstone High School",
+        "Brownstone",
+        "学校",
+        "褐石中学"
+      ],
+      "size": "Large",
+      "sizeZh": "大型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·门厅放大",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/brownstone_high_school/F1.png",
+          "baseImageId": "brownstone_high_school_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "男更衣室",
+              "boundsPx": [
+                119,
+                25,
+                146,
+                94
+              ]
+            },
+            {
+              "label": "体育馆",
+              "boundsPx": [
+                146,
+                25,
+                1060,
+                94
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                1060,
+                25,
+                1081,
+                94
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                119,
+                94,
+                1081,
+                276
+              ]
+            },
+            {
+              "label": "1教室",
+              "boundsPx": [
+                119,
+                276,
+                324,
+                656
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                317,
+                276,
+                897,
+                1022
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                889,
+                276,
+                1081,
+                656
+              ]
+            },
+            {
+              "label": "右柱后",
+              "boundsPx": [
+                713,
+                373,
+                769,
+                429
+              ]
+            },
+            {
+              "label": "右椅",
+              "boundsPx": [
+                808,
+                627,
+                864,
+                683
+              ]
+            },
+            {
+              "label": "左柱后",
+              "boundsPx": [
+                457,
+                386,
+                513,
+                442
+              ]
+            },
+            {
+              "label": "门厅尽头",
+              "boundsPx": [
+                578,
+                230,
+                634,
+                286
+              ]
+            },
+            {
+              "label": "左椅",
+              "boundsPx": [
+                351,
+                572,
+                407,
+                628
+              ]
+            },
+            {
+              "label": "后墙长椅",
+              "boundsPx": [
+                595,
+                107,
+                651,
+                163
+              ]
+            },
+            {
+              "label": "箱子",
+              "boundsPx": [
+                713,
+                497,
+                769,
+                553
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "b95f35cbb6c38a1b141d9654400c12839b5a3dcf1f712bd3d5445ffeea2f209d",
+          "pointCount": 7,
+          "spawnPoints": []
+        },
+        {
+          "id": "L1",
+          "nameZh": "一楼·总览",
+          "nameEn": "L1",
+          "image": "Assets/Atlas/base/brownstone_high_school/L1.png",
+          "baseImageId": "brownstone_high_school_L1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "17教室",
+              "boundsPx": [
+                36,
+                224,
+                144,
+                334
+              ]
+            },
+            {
+              "label": "16教室",
+              "boundsPx": [
+                36,
+                334,
+                144,
+                441
+              ]
+            },
+            {
+              "label": "15教室",
+              "boundsPx": [
+                36,
+                441,
+                144,
+                546
+              ]
+            },
+            {
+              "label": "14教室",
+              "boundsPx": [
+                36,
+                546,
+                144,
+                652
+              ]
+            },
+            {
+              "label": "13教室",
+              "boundsPx": [
+                36,
+                652,
+                144,
+                760
+              ]
+            },
+            {
+              "label": "12教室",
+              "boundsPx": [
+                36,
+                760,
+                144,
+                871
+              ]
+            },
+            {
+              "label": "左走廊",
+              "boundsPx": [
+                144,
+                224,
+                465,
+                871
+              ]
+            },
+            {
+              "label": "科学二室",
+              "boundsPx": [
+                203,
+                224,
+                521,
+                331
+              ]
+            },
+            {
+              "label": "19教室",
+              "boundsPx": [
+                197,
+                387,
+                305,
+                495
+              ]
+            },
+            {
+              "label": "男教工厕",
+              "boundsPx": [
+                197,
+                495,
+                305,
+                546
+              ]
+            },
+            {
+              "label": "男厕",
+              "boundsPx": [
+                197,
+                546,
+                305,
+                602
+              ]
+            },
+            {
+              "label": "女更衣室",
+              "boundsPx": [
+                305,
+                387,
+                465,
+                548
+              ]
+            },
+            {
+              "label": "男更衣室",
+              "boundsPx": [
+                305,
+                548,
+                465,
+                707
+              ]
+            },
+            {
+              "label": "体育馆",
+              "boundsPx": [
+                465,
+                224,
+                732,
+                707
+              ]
+            },
+            {
+              "label": "科学一室",
+              "boundsPx": [
+                679,
+                224,
+                999,
+                331
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                732,
+                387,
+                889,
+                707
+              ]
+            },
+            {
+              "label": "18教室",
+              "boundsPx": [
+                889,
+                387,
+                995,
+                495
+              ]
+            },
+            {
+              "label": "女教工厕",
+              "boundsPx": [
+                889,
+                495,
+                995,
+                544
+              ]
+            },
+            {
+              "label": "女厕",
+              "boundsPx": [
+                889,
+                544,
+                995,
+                602
+              ]
+            },
+            {
+              "label": "右走廊",
+              "boundsPx": [
+                732,
+                224,
+                1055,
+                871
+              ]
+            },
+            {
+              "label": "11教室",
+              "boundsPx": [
+                1055,
+                224,
+                1164,
+                337
+              ]
+            },
+            {
+              "label": "10教室",
+              "boundsPx": [
+                1055,
+                337,
+                1164,
+                443
+              ]
+            },
+            {
+              "label": "9教室",
+              "boundsPx": [
+                1055,
+                443,
+                1164,
+                550
+              ]
+            },
+            {
+              "label": "8教室",
+              "boundsPx": [
+                1055,
+                550,
+                1164,
+                655
+              ]
+            },
+            {
+              "label": "7教室",
+              "boundsPx": [
+                1055,
+                655,
+                1164,
+                762
+              ]
+            },
+            {
+              "label": "6教室",
+              "boundsPx": [
+                1055,
+                762,
+                1164,
+                871
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                144,
+                602,
+                1055,
+                761
+              ]
+            },
+            {
+              "label": "3教室",
+              "boundsPx": [
+                197,
+                761,
+                305,
+                871
+              ]
+            },
+            {
+              "label": "2教室",
+              "boundsPx": [
+                305,
+                761,
+                409,
+                871
+              ]
+            },
+            {
+              "label": "1教室",
+              "boundsPx": [
+                409,
+                761,
+                517,
+                871
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                515,
+                761,
+                684,
+                978
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                682,
+                761,
+                789,
+                871
+              ]
+            },
+            {
+              "label": "4教室",
+              "boundsPx": [
+                789,
+                761,
+                895,
+                871
+              ]
+            },
+            {
+              "label": "5教室",
+              "boundsPx": [
+                895,
+                761,
+                1002,
+                871
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "59afec2a635b846de8e0ab297b5ffda4a7b8596a21009b4c5538143e4dc1f3ea",
+          "pointCount": 0,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/brownstone_high_school/F2.png",
+          "baseImageId": "brownstone_high_school_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "37教室",
+              "boundsPx": [
+                36,
+                222,
+                143,
+                333
+              ]
+            },
+            {
+              "label": "36教室",
+              "boundsPx": [
+                36,
+                333,
+                143,
+                441
+              ]
+            },
+            {
+              "label": "35教室",
+              "boundsPx": [
+                36,
+                441,
+                143,
+                547
+              ]
+            },
+            {
+              "label": "34教室",
+              "boundsPx": [
+                36,
+                547,
+                143,
+                652
+              ]
+            },
+            {
+              "label": "33教室",
+              "boundsPx": [
+                36,
+                652,
+                143,
+                759
+              ]
+            },
+            {
+              "label": "32教室",
+              "boundsPx": [
+                36,
+                759,
+                143,
+                871
+              ]
+            },
+            {
+              "label": "左走廊",
+              "boundsPx": [
+                143,
+                222,
+                304,
+                871
+              ]
+            },
+            {
+              "label": "科学四室",
+              "boundsPx": [
+                202,
+                222,
+                521,
+                330
+              ]
+            },
+            {
+              "label": "储物一室",
+              "boundsPx": [
+                198,
+                387,
+                304,
+                494
+              ]
+            },
+            {
+              "label": "男教工厕",
+              "boundsPx": [
+                198,
+                494,
+                304,
+                545
+              ]
+            },
+            {
+              "label": "男厕",
+              "boundsPx": [
+                198,
+                545,
+                304,
+                602
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                143,
+                330,
+                1055,
+                760
+              ]
+            },
+            {
+              "label": "科学三室",
+              "boundsPx": [
+                678,
+                222,
+                999,
+                330
+              ]
+            },
+            {
+              "label": "储物二室",
+              "boundsPx": [
+                889,
+                387,
+                995,
+                494
+              ]
+            },
+            {
+              "label": "女教工厕",
+              "boundsPx": [
+                889,
+                494,
+                995,
+                544
+              ]
+            },
+            {
+              "label": "女厕",
+              "boundsPx": [
+                889,
+                544,
+                995,
+                601
+              ]
+            },
+            {
+              "label": "右走廊",
+              "boundsPx": [
+                889,
+                222,
+                1055,
+                871
+              ]
+            },
+            {
+              "label": "31教室",
+              "boundsPx": [
+                1055,
+                222,
+                1164,
+                335
+              ]
+            },
+            {
+              "label": "30教室",
+              "boundsPx": [
+                1055,
+                335,
+                1164,
+                442
+              ]
+            },
+            {
+              "label": "29教室",
+              "boundsPx": [
+                1055,
+                442,
+                1164,
+                549
+              ]
+            },
+            {
+              "label": "28教室",
+              "boundsPx": [
+                1055,
+                549,
+                1164,
+                654
+              ]
+            },
+            {
+              "label": "27教室",
+              "boundsPx": [
+                1055,
+                654,
+                1164,
+                760
+              ]
+            },
+            {
+              "label": "26教室",
+              "boundsPx": [
+                1055,
+                760,
+                1164,
+                871
+              ]
+            },
+            {
+              "label": "22教室",
+              "boundsPx": [
+                195,
+                760,
+                304,
+                871
+              ]
+            },
+            {
+              "label": "21教室",
+              "boundsPx": [
+                304,
+                760,
+                409,
+                871
+              ]
+            },
+            {
+              "label": "20教室",
+              "boundsPx": [
+                409,
+                760,
+                518,
+                871
+              ]
+            },
+            {
+              "label": "阶梯教室",
+              "boundsPx": [
+                515,
+                760,
+                684,
+                978
+              ]
+            },
+            {
+              "label": "23教室",
+              "boundsPx": [
+                682,
+                760,
+                788,
+                871
+              ]
+            },
+            {
+              "label": "24教室",
+              "boundsPx": [
+                788,
+                760,
+                895,
+                871
+              ]
+            },
+            {
+              "label": "25教室",
+              "boundsPx": [
+                895,
+                760,
+                1002,
+                871
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ff2df4c7d5367a44eda99139c14b1a8c211465bb64506bc532c2e9497df343e2",
+          "pointCount": 0,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "当前版本未重制（沿用既有学校布局）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/brownstone-high-school/",
+        "https://www.phasmopedia.com/en/maps/brownstone-high-school/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/high%20school.webp",
+        "https://phasmophobia.wattle.wiki/wiki/Brownstone_High_School"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "大厅诅咒物品位置来自 Wattle Wiki 常规模式；房间为公开布局摘要，完整教室编号与位置见游戏底图（尚未提供）。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "完整校区，禁止套用受限版",
+      "atlasVariant": "完整校区，禁止套用受限版",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "brownstone_high_school_restricted",
+      "nameZh": "褐石高中（限制区域）",
+      "nameEn": "Brownstone High School Restricted",
+      "aliases": [
+        "Brownstone Restricted",
+        "学校受限版",
+        "Brownstone High School - Restricted",
+        "Brownstone High School (Restricted)",
+        "褐石高中 · 受限",
+        "褐石中学（限制区域）"
+      ],
+      "size": "Medium",
+      "sizeZh": "中型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·正门门厅",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/brownstone_high_school_restricted/F1.png",
+          "baseImageId": "brownstone_high_school_restricted_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "男更衣室",
+              "boundsPx": [
+                119,
+                25,
+                146,
+                94
+              ]
+            },
+            {
+              "label": "体育馆",
+              "boundsPx": [
+                146,
+                25,
+                1060,
+                94
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                1060,
+                25,
+                1081,
+                94
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                119,
+                94,
+                1081,
+                276
+              ]
+            },
+            {
+              "label": "1教室",
+              "boundsPx": [
+                119,
+                276,
+                324,
+                656
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                317,
+                276,
+                897,
+                1022
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                889,
+                276,
+                1081,
+                656
+              ]
+            },
+            {
+              "label": "右柱后",
+              "boundsPx": [
+                713,
+                373,
+                769,
+                429
+              ]
+            },
+            {
+              "label": "右椅",
+              "boundsPx": [
+                808,
+                627,
+                864,
+                683
+              ]
+            },
+            {
+              "label": "左柱后",
+              "boundsPx": [
+                457,
+                386,
+                513,
+                442
+              ]
+            },
+            {
+              "label": "门厅尽头",
+              "boundsPx": [
+                578,
+                230,
+                634,
+                286
+              ]
+            },
+            {
+              "label": "左椅",
+              "boundsPx": [
+                351,
+                572,
+                407,
+                628
+              ]
+            },
+            {
+              "label": "后墙长椅",
+              "boundsPx": [
+                595,
+                107,
+                651,
+                163
+              ]
+            },
+            {
+              "label": "箱子",
+              "boundsPx": [
+                713,
+                497,
+                769,
+                553
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "b95f35cbb6c38a1b141d9654400c12839b5a3dcf1f712bd3d5445ffeea2f209d",
+          "pointCount": 7,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "限制区域变体（随游戏本体更新，无独立重制记录）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/brownstone-high-school/",
+        "https://www.destructoid.com/all-phasmophobia-brownstone-high-school-restricted-cursed-possession-locations/",
+        "https://phasmophobia.wattle.wiki/wiki/High_School",
+        "https://phasmophobia.wattle.wiki/wiki/Brownstone_High_School"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "诅咒物品位置区分一楼/二楼限制变体；Wattle 页面 tabber 只给出二楼左右两个变体图注，一楼限制变体按页面文字“Foyer where Cursed Possessions spawn”记录。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。 Atlas 提供 lobby（正门开放·门厅）、left（左侧入口·上二楼）、right（右侧入口·上二楼）三套方案，需手动切换。",
+      "floorCount": 5,
+      "atlasVariant": "受限版",
+      "atlasNotes": "正门能进时选择门厅。正门封闭时依可进入的侧门切换左楼梯或右楼梯。",
+      "parentKey": "brownstone_high_school",
+      "atlasRestricted": true,
+      "layoutId": "lobby",
+      "layoutLabel": "正门开放",
+      "requiresLayoutChoice": true,
+      "alternateLayouts": [
+        {
+          "layoutId": "left",
+          "layoutLabel": "左侧楼梯",
+          "floors": [
+            {
+              "id": "F1",
+              "nameZh": "一楼·左楼梯",
+              "nameEn": "F1",
+              "image": "Assets/Atlas/base/school_21/F1.png",
+              "baseImageId": "brownstone_high_school_restricted_left_F1",
+              "imageStatus": "available",
+              "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+              "stairsZh": "",
+              "entranceZh": "",
+              "rooms": [],
+              "zones": [
+                {
+                  "label": "14教室",
+                  "boundsPx": [
+                    240,
+                    0,
+                    394,
+                    55
+                  ]
+                },
+                {
+                  "label": "13教室",
+                  "boundsPx": [
+                    240,
+                    55,
+                    394,
+                    329
+                  ]
+                },
+                {
+                  "label": "12教室",
+                  "boundsPx": [
+                    240,
+                    329,
+                    394,
+                    616
+                  ]
+                },
+                {
+                  "label": "左走廊",
+                  "boundsPx": [
+                    394,
+                    0,
+                    530,
+                    616
+                  ]
+                },
+                {
+                  "label": "男更衣室",
+                  "boundsPx": [
+                    807,
+                    0,
+                    960,
+                    196
+                  ]
+                },
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    394,
+                    0,
+                    960,
+                    332
+                  ]
+                },
+                {
+                  "label": "3教室",
+                  "boundsPx": [
+                    530,
+                    332,
+                    807,
+                    616
+                  ]
+                },
+                {
+                  "label": "2教室",
+                  "boundsPx": [
+                    807,
+                    332,
+                    960,
+                    616
+                  ]
+                },
+                {
+                  "label": "椅旁",
+                  "boundsPx": [
+                    1028,
+                    992,
+                    1084,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    880,
+                    937,
+                    936,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅下",
+                  "boundsPx": [
+                    432,
+                    992,
+                    488,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    735,
+                    937,
+                    791,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅中",
+                  "boundsPx": [
+                    572,
+                    937,
+                    628,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅左",
+                  "boundsPx": [
+                    262,
+                    937,
+                    318,
+                    993
+                  ]
+                }
+              ],
+              "width": 1200,
+              "height": 1200,
+              "sha256": "afd74b6d83ba056ab67313ce07a1fc8249fe60eb9bcbe77000a2473029c9a6b6",
+              "pointCount": 6,
+              "spawnPoints": []
+            },
+            {
+              "id": "F2",
+              "nameZh": "二楼·左翼",
+              "nameEn": "F2",
+              "image": "Assets/Atlas/base/school_21/F2.png",
+              "baseImageId": "brownstone_high_school_restricted_left_F2",
+              "imageStatus": "available",
+              "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+              "stairsZh": "",
+              "entranceZh": "",
+              "rooms": [],
+              "zones": [
+                {
+                  "label": "34教室",
+                  "boundsPx": [
+                    25,
+                    51,
+                    109,
+                    342
+                  ]
+                },
+                {
+                  "label": "33教室",
+                  "boundsPx": [
+                    25,
+                    342,
+                    109,
+                    740
+                  ]
+                },
+                {
+                  "label": "32教室",
+                  "boundsPx": [
+                    25,
+                    740,
+                    109,
+                    1149
+                  ]
+                },
+                {
+                  "label": "左走廊",
+                  "boundsPx": [
+                    109,
+                    51,
+                    706,
+                    1149
+                  ]
+                },
+                {
+                  "label": "男厕",
+                  "boundsPx": [
+                    313,
+                    51,
+                    706,
+                    155
+                  ]
+                },
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    109,
+                    51,
+                    1175,
+                    745
+                  ]
+                },
+                {
+                  "label": "22教室",
+                  "boundsPx": [
+                    304,
+                    745,
+                    707,
+                    1149
+                  ]
+                },
+                {
+                  "label": "21教室",
+                  "boundsPx": [
+                    707,
+                    745,
+                    1098,
+                    1149
+                  ]
+                },
+                {
+                  "label": "20教室",
+                  "boundsPx": [
+                    1098,
+                    745,
+                    1175,
+                    1149
+                  ]
+                },
+                {
+                  "label": "二楼主走廊",
+                  "boundsPx": [
+                    974,
+                    635,
+                    1030,
+                    691
+                  ]
+                }
+              ],
+              "width": 1200,
+              "height": 1200,
+              "sha256": "43efad8ead383f2fdbed1a69df6ff7874bc7db447aae08f9d148ae26df53311a",
+              "pointCount": 1,
+              "spawnPoints": []
+            }
+          ]
+        },
+        {
+          "layoutId": "right",
+          "layoutLabel": "右侧楼梯",
+          "floors": [
+            {
+              "id": "F1",
+              "nameZh": "一楼·右楼梯",
+              "nameEn": "F1",
+              "image": "Assets/Atlas/base/school_24/F1.png",
+              "baseImageId": "brownstone_high_school_restricted_right_F1",
+              "imageStatus": "available",
+              "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+              "stairsZh": "",
+              "entranceZh": "",
+              "rooms": [],
+              "zones": [
+                {
+                  "label": "食堂",
+                  "boundsPx": [
+                    240,
+                    0,
+                    533,
+                    196
+                  ]
+                },
+                {
+                  "label": "右走廊",
+                  "boundsPx": [
+                    806,
+                    0,
+                    959,
+                    616
+                  ]
+                },
+                {
+                  "label": "8教室",
+                  "boundsPx": [
+                    959,
+                    0,
+                    960,
+                    60
+                  ]
+                },
+                {
+                  "label": "7教室",
+                  "boundsPx": [
+                    959,
+                    60,
+                    960,
+                    335
+                  ]
+                },
+                {
+                  "label": "6教室",
+                  "boundsPx": [
+                    959,
+                    335,
+                    960,
+                    616
+                  ]
+                },
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    240,
+                    0,
+                    959,
+                    332
+                  ]
+                },
+                {
+                  "label": "图书馆",
+                  "boundsPx": [
+                    240,
+                    332,
+                    277,
+                    616
+                  ]
+                },
+                {
+                  "label": "4教室",
+                  "boundsPx": [
+                    277,
+                    332,
+                    550,
+                    616
+                  ]
+                },
+                {
+                  "label": "5教室",
+                  "boundsPx": [
+                    550,
+                    332,
+                    824,
+                    616
+                  ]
+                },
+                {
+                  "label": "椅旁",
+                  "boundsPx": [
+                    1028,
+                    992,
+                    1084,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    880,
+                    937,
+                    936,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅下",
+                  "boundsPx": [
+                    432,
+                    992,
+                    488,
+                    1048
+                  ]
+                },
+                {
+                  "label": "椅右",
+                  "boundsPx": [
+                    735,
+                    937,
+                    791,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅中",
+                  "boundsPx": [
+                    572,
+                    937,
+                    628,
+                    993
+                  ]
+                },
+                {
+                  "label": "椅左",
+                  "boundsPx": [
+                    262,
+                    937,
+                    318,
+                    993
+                  ]
+                }
+              ],
+              "width": 1200,
+              "height": 1200,
+              "sha256": "68071679d4ebdcb0fecad20a9126c9fb30e44f23e57049e73aec4530fe137fee",
+              "pointCount": 6,
+              "spawnPoints": []
+            },
+            {
+              "id": "F2",
+              "nameZh": "二楼·右翼",
+              "nameEn": "F2",
+              "image": "Assets/Atlas/base/school_24/F2.png",
+              "baseImageId": "brownstone_high_school_restricted_right_F2",
+              "imageStatus": "available",
+              "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+              "stairsZh": "",
+              "entranceZh": "",
+              "rooms": [],
+              "zones": [
+                {
+                  "label": "主走廊",
+                  "boundsPx": [
+                    25,
+                    51,
+                    1097,
+                    745
+                  ]
+                },
+                {
+                  "label": "女厕",
+                  "boundsPx": [
+                    480,
+                    51,
+                    874,
+                    152
+                  ]
+                },
+                {
+                  "label": "右走廊",
+                  "boundsPx": [
+                    480,
+                    51,
+                    1097,
+                    1149
+                  ]
+                },
+                {
+                  "label": "28教室",
+                  "boundsPx": [
+                    1097,
+                    51,
+                    1175,
+                    349
+                  ]
+                },
+                {
+                  "label": "27教室",
+                  "boundsPx": [
+                    1097,
+                    349,
+                    1175,
+                    745
+                  ]
+                },
+                {
+                  "label": "26教室",
+                  "boundsPx": [
+                    1097,
+                    745,
+                    1175,
+                    1149
+                  ]
+                },
+                {
+                  "label": "23教室",
+                  "boundsPx": [
+                    25,
+                    745,
+                    106,
+                    1149
+                  ]
+                },
+                {
+                  "label": "24教室",
+                  "boundsPx": [
+                    106,
+                    745,
+                    500,
+                    1149
+                  ]
+                },
+                {
+                  "label": "25教室",
+                  "boundsPx": [
+                    500,
+                    745,
+                    902,
+                    1149
+                  ]
+                },
+                {
+                  "label": "二楼主走廊",
+                  "boundsPx": [
+                    179,
+                    635,
+                    235,
+                    691
+                  ]
+                }
+              ],
+              "width": 1200,
+              "height": 1200,
+              "sha256": "2330b3ef7d7fbe277739a081cfce5aae0ed951cc2031d3683ff8f3eb3b298a57",
+              "pointCount": 1,
+              "spawnPoints": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sunny_meadows_mental_institution",
+      "nameZh": "阳光牧场精神病院",
+      "nameEn": "Sunny Meadows Mental Institution",
+      "aliases": [
+        "Sunny Meadows Mental Institution",
+        "阳光草甸精神病院",
+        "Sunny Meadows",
+        "精神病院",
+        "阳光牧院精神病院"
+      ],
+      "size": "Large",
+      "sizeZh": "大型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·礼拜堂放大",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/sunny_meadows_mental_institution/F1.png",
+          "baseImageId": "sunny_meadows_mental_institution_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                657,
+                741,
+                713,
+                797
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                704,
+                428,
+                760,
+                484
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                448,
+                457,
+                504,
+                513
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                579,
+                578,
+                635,
+                634
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                454,
+                687,
+                510,
+                743
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                750,
+                601,
+                806,
+                657
+              ]
+            },
+            {
+              "label": "十字架",
+              "boundsPx": [
+                896,
+                578,
+                952,
+                634
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9c1753325ea506ca5a4b30117c235c4b39c4ee7465e8091d84409a8de9d8f871",
+          "pointCount": 7,
+          "spawnPoints": []
+        },
+        {
+          "id": "L1",
+          "nameZh": "一楼·总览",
+          "nameEn": "L1",
+          "image": "Assets/Atlas/base/sunny_meadows_mental_institution/L1.png",
+          "baseImageId": "sunny_meadows_mental_institution_L1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "89ce9d322c02c07e8f51a6bc72bfc6169e91b99940424b1c5b93e476003e0e1b",
+          "pointCount": 0,
+          "spawnPoints": []
+        },
+        {
+          "id": "B1",
+          "nameZh": "地下室",
+          "nameEn": "B1",
+          "image": "Assets/Atlas/base/sunny_meadows_mental_institution/B1.png",
+          "baseImageId": "sunny_meadows_mental_institution_B1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "aeba89264266732041e493f8bc750b46f27839cdef1bea952030cf576b6d8ce4",
+          "pointCount": 0,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "当前版本未重制（沿用既有精神病院布局）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/sunny-meadows/",
+        "https://www.phasmopedia.com/en/maps/sunny-meadows/",
+        "https://en.number13.de/phasmophobia-cursed-posessions-in-sunny-meadows-with-map/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/yangguang22.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "完整 69 间房名未全部列于文字来源；此处列出已公开核实的主要区域/房间名，完整底图待补。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "完整院区",
+      "atlasVariant": "完整院区",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "sunny_meadows_restricted",
+      "nameZh": "阳光牧场精神病院（限制区域）",
+      "nameEn": "Sunny Meadows Restricted",
+      "aliases": [
+        "Sunny Meadows Restricted",
+        "精神病院受限版",
+        "Sunny Meadows - Restricted",
+        "Sunny Meadows (Restricted)",
+        "Sunny Meadows Mental Institution Restricted",
+        "Sunny Meadows Mental Institution - Restricted",
+        "阳光牧院精神病院 · 受限"
+      ],
+      "size": "Medium",
+      "sizeZh": "中型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·礼拜堂放大",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/sunny_meadows_mental_institution_restricted/F1.png",
+          "baseImageId": "sunny_meadows_restricted_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                657,
+                741,
+                713,
+                797
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                704,
+                428,
+                760,
+                484
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                448,
+                457,
+                504,
+                513
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                579,
+                578,
+                635,
+                634
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                454,
+                687,
+                510,
+                743
+              ]
+            },
+            {
+              "label": "祭坛",
+              "boundsPx": [
+                750,
+                601,
+                806,
+                657
+              ]
+            },
+            {
+              "label": "十字架",
+              "boundsPx": [
+                896,
+                578,
+                952,
+                634
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9c1753325ea506ca5a4b30117c235c4b39c4ee7465e8091d84409a8de9d8f871",
+          "pointCount": 7,
+          "spawnPoints": []
+        },
+        {
+          "id": "L1",
+          "nameZh": "一楼·共用入口",
+          "nameEn": "L1",
+          "image": "Assets/Atlas/base/sunny_meadows_mental_institution_restricted/L1.png",
+          "baseImageId": "sunny_meadows_restricted_L1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "庭院走廊",
+              "boundsPx": [
+                140,
+                25,
+                1027,
+                494
+              ]
+            },
+            {
+              "label": "庭院",
+              "boundsPx": [
+                140,
+                25,
+                938,
+                105
+              ]
+            },
+            {
+              "label": "东会客室",
+              "boundsPx": [
+                1027,
+                98,
+                1060,
+                245
+              ]
+            },
+            {
+              "label": "杂物间",
+              "boundsPx": [
+                1027,
+                271,
+                1060,
+                366
+              ]
+            },
+            {
+              "label": "礼拜堂",
+              "boundsPx": [
+                285,
+                127,
+                938,
+                366
+              ]
+            },
+            {
+              "label": "医务室",
+              "boundsPx": [
+                140,
+                258,
+                247,
+                366
+              ]
+            },
+            {
+              "label": "入口走廊",
+              "boundsPx": [
+                285,
+                366,
+                751,
+                488
+              ]
+            },
+            {
+              "label": "主管室",
+              "boundsPx": [
+                160,
+                650,
+                436,
+                860
+              ]
+            },
+            {
+              "label": "等候室",
+              "boundsPx": [
+                602,
+                650,
+                881,
+                861
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                436,
+                650,
+                602,
+                1085
+              ]
+            },
+            {
+              "label": "连接走廊",
+              "boundsPx": [
+                476,
+                488,
+                562,
+                650
+              ]
+            },
+            {
+              "label": "左楼梯",
+              "boundsPx": [
+                308,
+                488,
+                476,
+                629
+              ]
+            },
+            {
+              "label": "右楼梯",
+              "boundsPx": [
+                562,
+                488,
+                723,
+                632
+              ]
+            },
+            {
+              "label": "女病区",
+              "boundsPx": [
+                1027,
+                366,
+                1060,
+                494
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "441115418ff386e35cbecca40bdd9cda3e8232cb8771244593470aebb625b599",
+          "pointCount": 0,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "限制区域变体（每局从 5 个受限区域随机开放 1 个）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/sunny-meadows/",
+        "https://phasmophobia.wattle.wiki/wiki/Sunny_Meadows",
+        "https://www.dotesports.com/phasmophobia/guides/all-medium-maps-in-phasmophobia",
+        "https://www.phasmopedia.com/en/maps/sunny-meadows/",
+        "https://en.number13.de/phasmophobia-cursed-posessions-in-sunny-meadows-with-map/"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "限制版地图的 5 个变体名称/开放范围见 Phasmopedia；所有变体 Chapel 都开放，因此 7 个刷新点与完整版相同。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 2,
+      "atlasVariant": "受限版",
+      "atlasNotes": "各变体共用入口和礼拜堂。穿过接待处，过双门和轮椅后右转上祭坛。方向以面朝十字架为准。",
+      "parentKey": "sunny_meadows_mental_institution",
+      "atlasRestricted": true,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "prison",
+      "nameZh": "监狱",
+      "nameEn": "Prison",
+      "aliases": [
+        "Prison",
+        "监狱（Prison）"
+      ],
+      "size": "Medium",
+      "sizeZh": "中型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·入口放大",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/prison/F1.png",
+          "baseImageId": "prison_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                32,
+                20,
+                523,
+                83
+              ]
+            },
+            {
+              "label": "探视安检",
+              "boundsPx": [
+                32,
+                83,
+                128,
+                230
+              ]
+            },
+            {
+              "label": "访客区",
+              "boundsPx": [
+                32,
+                230,
+                128,
+                723
+              ]
+            },
+            {
+              "label": "检查室",
+              "boundsPx": [
+                32,
+                723,
+                128,
+                1043
+              ]
+            },
+            {
+              "label": "入口大厅",
+              "boundsPx": [
+                128,
+                83,
+                440,
+                1043
+              ]
+            },
+            {
+              "label": "行政走廊",
+              "boundsPx": [
+                440,
+                83,
+                523,
+                1043
+              ]
+            },
+            {
+              "label": "接待室",
+              "boundsPx": [
+                440,
+                402,
+                523,
+                563
+              ]
+            },
+            {
+              "label": "入口走廊",
+              "boundsPx": [
+                316,
+                360,
+                372,
+                416
+              ]
+            },
+            {
+              "label": "黑箱",
+              "boundsPx": [
+                837,
+                870,
+                893,
+                926
+              ]
+            },
+            {
+              "label": "检查桌后",
+              "boundsPx": [
+                686,
+                751,
+                742,
+                807
+              ]
+            },
+            {
+              "label": "走廊末端",
+              "boundsPx": [
+                265,
+                124,
+                321,
+                180
+              ]
+            },
+            {
+              "label": "蓝箱",
+              "boundsPx": [
+                787,
+                595,
+                843,
+                651
+              ]
+            },
+            {
+              "label": "桌面",
+              "boundsPx": [
+                908,
+                732,
+                964,
+                788
+              ]
+            },
+            {
+              "label": "蓝箱旁",
+              "boundsPx": [
+                921,
+                470,
+                977,
+                526
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "c1b5163e69d240f038f810e12729e68046d9e86e67cab8e7f837ff4c67d71505",
+          "pointCount": 7,
+          "spawnPoints": []
+        },
+        {
+          "id": "L1",
+          "nameZh": "一楼·总览",
+          "nameEn": "L1",
+          "image": "Assets/Atlas/base/prison/L1.png",
+          "baseImageId": "prison_L1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "甲区下层左",
+              "boundsPx": [
+                37,
+                159,
+                87,
+                576
+              ]
+            },
+            {
+              "label": "甲区走廊",
+              "boundsPx": [
+                37,
+                58,
+                325,
+                689
+              ]
+            },
+            {
+              "label": "甲区下层右",
+              "boundsPx": [
+                239,
+                159,
+                318,
+                576
+              ]
+            },
+            {
+              "label": "食堂",
+              "boundsPx": [
+                427,
+                268,
+                744,
+                587
+              ]
+            },
+            {
+              "label": "乙区下层左",
+              "boundsPx": [
+                880,
+                158,
+                928,
+                576
+              ]
+            },
+            {
+              "label": "乙区走廊",
+              "boundsPx": [
+                846,
+                58,
+                1163,
+                689
+              ]
+            },
+            {
+              "label": "乙区下层右",
+              "boundsPx": [
+                1079,
+                158,
+                1156,
+                576
+              ]
+            },
+            {
+              "label": "中控室",
+              "boundsPx": [
+                534,
+                587,
+                636,
+                689
+              ]
+            },
+            {
+              "label": "图书馆",
+              "boundsPx": [
+                636,
+                584,
+                846,
+                689
+              ]
+            },
+            {
+              "label": "乙区浴室",
+              "boundsPx": [
+                1059,
+                585,
+                1163,
+                796
+              ]
+            },
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                111,
+                587,
+                1059,
+                1007
+              ]
+            },
+            {
+              "label": "甲区浴室",
+              "boundsPx": [
+                172,
+                796,
+                427,
+                902
+              ]
+            },
+            {
+              "label": "探视安检",
+              "boundsPx": [
+                532,
+                796,
+                639,
+                845
+              ]
+            },
+            {
+              "label": "囚犯会面区",
+              "boundsPx": [
+                481,
+                796,
+                585,
+                1007
+              ]
+            },
+            {
+              "label": "访客区",
+              "boundsPx": [
+                585,
+                845,
+                639,
+                1007
+              ]
+            },
+            {
+              "label": "检查室",
+              "boundsPx": [
+                531,
+                1007,
+                639,
+                1111
+              ]
+            },
+            {
+              "label": "入口大厅",
+              "boundsPx": [
+                639,
+                796,
+                742,
+                1111
+              ]
+            },
+            {
+              "label": "行政走廊",
+              "boundsPx": [
+                742,
+                796,
+                954,
+                1111
+              ]
+            },
+            {
+              "label": "接待室",
+              "boundsPx": [
+                742,
+                901,
+                798,
+                954
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ff1b03b3d7f8cda3a62758d36425cd15a3a39524e3763c11aea6565954ffb271",
+          "pointCount": 0,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/prison/F2.png",
+          "baseImageId": "prison_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "甲区上层左",
+              "boundsPx": [
+                37,
+                170,
+                165,
+                589
+              ]
+            },
+            {
+              "label": "甲区上层右",
+              "boundsPx": [
+                164,
+                169,
+                288,
+                588
+              ]
+            },
+            {
+              "label": "乙区上层左",
+              "boundsPx": [
+                880,
+                171,
+                1005,
+                589
+              ]
+            },
+            {
+              "label": "乙区上层右",
+              "boundsPx": [
+                1005,
+                169,
+                1130,
+                588
+              ]
+            },
+            {
+              "label": "食堂监控室",
+              "boundsPx": [
+                598,
+                454,
+                744,
+                599
+              ]
+            },
+            {
+              "label": "监狱长室",
+              "boundsPx": [
+                322,
+                598,
+                426,
+                704
+              ]
+            },
+            {
+              "label": "医务走廊",
+              "boundsPx": [
+                426,
+                599,
+                692,
+                809
+              ]
+            },
+            {
+              "label": "医务室",
+              "boundsPx": [
+                535,
+                602,
+                849,
+                809
+              ]
+            },
+            {
+              "label": "办公走廊",
+              "boundsPx": [
+                426,
+                809,
+                849,
+                1124
+              ]
+            },
+            {
+              "label": "主办公室",
+              "boundsPx": [
+                744,
+                809,
+                850,
+                1019
+              ]
+            },
+            {
+              "label": "办公区卫生间",
+              "boundsPx": [
+                531,
+                914,
+                636,
+                1018
+              ]
+            },
+            {
+              "label": "安保主管室",
+              "boundsPx": [
+                531,
+                1018,
+                636,
+                1124
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "a64f935e13ec47d691c92b8caf94c4d60caf25f197ed061b9a7f1755ad68d57d",
+          "pointCount": 0,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "当前版本未重制（沿用既有监狱布局）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/prison/",
+        "https://www.phasmopedia.com/en/maps/prison/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/prison.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "入口走廊刷新点同时参考 Wattle Wiki、GameSpot 与 Destructoid；完整房间表待底图补充。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "mergeVariant": "标准",
+      "atlasVariant": "标准",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "prison_restricted",
+      "nameZh": "监狱（限制区域）",
+      "nameEn": "Prison Restricted",
+      "aliases": [
+        "Prison Restricted",
+        "监狱受限版",
+        "Prison - Restricted",
+        "Prison (Restricted)",
+        "监狱 · 受限"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·入口放大",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/prison_restricted/F1.png",
+          "baseImageId": "prison_restricted_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "主走廊",
+              "boundsPx": [
+                32,
+                20,
+                523,
+                83
+              ]
+            },
+            {
+              "label": "探视安检",
+              "boundsPx": [
+                32,
+                83,
+                128,
+                230
+              ]
+            },
+            {
+              "label": "访客区",
+              "boundsPx": [
+                32,
+                230,
+                128,
+                723
+              ]
+            },
+            {
+              "label": "检查室",
+              "boundsPx": [
+                32,
+                723,
+                128,
+                1043
+              ]
+            },
+            {
+              "label": "入口大厅",
+              "boundsPx": [
+                128,
+                83,
+                440,
+                1043
+              ]
+            },
+            {
+              "label": "行政走廊",
+              "boundsPx": [
+                440,
+                83,
+                523,
+                1043
+              ]
+            },
+            {
+              "label": "接待室",
+              "boundsPx": [
+                440,
+                402,
+                523,
+                563
+              ]
+            },
+            {
+              "label": "后排座椅",
+              "boundsPx": [
+                316,
+                360,
+                372,
+                416
+              ]
+            },
+            {
+              "label": "黑黄箱",
+              "boundsPx": [
+                837,
+                870,
+                893,
+                926
+              ]
+            },
+            {
+              "label": "检查桌后方",
+              "boundsPx": [
+                686,
+                751,
+                742,
+                807
+              ]
+            },
+            {
+              "label": "大厅尽头",
+              "boundsPx": [
+                265,
+                124,
+                321,
+                180
+              ]
+            },
+            {
+              "label": "蓝灰箱",
+              "boundsPx": [
+                787,
+                595,
+                843,
+                651
+              ]
+            },
+            {
+              "label": "两箱之间",
+              "boundsPx": [
+                908,
+                732,
+                964,
+                788
+              ]
+            },
+            {
+              "label": "箱旁桌面",
+              "boundsPx": [
+                921,
+                470,
+                977,
+                526
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "c1b5163e69d240f038f810e12729e68046d9e86e67cab8e7f837ff4c67d71505",
+          "pointCount": 7,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "限制区域变体（有多种布局，仅开放入口大厅附近；无独立重制）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/prison/",
+        "https://www.destructoid.com/all-phasmophobia-prison-restricted-cursed-possession-locations/",
+        "https://phasmophobia.wattle.wiki/wiki/Prison"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "限制版刷新点位置经 Destructoid（2026-08 新增 Prison Restricted 攻略）、TheGamer 与 Bloxodes 多来源核对。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 1,
+      "atlasVariant": "受限版",
+      "atlasNotes": "各分区共用入口大厅。进门左侧五件集中在同一张桌子周围，图中已展开。",
+      "parentKey": "prison",
+      "atlasRestricted": true,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "maple_lodge_campsite",
+      "nameZh": "枫林营地",
+      "nameEn": "Maple Lodge Campsite",
+      "aliases": [
+        "Maple Lodge Campsite",
+        "枫叶旅舍营地",
+        "Maple Lodge",
+        "大营地"
+      ],
+      "size": "Medium",
+      "sizeZh": "中型",
+      "floors": [
+        {
+          "id": "G",
+          "nameZh": "营地及木屋一层",
+          "nameEn": "G",
+          "image": "Assets/Atlas/base/maple_lodge_campsite/G.png",
+          "baseImageId": "maple_lodge_campsite_G",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "女厕",
+              "boundsPx": [
+                33,
+                228,
+                168,
+                340
+              ]
+            },
+            {
+              "label": "清洁间",
+              "boundsPx": [
+                168,
+                230,
+                189,
+                340
+              ]
+            },
+            {
+              "label": "男厕",
+              "boundsPx": [
+                189,
+                228,
+                296,
+                340
+              ]
+            },
+            {
+              "label": "黑帐篷",
+              "boundsPx": [
+                213,
+                137,
+                280,
+                218
+              ]
+            },
+            {
+              "label": "红帐篷",
+              "boundsPx": [
+                318,
+                41,
+                385,
+                115
+              ]
+            },
+            {
+              "label": "北篝火",
+              "boundsPx": [
+                371,
+                86,
+                452,
+                161
+              ]
+            },
+            {
+              "label": "蓝帐篷",
+              "boundsPx": [
+                442,
+                49,
+                508,
+                131
+              ]
+            },
+            {
+              "label": "黄帐篷",
+              "boundsPx": [
+                558,
+                93,
+                650,
+                177
+              ]
+            },
+            {
+              "label": "白帐篷",
+              "boundsPx": [
+                305,
+                202,
+                389,
+                291
+              ]
+            },
+            {
+              "label": "北营地",
+              "boundsPx": [
+                58,
+                58,
+                658,
+                340
+              ]
+            },
+            {
+              "label": "灰帐篷",
+              "boundsPx": [
+                501,
+                230,
+                584,
+                319
+              ]
+            },
+            {
+              "label": "东北小径",
+              "boundsPx": [
+                658,
+                189,
+                713,
+                340
+              ]
+            },
+            {
+              "label": "游戏帐",
+              "boundsPx": [
+                140,
+                344,
+                246,
+                414
+              ]
+            },
+            {
+              "label": "绿帐篷",
+              "boundsPx": [
+                283,
+                345,
+                372,
+                429
+              ]
+            },
+            {
+              "label": "南篝火",
+              "boundsPx": [
+                179,
+                428,
+                280,
+                528
+              ]
+            },
+            {
+              "label": "南营地",
+              "boundsPx": [
+                117,
+                340,
+                379,
+                612
+              ]
+            },
+            {
+              "label": "食物帐",
+              "boundsPx": [
+                320,
+                424,
+                371,
+                522
+              ]
+            },
+            {
+              "label": "接待处",
+              "boundsPx": [
+                389,
+                340,
+                508,
+                462
+              ]
+            },
+            {
+              "label": "入口",
+              "boundsPx": [
+                379,
+                462,
+                518,
+                612
+              ]
+            },
+            {
+              "label": "储物二帐",
+              "boundsPx": [
+                525,
+                348,
+                575,
+                447
+              ]
+            },
+            {
+              "label": "员工储物区",
+              "boundsPx": [
+                518,
+                340,
+                713,
+                612
+              ]
+            },
+            {
+              "label": "储物一帐",
+              "boundsPx": [
+                658,
+                511,
+                710,
+                609
+              ]
+            },
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                658,
+                53,
+                963,
+                234
+              ]
+            },
+            {
+              "label": "码头",
+              "boundsPx": [
+                946,
+                77,
+                1167,
+                307
+              ]
+            },
+            {
+              "label": "木屋起居区",
+              "boundsPx": [
+                741,
+                848,
+                950,
+                1153
+              ]
+            },
+            {
+              "label": "木屋厨房",
+              "boundsPx": [
+                936,
+                843,
+                1048,
+                1143
+              ]
+            },
+            {
+              "label": "接待处",
+              "boundsPx": [
+                370,
+                420,
+                426,
+                476
+              ]
+            },
+            {
+              "label": "北篝火",
+              "boundsPx": [
+                402,
+                123,
+                458,
+                179
+              ]
+            },
+            {
+              "label": "清洁间",
+              "boundsPx": [
+                152,
+                217,
+                208,
+                273
+              ]
+            },
+            {
+              "label": "木屋一楼厨房区",
+              "boundsPx": [
+                920,
+                1001,
+                976,
+                1057
+              ]
+            },
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                748,
+                66,
+                804,
+                122
+              ]
+            },
+            {
+              "label": "南篝火",
+              "boundsPx": [
+                188,
+                409,
+                244,
+                465
+              ]
+            },
+            {
+              "label": "员工储物区",
+              "boundsPx": [
+                569,
+                327,
+                625,
+                383
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "694cc80745ae9ead13a566ea908527af8a672082e092847411fa9156925f95ec",
+          "pointCount": 7,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "木屋二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/maple_lodge_campsite/F2.png",
+          "baseImageId": "maple_lodge_campsite_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "木屋卧室",
+              "boundsPx": [
+                200,
+                94,
+                1000,
+                1088
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                220,
+                696,
+                586,
+                1106
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "a3772ec4f1988d13716dce7a4b6a4f972244835e5117fb8f1d44129c031fed9a",
+          "pointCount": 0,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": true,
+      "reworkStatus": "木屋/营地区域经历过重做（rework）；本库采用重做后刷新点位置",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/maple-lodge-campsite/",
+        "https://www.phasmopedia.com/en/maps/maple-lodge-campsite/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/dayingdi.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "Maple Lodge 重做后刷新点：Wattle 页面为当前依据；木屋/接待楼楼层划分参照 Wattle 说明。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 2,
+      "mergeVariant": "标准",
+      "atlasVariant": "标准",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "camp_woodwind",
+      "nameZh": "木风营地",
+      "nameEn": "Camp Woodwind",
+      "aliases": [
+        "Camp Woodwind",
+        "伍德温德营地",
+        "Woodwind",
+        "小营地",
+        "林风营地"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "G",
+          "nameZh": "营地",
+          "nameEn": "G",
+          "image": "Assets/Atlas/base/camp_woodwind/G.png",
+          "baseImageId": "camp_woodwind_G",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                63,
+                240,
+                637,
+                736
+              ]
+            },
+            {
+              "label": "情侣长椅",
+              "boundsPx": [
+                369,
+                58,
+                923,
+                456
+              ]
+            },
+            {
+              "label": "儿童区",
+              "boundsPx": [
+                580,
+                374,
+                971,
+                858
+              ]
+            },
+            {
+              "label": "篝火区",
+              "boundsPx": [
+                181,
+                581,
+                779,
+                1079
+              ]
+            },
+            {
+              "label": "黄帐篷",
+              "boundsPx": [
+                186,
+                65,
+                377,
+                286
+              ]
+            },
+            {
+              "label": "白帐篷",
+              "boundsPx": [
+                63,
+                330,
+                258,
+                479
+              ]
+            },
+            {
+              "label": "蓝帐篷",
+              "boundsPx": [
+                419,
+                260,
+                647,
+                473
+              ]
+            },
+            {
+              "label": "红帐篷",
+              "boundsPx": [
+                912,
+                454,
+                1137,
+                645
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                904,
+                693,
+                1128,
+                905
+              ]
+            },
+            {
+              "label": "食物帐",
+              "boundsPx": [
+                671,
+                802,
+                895,
+                1082
+              ]
+            },
+            {
+              "label": "游戏帐",
+              "boundsPx": [
+                399,
+                959,
+                671,
+                1142
+              ]
+            },
+            {
+              "label": "儿童区与篝火区之间",
+              "boundsPx": [
+                571,
+                549,
+                627,
+                605
+              ]
+            },
+            {
+              "label": "黄帐篷",
+              "boundsPx": [
+                299,
+                185,
+                355,
+                241
+              ]
+            },
+            {
+              "label": "游戏帐篷",
+              "boundsPx": [
+                521,
+                1072,
+                577,
+                1128
+              ]
+            },
+            {
+              "label": "食物帐篷",
+              "boundsPx": [
+                774,
+                888,
+                830,
+                944
+              ]
+            },
+            {
+              "label": "野餐区",
+              "boundsPx": [
+                188,
+                539,
+                244,
+                595
+              ]
+            },
+            {
+              "label": "儿童区",
+              "boundsPx": [
+                860,
+                463,
+                916,
+                519
+              ]
+            },
+            {
+              "label": "情侣长椅",
+              "boundsPx": [
+                745,
+                298,
+                801,
+                354
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "61e130918d448b08278713c5eb50658eb8e213da87aa82dadf0b04354251b157",
+          "pointCount": 7,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "当前版本未重制（自加入以来刷新点保持固定）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/camp-woodwind/",
+        "https://www.phasmopedia.com/en/maps/camp-woodwind/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/xiaoyingdi.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "小型营地，无楼层；位置描述来自 Wattle Wiki 当前页面。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 1,
+      "mergeVariant": "标准",
+      "atlasVariant": "标准",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "point_hope",
+      "nameZh": "希望角灯塔",
+      "nameEn": "Point Hope",
+      "aliases": [
+        "Point Hope",
+        "希望角",
+        "灯塔",
+        "Point Hope Lighthouse"
+      ],
+      "size": "Medium",
+      "sizeZh": "中型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/point_hope/F1.png",
+          "baseImageId": "point_hope_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "卫浴",
+              "boundsPx": [
+                69,
+                442,
+                242,
+                629
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                69,
+                442,
+                541,
+                757
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                371,
+                284,
+                1131,
+                916
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                847,
+                822,
+                903,
+                878
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ec7c3385ff25fd1d8ddfe4fa0d8bbb50357a27265d974d94e71831768eaf7542",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/point_hope/F2.png",
+          "baseImageId": "point_hope_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "厨房",
+              "boundsPx": [
+                100,
+                100,
+                1100,
+                1100
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7b63b6a07a4f50911f10625ddd1340d05bf0b20443c317ef6df0c3925d84e2bd",
+          "pointCount": 0,
+          "spawnPoints": []
+        },
+        {
+          "id": "F3",
+          "nameZh": "三楼",
+          "nameEn": "F3",
+          "image": "Assets/Atlas/base/point_hope/F3.png",
+          "baseImageId": "point_hope_F3",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                102,
+                102,
+                1098,
+                1098
+              ]
+            },
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                746,
+                221,
+                802,
+                277
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7f3eca5fbe71afdc158031dae6c450945dcde742cdcd57d384f40c74313283ee",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F4",
+          "nameZh": "四楼",
+          "nameEn": "F4",
+          "image": "Assets/Atlas/base/point_hope/F4.png",
+          "baseImageId": "point_hope_F4",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "游戏室",
+              "boundsPx": [
+                107,
+                107,
+                1093,
+                1093
+              ]
+            },
+            {
+              "label": "游戏室",
+              "boundsPx": [
+                604,
+                615,
+                660,
+                671
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "929f6f3b39283018fc0e94dfea55e314796bd8e33acf557cb12fb5c489bc6f34",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F5",
+          "nameZh": "五楼",
+          "nameEn": "F5",
+          "image": "Assets/Atlas/base/point_hope/F5.png",
+          "baseImageId": "point_hope_F5",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "浴室",
+              "boundsPx": [
+                223,
+                109,
+                1084,
+                906
+              ]
+            },
+            {
+              "label": "过道",
+              "boundsPx": [
+                139,
+                519,
+                1091,
+                1091
+              ]
+            },
+            {
+              "label": "浴室",
+              "boundsPx": [
+                578,
+                576,
+                634,
+                632
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "5c951888720788a2c3a69e1123c554a931719c807d830a0900c61330a107ad61",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F6",
+          "nameZh": "六楼",
+          "nameEn": "F6",
+          "image": "Assets/Atlas/base/point_hope/F6.png",
+          "baseImageId": "point_hope_F6",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "主卧",
+              "boundsPx": [
+                112,
+                306,
+                888,
+                1088
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                119,
+                112,
+                1088,
+                600
+              ]
+            },
+            {
+              "label": "主卧",
+              "boundsPx": [
+                502,
+                383,
+                558,
+                439
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9832c701ef98bc46d76a70e8a72f77f0c14cef2ecfc0d275ee7401ee2e75b338",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F7",
+          "nameZh": "七楼",
+          "nameEn": "F7",
+          "image": "Assets/Atlas/base/point_hope/F7.png",
+          "baseImageId": "point_hope_F7",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "儿童卧室",
+              "boundsPx": [
+                323,
+                118,
+                1082,
+                883
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                118,
+                474,
+                1026,
+                1082
+              ]
+            },
+            {
+              "label": "儿童卧室",
+              "boundsPx": [
+                907,
+                342,
+                963,
+                398
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "61bdcac5ff6a2df6466db54fbf439c7a54323752855e9d7cba1e543d85e38f0e",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F8",
+          "nameZh": "八楼",
+          "nameEn": "F8",
+          "image": "Assets/Atlas/base/point_hope/F8.png",
+          "baseImageId": "point_hope_F8",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "维修室",
+              "boundsPx": [
+                124,
+                125,
+                1076,
+                1075
+              ]
+            },
+            {
+              "label": "维修室",
+              "boundsPx": [
+                861,
+                313,
+                917,
+                369
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "9f2627f5cc201038af69d25d2b4ca60385f71b8dd113ee9990c3a6d5d7f2caf4",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F9",
+          "nameZh": "九楼",
+          "nameEn": "F9",
+          "image": "Assets/Atlas/base/point_hope/F9.png",
+          "baseImageId": "point_hope_F9",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "灯室下层",
+              "boundsPx": [
+                127,
+                127,
+                1073,
+                1073
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "817f0d707244133f8c699d0846597011bf30fc2c29beda7aa94ea5ae7faf1dc2",
+          "pointCount": 0,
+          "spawnPoints": []
+        },
+        {
+          "id": "F10",
+          "nameZh": "十楼",
+          "nameEn": "F10",
+          "image": "Assets/Atlas/base/point_hope/F10.png",
+          "baseImageId": "point_hope_F10",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "灯室顶部",
+              "boundsPx": [
+                266,
+                261,
+                934,
+                931
+              ]
+            },
+            {
+              "label": "阳台",
+              "boundsPx": [
+                97,
+                97,
+                1103,
+                1103
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "244dba83f2361e94bd01b4a8c8b04aad57b5751de38c2b5b71b69a5c00331389",
+          "pointCount": 0,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "当前版本未重制（2024 年后无重制；10 层灯塔布局）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/point-hope/",
+        "https://www.phasmopedia.com/en/maps/point-hope/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/hope.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "10 层灯塔：常规模式 7 个刷新点分布在 1、3、4、5、6、7、8 层（与旧攻略 1、3、4、5、6、7、8 一致）；9/10 层房间名部分为推断性归属，标记待底图核实。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 10,
+      "mergeVariant": "完整十层，禁止套用受限版",
+      "atlasVariant": "完整十层，禁止套用受限版",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "point_hope_restricted",
+      "nameZh": "希望角灯塔（限制区域）",
+      "nameEn": "Point Hope Restricted",
+      "aliases": [
+        "Point Hope Restricted",
+        "希望角受限版",
+        "灯塔受限版",
+        "Point Hope - Restricted",
+        "Point Hope (Restricted)",
+        "Point Hope Lighthouse Restricted",
+        "希望角灯塔 · 受限"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼·客厅",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/point_hope_restricted/F1.png",
+          "baseImageId": "point_hope_restricted_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "卫浴",
+              "boundsPx": [
+                69,
+                442,
+                242,
+                629
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                69,
+                442,
+                541,
+                757
+              ]
+            },
+            {
+              "label": "客厅",
+              "boundsPx": [
+                371,
+                284,
+                1131,
+                916
+              ]
+            },
+            {
+              "label": "共用边桌",
+              "boundsPx": [
+                847,
+                822,
+                903,
+                878
+              ]
+            },
+            {
+              "label": "藤篮",
+              "boundsPx": [
+                957,
+                520,
+                1013,
+                576
+              ]
+            },
+            {
+              "label": "共用边桌",
+              "boundsPx": [
+                847,
+                822,
+                903,
+                878
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "1d29f0db849332844314cb788f9eb6063eab6c1b9f233492223ae0b3a1678753",
+          "pointCount": 3,
+          "spawnPoints": []
+        },
+        {
+          "id": "F2",
+          "nameZh": "二楼·厨房",
+          "nameEn": "F2",
+          "image": "Assets/Atlas/base/point_hope_restricted/F2.png",
+          "baseImageId": "point_hope_restricted_F2",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "厨房",
+              "boundsPx": [
+                100,
+                100,
+                1100,
+                1100
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                718,
+                320,
+                774,
+                376
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7b63b6a07a4f50911f10625ddd1340d05bf0b20443c317ef6df0c3925d84e2bd",
+          "pointCount": 1,
+          "spawnPoints": []
+        },
+        {
+          "id": "F3",
+          "nameZh": "三楼·餐厅",
+          "nameEn": "F3",
+          "image": "Assets/Atlas/base/point_hope_restricted/F3.png",
+          "baseImageId": "point_hope_restricted_F3",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "餐厅",
+              "boundsPx": [
+                102,
+                102,
+                1098,
+                1098
+              ]
+            },
+            {
+              "label": "蓝色橱柜",
+              "boundsPx": [
+                746,
+                221,
+                802,
+                277
+              ]
+            },
+            {
+              "label": "长桌",
+              "boundsPx": [
+                333,
+                762,
+                389,
+                818
+              ]
+            },
+            {
+              "label": "蓝椅下",
+              "boundsPx": [
+                516,
+                276,
+                572,
+                332
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "7f3eca5fbe71afdc158031dae6c450945dcde742cdcd57d384f40c74313283ee",
+          "pointCount": 3,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "限制区域变体（仅开放到 3 层餐厅；刷新点重新分布到 1–3 层）",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/point-hope/",
+        "https://www.destructoid.com/all-phasmophobia-point-hope-restricted-cursed-possession-locations/",
+        "https://phasmophobia.wattle.wiki/wiki/Point_Hope"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "限制版刷新点已重新分布：1F 客厅 3 件（塔罗牌、猴爪同点 + 巫毒娃娃）、2F 厨房 1 件（召唤阵）、3F 餐厅 3 件（音乐盒、通灵板、魔镜）。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 3,
+      "atlasVariant": "受限版",
+      "atlasNotes": "仅开放前三层。猴爪与塔罗牌共用一张边桌，图标分开显示。",
+      "parentKey": "point_hope",
+      "atlasRestricted": true,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    },
+    {
+      "id": "nell_diner",
+      "nameZh": "内尔餐厅",
+      "nameEn": "Nell's Diner",
+      "aliases": [
+        "Nell's Diner",
+        "Nells Diner",
+        "内尔餐馆",
+        "餐厅",
+        "Nell’s Diner",
+        "尼尔餐厅"
+      ],
+      "size": "Small",
+      "sizeZh": "小型",
+      "floors": [
+        {
+          "id": "F1",
+          "nameZh": "一楼",
+          "nameEn": "F1",
+          "image": "Assets/Atlas/base/nells_diner/F1.png",
+          "baseImageId": "nell_diner_F1",
+          "imageStatus": "available",
+          "layoutSummary": "Atlas 示意图（accuracy=schematic，gameVerified=false；按区定位，未实机复核）",
+          "stairsZh": "",
+          "entranceZh": "",
+          "rooms": [],
+          "zones": [
+            {
+              "label": "男厕",
+              "boundsPx": [
+                165,
+                57,
+                358,
+                246
+              ]
+            },
+            {
+              "label": "女厕",
+              "boundsPx": [
+                165,
+                246,
+                358,
+                444
+              ]
+            },
+            {
+              "label": "走廊",
+              "boundsPx": [
+                165,
+                57,
+                460,
+                546
+              ]
+            },
+            {
+              "label": "员工卫生间",
+              "boundsPx": [
+                460,
+                144,
+                563,
+                246
+              ]
+            },
+            {
+              "label": "休息室",
+              "boundsPx": [
+                460,
+                57,
+                760,
+                246
+              ]
+            },
+            {
+              "label": "经理室",
+              "boundsPx": [
+                760,
+                57,
+                958,
+                246
+              ]
+            },
+            {
+              "label": "员工走廊",
+              "boundsPx": [
+                460,
+                246,
+                958,
+                444
+              ]
+            },
+            {
+              "label": "保洁间",
+              "boundsPx": [
+                460,
+                346,
+                563,
+                546
+              ]
+            },
+            {
+              "label": "仓库",
+              "boundsPx": [
+                563,
+                346,
+                752,
+                542
+              ]
+            },
+            {
+              "label": "冷藏室",
+              "boundsPx": [
+                752,
+                346,
+                854,
+                542
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                563,
+                444,
+                958,
+                736
+              ]
+            },
+            {
+              "label": "用餐区",
+              "boundsPx": [
+                165,
+                546,
+                563,
+                1033
+              ]
+            },
+            {
+              "label": "柜台",
+              "boundsPx": [
+                559,
+                736,
+                958,
+                1033
+              ]
+            },
+            {
+              "label": "门厅",
+              "boundsPx": [
+                397,
+                1033,
+                505,
+                1143
+              ]
+            },
+            {
+              "label": "员工休息室",
+              "boundsPx": [
+                712,
+                103,
+                768,
+                159
+              ]
+            },
+            {
+              "label": "经理室",
+              "boundsPx": [
+                850,
+                194,
+                906,
+                250
+              ]
+            },
+            {
+              "label": "保洁间",
+              "boundsPx": [
+                503,
+                409,
+                559,
+                465
+              ]
+            },
+            {
+              "label": "男卫生间",
+              "boundsPx": [
+                277,
+                176,
+                333,
+                232
+              ]
+            },
+            {
+              "label": "柜台",
+              "boundsPx": [
+                632,
+                739,
+                688,
+                795
+              ]
+            },
+            {
+              "label": "用餐区",
+              "boundsPx": [
+                174,
+                630,
+                230,
+                686
+              ]
+            },
+            {
+              "label": "厨房",
+              "boundsPx": [
+                780,
+                594,
+                836,
+                650
+              ]
+            }
+          ],
+          "width": 1200,
+          "height": 1200,
+          "sha256": "ce338c556cd0d41b41f44e4bc189082575fb58b6630f230abe542f791ebe32be",
+          "pointCount": 7,
+          "spawnPoints": []
+        }
+      ],
+      "reworked": false,
+      "reworkStatus": "v0.15.0.0（2025-11-11）新增地图；当前版本未重制",
+      "gameVersion": "0.21.0.1",
+      "sources": [
+        "https://phasmopedia.com/en/maps/nells-diner/",
+        "https://www.phasmopedia.com/en/maps/nells-diner/",
+        "https://www.gamespot.com/articles/all-phasmophobia-cursed-object-locations-and-how-to-use-them/",
+        "https://kgznmsl.icu/maps.html",
+        "https://kgznmsl.icu/img/Rooms_Nells_Diner.webp"
+      ],
+      "verificationStatus": "部分核实（房间/刷新点文字已核对；Atlas 示意图底图与 schematic 坐标已接入，待实机复核）",
+      "note": "中文名“内尔餐厅”为社区暂译，未在官方简中本地化表核实；房间列表来自 Wattle 页面与 Davolta 摘要，部分房间名称待底图核实。 Atlas 17 图资源包已接入对应分区示意图与 schematic 坐标（按区定位，未实机复核）。",
+      "floorCount": 1,
+      "mergeVariant": "标准",
+      "atlasVariant": "标准",
+      "atlasNotes": "",
+      "parentKey": "",
+      "atlasRestricted": false,
+      "layoutId": "",
+      "layoutLabel": "",
+      "requiresLayoutChoice": false,
+      "alternateLayouts": []
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 2,
+  "gameVersion": "通用种类目录（当前 7 类）",
+  "source": "Phasmophobia Wiki Cursed Possession 页面与官方游戏内名称；种类目录不绑定具体刷新点",
+  "items": [
+    {
+      "id": "monkey_paw",
+      "nameZh": "猴爪",
+      "nameEn": "Monkey Paw",
+      "glyph": "爪",
+      "color": "#FFDCE884",
+      "pin": 7
+    },
+    {
+      "id": "ouija_board",
+      "nameZh": "通灵板",
+      "nameEn": "Ouija Board",
+      "glyph": "板",
+      "color": "#FF9DE6BE",
+      "pin": 3
+    },
+    {
+      "id": "haunted_mirror",
+      "nameZh": "魔镜",
+      "nameEn": "Haunted Mirror",
+      "glyph": "镜",
+      "color": "#FF85D9FF",
+      "pin": 1
+    },
+    {
+      "id": "music_box",
+      "nameZh": "音乐盒",
+      "nameEn": "Music Box",
+      "glyph": "盒",
+      "color": "#FFE7ADFF",
+      "pin": 2
+    },
+    {
+      "id": "tarot_cards",
+      "nameZh": "塔罗牌",
+      "nameEn": "Tarot Cards",
+      "glyph": "牌",
+      "color": "#FFFFCE78",
+      "pin": 5
+    },
+    {
+      "id": "voodoo_doll",
+      "nameZh": "巫毒娃娃",
+      "nameEn": "Voodoo Doll",
+      "glyph": "偶",
+      "color": "#FFFCA1C5",
+      "pin": 6
+    },
+    {
+      "id": "summoning_circle",
+      "nameZh": "召唤阵",
+      "nameEn": "Summoning Circle",
+      "glyph": "阵",
+      "color": "#FFFF927F",
+      "pin": 4
+    }
+  ]
+}
